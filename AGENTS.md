@@ -34,6 +34,11 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
      *Exempel:* ”Gör en färdig presentation, 10 bilder, om vårt erbjudande inom Cloud till en kund i energibranschen. Leverera .pptx och PDF.”
    - **Spår C, webbpresentation i HTML.** Presentationen är en statisk HTML-fil som ser ut som webben och öppnas direkt från disk i webbläsaren, utan server. Signaturheadern på första bilden roterar bort som på webbens undersidor. Talarvyn (tangent P) visar aktuell och nästa bild, anteckningar, tid sedan start och valfri nedräkning i ett eget fönster, som i PowerPoint. Kopiera `styleguide/presentationer/mall/` och läs `styleguide/presentationer/README.md`. Se exemplet i `styleguide/presentationer/exempel/`.
      *Exempel:* ”Gör en webbpresentation om vårt erbjudande inom Cloud som jag kan visa i webbläsaren och skicka som fil, med talaranteckningar.”
+     **Följdfråga för spår C: hur ska presentationen tas fram?**
+     - **”Jag kommer ta fram presentationen med Claude (AI).”** Leverera en enda HTML-fil med allt innehåll. CSS, JavaScript, logotyper och foton bakas in i filen, med fotona nedskalade. Typsnitten får hämtas från Google Fonts, så filen kräver internet för att visas rätt. Filen öppnas med ett dubbelklick och kan skickas vidare som den är. Vill användaren ändra något ber hen agenten göra det.
+     - **”Jag vill ha en start och manuellt skriva innehållet själv.”** Leverera en zip-fil med `index.html` i roten och resurserna under `assets/`, som i `styleguide/presentationer/mall/`. Användaren skriver och ändrar innehållet i en editor, till exempel VS Code, och kan versionshantera presentationen.
+
+     ★ Ta fram presentationen med Claude (en HTML-fil). Behåll alltid källan med mappstrukturen, så att den fristående filen kan byggas om när innehållet ändras.
    ★ Spår A (manuell framtagning) om användaren själv ska fortsätta arbeta i presentationen, spår B (AI-framtagning) om agenten ska leverera en färdig .pptx, spår C om presentationen ska versionshanteras, delas som fil eller länk, eller visas i webbläsaren. Blanda aldrig spåren.
 2. **Bygg med tokens, inte med ögonmått.** Färger, typsnitt, avstånd och former hämtas ur `tokens/tokens.json` eller `magello.css`. Hitta aldrig på mellanvärden.
 3. **Kopiera, skriv inte om.** På webben kopierar du `magello.css` och `magello.js`. Markup kopierar du från motsvarande styleguide-sida.
@@ -86,6 +91,7 @@ h2_pt   = t["type"]["print"]["h2"]["pt"]                       # 18  (Word)
 - [ ] Är alla foton svartvita och beskurna i polygonform?
 - [ ] Är magenta bara fyllnad, rubrikfärg och länk, aldrig linje?
 - [ ] Är rubriker Roboto Condensed och brödtext Roboto? På webben: är H2 magenta? I presentationer för AI-framtagning (spår B): är rubrikerna svarta, som DocTitle och h1? I webbpresentationer (spår C): följer rubrikerna D-62?
+- [ ] Spår C: levererades det format användaren valde? En HTML-fil: ligger CSS, JavaScript och bilder inne i filen, så att den bara behöver internet för typsnitten? Zip-fil: ligger `index.html` i roten och allt annat under `assets/`?
 - [ ] Är all text på svenska, utan utropstecken?
 - [ ] Följer texten `styleguide/sprak.html`: personlig men professionell, inga ord ur `voice.neverUse` och ingen överdrivet säljande text?
 - [ ] Ligger allt innehåll på samma vänsterkant som logotypen?
