@@ -40,6 +40,14 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
 
      ★ Ta fram presentationen med Claude (en HTML-fil). Behåll alltid källan med mappstrukturen, så att den fristående filen kan byggas om när innehållet ändras.
    ★ Spår A (manuell framtagning) om användaren själv ska fortsätta arbeta i presentationen, spår B (AI-framtagning) om agenten ska leverera en färdig .pptx, spår C om presentationen ska versionshanteras, delas som fil eller länk, eller visas i webbläsaren. Blanda aldrig spåren.
+   **Följdfrågor för alla presentationer, efter spåret.** Ge ett förslag på varje fråga utifrån innehållet och säg kort varför.
+   - **Vilken stil ska presentationen ha?**
+     - **Grafisk och visuell, med animationer där det passar.** Foton, ikoner och diagram bär budskapet, med få ord per bild. Animationer används bara när de hjälper berättelsen, till exempel staplar som växer fram eller punkter som kommer en i taget, aldrig som dekoration. Passar när någon presenterar: säljmöten, kickoffer, resultat.
+     - **Enkel och textbaserad.** En rubrik och några korta punkter per bild, utan animationer. Passar arbetsmöten, beslutsunderlag och material som ska läsas utan talare.
+
+     ★ Grafisk och visuell om presentationen visas av en talare, enkel och textbaserad om den ska läsas på egen hand.
+   - **Finns siffror? Fråga alltid om de ska visas som tydliga grafer.** Vill användaren det, bygg graferna med en genomtänkt pedagogik och färger som betyder något, enligt avsnittet Diagram i `styleguide/komponenter.html`. Accentfärger får användas i grafer.
+     ★ Graf när siffrorna ska jämföras eller visa en utveckling, tabell när läsaren ska slå upp exakta värden.
 2. **Bygg med tokens, inte med ögonmått.** Färger, typsnitt, avstånd och former hämtas ur `tokens/tokens.json` eller `magello.css`. Hitta aldrig på mellanvärden.
 3. **Kopiera, skriv inte om.** På webben kopierar du `magello.css` och `magello.js`. Markup kopierar du från motsvarande styleguide-sida.
 4. **Självgranska** mot checklistan nedan innan du levererar. Jämför visuellt med styleguiden.
@@ -49,7 +57,7 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
 ## 3. Hårda regler (bryt aldrig utan att fråga)
 
 1. **Inga linjer som avgränsare.** Struktur skapas av luft, bakgrundsskiften och former. Undantag: hårlinjer i tabellceller, ramen runt formulärfält och mobilmenyns listor, i rosagrått. I diagram och datavisualiseringar får linjer användas: axlar, stödlinjer och referenslinjer (till exempel mål eller snitt) i grått eller rosagrått, och dataserier i linjediagram, som får ha accentfärg. Exempel och mått: avsnittet Diagram i `styleguide/komponenter.html`.
-2. **Accentfärger är fyllnad, aldrig kant, streck eller understrykning.** Magenta, blå, orange, grön, röd, gul fyller former, ikoner, knappar och text.
+2. **Accentfärger är fyllnad, aldrig kant, streck eller understrykning.** Magenta, blå, orange, grön, röd, gul fyller former, ikoner, knappar och text. I diagram får accentfärgerna bära betydelse, till exempel grön, orange och röd för status mot ett mål. Se avsnittet Diagram i `styleguide/komponenter.html`.
 3. **Alla synliga former är polygoner.** Ingen kant är exakt vågrät eller lodrät. Hörnen avviker 2–7 %. Inga rundade hörn (personbilder är enda cirkeln).
 4. **Foton är alltid svartvita** (`grayscale(1) contrast(1.05)`) och beskurna i polygonform. Ikoner är alltid i full färg.
 5. **Rosagrått är kärnan.** Sidan är i huvudsak svart, vit och rosagrå. Magenta används sparsamt: primär knapp, sektionsrubrik, länk, utvalt ord.
@@ -91,6 +99,7 @@ h2_pt   = t["type"]["print"]["h2"]["pt"]                       # 18  (Word)
 - [ ] Är alla foton svartvita och beskurna i polygonform?
 - [ ] Är magenta bara fyllnad, rubrikfärg och länk, aldrig linje?
 - [ ] Är rubriker Roboto Condensed och brödtext Roboto? På webben: är H2 magenta? I presentationer för AI-framtagning (spår B): är rubrikerna svarta, som DocTitle och h1? I webbpresentationer (spår C): följer rubrikerna D-62?
+- [ ] Presentation: frågade du om stil (grafisk och visuell eller enkel och textbaserad) och om siffrorna ska visas som grafer? Säger varje grafs rubrik slutsatsen, och förklaras färgerna?
 - [ ] Spår C: levererades det format användaren valde? En HTML-fil: ligger CSS, JavaScript och bilder inne i filen, så att den bara behöver internet för typsnitten? Zip-fil: ligger `index.html` i roten och allt annat under `assets/`?
 - [ ] Är all text på svenska, utan utropstecken?
 - [ ] Följer texten `styleguide/sprak.html`: personlig men professionell, inga ord ur `voice.neverUse` och ingen överdrivet säljande text?

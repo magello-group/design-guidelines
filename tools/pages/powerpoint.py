@@ -44,6 +44,13 @@ def body(sg):
             ["Ändra efteråt", "Enkelt, via layouterna", "Möjligt, men textrutor och former ligger fritt"],
             ["Skriv till agenten", "<em>Gör ett utkast i PowerPoint-mallen. Jag ändrar själv efteråt.</em>", "<em>Gör en färdig presentation. Leverera .pptx och PDF.</em>"],
         ]) +
+        sg.sub("Agenten frågar också om stil och siffror", "Efter spåret frågar agenten hur presentationen ska kännas och hur siffror ska visas. Den ger ett förslag på båda.") +
+        sg.spec(["Fråga", "Val", "Förslag"], [
+            ["Vilken stil?", "<strong>Grafisk och visuell</strong>, med foton, ikoner, diagram och animationer där det passar. Eller <strong>enkel och textbaserad</strong>, med rubrik och korta punkter",
+             "Grafisk när någon presenterar, textbaserad när presentationen ska läsas på egen hand"],
+            ["Ska siffrorna visas som grafer?", "Tydliga grafer med en genomtänkt pedagogik och färger som betyder något, se <a href='komponenter.html#diagram'>Diagram</a>. Eller en tabell",
+             "Graf när siffrorna ska jämföras eller visa en utveckling, tabell när exakta värden ska slås upp"],
+        ]) +
         sg.use(do=["Ge agenten innehållet: anteckningar, ett dokument eller en gammal presentation",
                    "Säg vem som ska se presentationen och hur lång den ska vara",
                    "Be om PDF också om mottagaren kan sakna typsnitten"],

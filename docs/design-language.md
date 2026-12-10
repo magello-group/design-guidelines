@@ -68,7 +68,7 @@ Tillgångar (logotyper, ikoner, svartvita foton) ligger i `assets/logos/`, `asse
 ### 1. Inga linjer som avgränsare
 Vi delar inte upp innehåll med streck. Struktur skapas av luft, bakgrundsskiftningar och former. En linje säger "här slutar något", en form säger "här börjar något".
 - Undantag som får finnas: ljusa linjer inne i tabeller där läsbarheten kräver det, och ramen runt ett inmatningsfält. Aldrig som dekoration.
-- **Diagram och datavisualiseringar** får ha linjer, eftersom de bär data: axlar, stödlinjer och referenslinjer, till exempel ett mål eller ett snitt, i grått eller rosagrått. Dataserier i linjediagram får ha accentfärg, som ett undantag från princip 2. Exempel, rätt och fel, finns i avsnittet Diagram i `styleguide/komponenter.html`.
+- **Diagram och datavisualiseringar** får ha linjer, eftersom de bär data: axlar, stödlinjer och referenslinjer, till exempel ett mål eller ett snitt, i grått eller rosagrått. Dataserier i linjediagram får ha accentfärg, som ett undantag från princip 2, och accentfärger får visa status mot ett mål: grönt, orange och rött. Exempel, rätt och fel, finns i avsnittet Diagram i `styleguide/komponenter.html`.
 
 ### 2. Accentfärger är fyllnad, aldrig kant
 Magenta, blå, orange, grön, röd och gul fyller former, ikoner, knappar och text. De ritas aldrig som streck, understrykningar eller kantlinjer.
@@ -368,16 +368,17 @@ Ställ frågorna i ordning. Föreslå standardvalet (markerat med ★) om använ
 6. **Vilket är det enda budskap mottagaren ska minnas?** Det styr rubrik och struktur.
 7. **Finns texten redan, eller ska den skrivas?** Om den ska skrivas: ton enligt avsnittet Känsla och ton. Svenska.
 8. **Vilka bilder finns?** ★ Använd `assets/images/black-and-white/` (visas i Bildbanken). Egna foton görs om i bildverktyget. Nya foton görs svartvita och klipps i polygonform.
-9. **Finns siffror, citat, tidslinjer, processer eller jämförelser?** Då används de matchande mönstren i avsnittet Innehållsmönster.
+9. **Finns siffror, citat, tidslinjer, processer eller jämförelser?** Då används de matchande mönstren i avsnittet Innehållsmönster. **Fråga alltid om siffror ska visas som tydliga grafer.** Vill användaren det, bygg dem med pedagogiken och färgerna i avsnittet Diagram i `styleguide/komponenter.html`. ★ Graf när siffrorna ska jämföras eller visa en utveckling, tabell när läsaren ska slå upp exakta värden.
 10. **Ska något få en tydlig handling?** (Kontakta oss, läs mer, sök tjänsten.) Max en primär handling.
 
 ### Om formen
-11. **Hur dramatisk ska formen vara?** ★ Signaturytan på omslaget, lugna polygoner därefter. Mer dramatik på omslag och avdelare, mindre i brödtextsidor.
-12. **Ska en accentfärg lyftas?** ★ Magenta. Övriga accenter bara i ikoner och processteg.
-13. **Vilken ton: mer formell eller mer lekfull?** ★ Avskalat och tydligt, lekfullheten i formerna.
-14. **Finns referensmaterial som ska efterliknas eller undvikas?** Be om ett exempel och jämför med principerna.
+11. **Presentation: vilken stil?** Grafisk och visuell, med animationer där det passar, eller enkel och textbaserad. Ge ett förslag utifrån innehållet. ★ Grafisk och visuell om en talare visar presentationen, enkel och textbaserad om den ska läsas på egen hand.
+12. **Hur dramatisk ska formen vara?** ★ Signaturytan på omslaget, lugna polygoner därefter. Mer dramatik på omslag och avdelare, mindre i brödtextsidor.
+13. **Ska en accentfärg lyftas?** ★ Magenta. Övriga accenter bara i ikoner, processteg och diagram.
+14. **Vilken ton: mer formell eller mer lekfull?** ★ Avskalat och tydligt, lekfullheten i formerna.
+15. **Finns referensmaterial som ska efterliknas eller undvikas?** Be om ett exempel och jämför med principerna.
 
 ### Om leveransen
-15. **Vilket format ska levereras?** (.pptx, .docx, .pdf, .png, .svg.) Bädda in typsnitten eller exportera till PDF om mottagaren saknar Roboto.
-16. **Ska materialet kunna uppdateras av någon annan?** Då används mallens formatmallar (Rubrik 1–6, tabellformat) i stället för manuell formatering.
-17. **Ska det vara tillgängligt (läsbart av skärmläsare)?** Då behövs alt-texter, tydlig rubrikstruktur och kontrast enligt avsnittet Färger.
+16. **Vilket format ska levereras?** (.pptx, .docx, .pdf, .png, .svg.) Bädda in typsnitten eller exportera till PDF om mottagaren saknar Roboto.
+17. **Ska materialet kunna uppdateras av någon annan?** Då används mallens formatmallar (Rubrik 1–6, tabellformat) i stället för manuell formatering.
+18. **Ska det vara tillgängligt (läsbart av skärmläsare)?** Då behövs alt-texter, tydlig rubrikstruktur och kontrast enligt avsnittet Färger.

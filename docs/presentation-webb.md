@@ -108,6 +108,7 @@ Ordning i en vanlig presentation: Förstasida → Påstående → Avdelare → i
 ## Kontroll före leverans
 
 - [ ] Frågade du vilket spår som gäller?
+- [ ] Frågade du om stil (grafisk och visuell eller enkel och textbaserad) och om siffrorna ska visas som grafer? Graferna följer avsnittet Diagram i `styleguide/komponenter.html`.
 - [ ] Har förstasidan signaturytan med webbens polygon och logotyp?
 - [ ] Har bild 2 och framåt ikonlogotypen i övre högra hörnet, utom där hörnet har bakgrund?
 - [ ] Är alla rubriker svart Roboto Condensed Medium, utan magenta?

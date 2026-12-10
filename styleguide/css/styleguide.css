@@ -236,6 +236,12 @@
 .sg-chart__dot { fill: var(--mg-magenta); }
 .sg-chart__bar { fill: var(--mg-rose-200); }
 .sg-chart__bar--hi { fill: var(--mg-magenta); }
+.sg-chart__bar--green { fill: var(--mg-green); }
+.sg-chart__bar--orange { fill: var(--mg-orange); }
+.sg-chart__bar--red { fill: var(--mg-red); }
+.sg-chart .sg-chart__name { font-family: var(--mg-font-head); font-size: 11px; font-weight: 700; fill: var(--mg-black); }
+.sg-chart .sg-chart__val { font-family: var(--mg-font-head); font-size: 11px; font-weight: 700; fill: var(--mg-black); paint-order: stroke; stroke: var(--mg-white); stroke-width: 3px; stroke-linejoin: round; }
+.sg-chart__legend text { font-family: var(--mg-font-head); font-size: 10px; }
 .sg-chart__vals text { font-size: 11px; font-weight: 500; fill: var(--mg-black); }
 .sg-chart__vals .sg-chart__val--hi { fill: var(--mg-white); }
 .sg-chart__bad-frame { fill: none; stroke: var(--mg-magenta); stroke-width: 2; }
