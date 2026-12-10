@@ -34,6 +34,7 @@ Referensmaterial: `assets/templates/Powerpoint-mall-howto.pptx` och `assets/temp
 | `styleguide/bilder-ikoner.html` | Svartvita foton, platta över bild, personbilder, ikonbibliotek |
 | `styleguide/avstand-rorelse.html` | Avståndsskala, layout, brytpunkter, rörelse |
 | `styleguide/komponenter.html` | Knappar, kort, processteg, citat, infoblock, tabell, tidslinje, kontaktkort |
+| `styleguide/tabeller-diagram.html` | Tabell eller diagram, bra tabeller med siffror och status, diagram med pedagogik och färger |
 | `styleguide/sektioner.html` | Sidtyper, sidhuvud, rosa sektion, bild och text, case, artikellayout |
 | `styleguide/formular-feedback.html` | Fält, val, uppladdning, pills, toast, laddning |
 | `styleguide/navigation.html` | Header, dropdown, sidospår, mobilmeny, brödsmula |
@@ -68,7 +69,7 @@ Tillgångar (logotyper, ikoner, svartvita foton) ligger i `assets/logos/`, `asse
 ### 1. Inga linjer som avgränsare
 Vi delar inte upp innehåll med streck. Struktur skapas av luft, bakgrundsskiftningar och former. En linje säger "här slutar något", en form säger "här börjar något".
 - Undantag som får finnas: ljusa linjer inne i tabeller där läsbarheten kräver det, och ramen runt ett inmatningsfält. Aldrig som dekoration.
-- **Diagram och datavisualiseringar** får ha linjer, eftersom de bär data: axlar, stödlinjer och referenslinjer, till exempel ett mål eller ett snitt, i grått eller rosagrått. Dataserier i linjediagram får ha accentfärg, som ett undantag från princip 2, och accentfärger får visa status mot ett mål: grönt, orange och rött. Exempel, rätt och fel, finns i avsnittet Diagram i `styleguide/komponenter.html`.
+- **Diagram och datavisualiseringar** får ha linjer, eftersom de bär data: axlar, stödlinjer och referenslinjer, till exempel ett mål eller ett snitt, i grått eller rosagrått. Dataserier i linjediagram får ha accentfärg, som ett undantag från princip 2, och accentfärger får visa status mot ett mål: grönt, orange och rött. Exempel, rätt och fel, finns i avsnittet Diagram i `styleguide/tabeller-diagram.html`.
 
 ### 2. Accentfärger är fyllnad, aldrig kant
 Magenta, blå, orange, grön, röd och gul fyller former, ikoner, knappar och text. De ritas aldrig som streck, understrykningar eller kantlinjer.
@@ -368,7 +369,7 @@ Ställ frågorna i ordning. Föreslå standardvalet (markerat med ★) om använ
 6. **Vilket är det enda budskap mottagaren ska minnas?** Det styr rubrik och struktur.
 7. **Finns texten redan, eller ska den skrivas?** Om den ska skrivas: ton enligt avsnittet Känsla och ton. Svenska.
 8. **Vilka bilder finns?** ★ Använd `assets/images/black-and-white/` (visas i Bildbanken). Egna foton görs om i bildverktyget. Nya foton görs svartvita och klipps i polygonform.
-9. **Finns siffror, citat, tidslinjer, processer eller jämförelser?** Då används de matchande mönstren i avsnittet Innehållsmönster. **Fråga alltid om siffror ska visas som tydliga grafer.** Vill användaren det, bygg dem med pedagogiken och färgerna i avsnittet Diagram i `styleguide/komponenter.html`. ★ Graf när siffrorna ska jämföras eller visa en utveckling, tabell när läsaren ska slå upp exakta värden.
+9. **Finns siffror, citat, tidslinjer, processer eller jämförelser?** Då används de matchande mönstren i avsnittet Innehållsmönster. **Fråga alltid om siffror ska visas som tydliga grafer.** Vill användaren det, bygg dem med pedagogiken och färgerna i avsnittet Diagram i `styleguide/tabeller-diagram.html`. ★ Graf när siffrorna ska jämföras eller visa en utveckling, tabell när läsaren ska slå upp exakta värden.
 10. **Ska något få en tydlig handling?** (Kontakta oss, läs mer, sök tjänsten.) Max en primär handling.
 
 ### Om formen

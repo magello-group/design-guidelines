@@ -3215,7 +3215,7 @@ design-guidelines/
 │   ├── js/magello.js             ← ALL JS (header, sidospår, mobilmeny, dropdown). Kopiera rakt av
 │   ├── img/                      ← Skärmdumpar av navigationens lägen
 │   └── index.html, farg.html, form.html, typografi.html, bilder-ikoner.html,
-│       avstand-rorelse.html, komponenter.html, sektioner.html,
+│       avstand-rorelse.html, komponenter.html, tabeller-diagram.html, sektioner.html,
 │       formular-feedback.html, navigation.html, markdown.html
 └── tools/                        ← Byggscript: sidor, SVG-former, navigationsbilder
 ```

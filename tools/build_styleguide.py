@@ -50,6 +50,7 @@ NAV = [
     ]),
     ("Byggstenar", "komponenter.html", [
         ("Komponenter", "komponenter.html"),
+        ("Tabeller &amp; diagram", "tabeller-diagram.html"),
         ("Sektioner", "sektioner.html"),
         ("Formulär &amp; feedback", "formular-feedback.html"),
         ("Markdown", "markdown.html"),
@@ -69,7 +70,7 @@ NAV = [
 FEATURED = ("Tokens (JSON)", "../tokens/tokens.json")
 
 PAGES = ["index", "farg", "form", "typografi", "sprak", "typsnitt", "bilder-ikoner", "bildbank", "kundlogotyper", "linkedin-banners", "avstand-rorelse", "ljud",
-         "komponenter", "sektioner", "formular-feedback", "navigation", "markdown", "powerpoint", "word",
+         "komponenter", "tabeller-diagram", "sektioner", "formular-feedback", "navigation", "markdown", "powerpoint", "word",
          "e-postsignatur"]
 
 

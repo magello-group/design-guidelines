@@ -1,6 +1,6 @@
 PAGE = dict(
     title="Komponenter", kicker="Byggstenar",
-    lead="Knappar, kort, processteg, citat, tabeller, diagram och mer. Varje komponent visas levande, med när den ska användas, när den inte ska det och markupen att kopiera.",
+    lead="Knappar, kort, processteg, citat, tabeller och mer. Varje komponent visas levande, med när den ska användas, när den inte ska det och markupen att kopiera.",
 )
 
 IMG = "../assets/images/black-and-white/"
@@ -96,7 +96,8 @@ def body(sg):
                 '<tr><td>Testautomatisering</td><td>Mid</td><td>ISTQB</td><td>Omgående</td></tr></tbody>'
                 '<tfoot><tr><td colspan="4">3 konsulter · Uppdaterad 2026-10-19</td></tr></tfoot></table></div>', "plain") +
         sg.use(do=["Lägg tabellen i <code>.mg-table-wrap</code> så den scrollar sidledes på mobil", "Vänsterjustera text, högerjustera siffror", "Använd <code>&lt;tfoot&gt;</code> för summering"],
-               dont=["Mörka linjer eller accentfärgade linjer", "Tabeller för layout", "Fler än sex kolumner på mobil utan scroll"]))
+               dont=["Mörka linjer eller accentfärgade linjer", "Tabeller för layout", "Fler än sex kolumner på mobil utan scroll"],
+               note=["Fler exempel på bra tabeller, och diagram, finns på <a href='tabeller-diagram.html'>Tabeller och diagram</a>"]))
 
     # ---------------------------------------------------------- tidslinje
     timeline = sg.block("tidslinje", "Komponent", "Tidslinje",
@@ -116,116 +117,4 @@ def body(sg):
         sg.demo('<section class="mg-cta" style="padding-block:0"><div class="mg-cta__inner" style="padding-inline:0"><h2 class="mg-cta__heading">Redo att ta nästa steg?</h2><p class="mg-cta__text">Oavsett om ni vill utforska ett specifikt område eller diskutera en bredare utmaning — vi lyssnar gärna.</p><a class="mg-btn mg-btn--primary" href="#kontakt">Kontakta oss</a></div></section>', "plain") +
         sg.use(do=["Kontaktkort: namn, titel, e-post, telefon. Foto svartvitt", "Uppmaning: rubrik, en kort text och en primär knapp", "Placera uppmaningen sist på sidan, före sidfoten"],
                dont=["Mer än en primär handling i uppmaningen", "Färgfoto i kontaktkortet"]))
-    # ---------------------------------------------------------- diagram
-    months = "".join(f'<text x="{x}" y="166">{m}</text>' for x, m in zip(range(45, 281, 47), ["jan", "feb", "mar", "apr", "maj", "jun"]))
-    series = '<polyline class="sg-chart__series" points="45,111 92,98 139,78.5 186,91.5 233,65.5 280,52.5"/>'
-    line_ok = ('<svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Linjediagram i magenta med grå streckad referenslinje för målet 90 procent">'
-               '<line class="sg-chart__axis" x1="40" y1="150" x2="285" y2="150"/>'
-               '<line class="sg-chart__grid" x1="40" y1="117.5" x2="285" y2="117.5"/><line class="sg-chart__grid" x1="40" y1="52.5" x2="285" y2="52.5"/>'
-               '<line class="sg-chart__ref sg-chart__ref--dashed" x1="40" y1="85" x2="285" y2="85"/>'
-               '<text class="sg-chart__note" x="283" y="80" text-anchor="end">Mål 90 %</text>'
-               + series + '<circle class="sg-chart__dot" cx="280" cy="52.5" r="4"/>'
-               '<g class="sg-chart__ticks" text-anchor="end"><text x="34" y="153">80</text><text x="34" y="88">90</text><text x="34" y="56">95</text></g>'
-               f'<g class="sg-chart__ticks" text-anchor="middle">{months}</g></svg>')
-    bars_ok = ('<svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Stapeldiagram där fjärde kvartalet är magenta och övriga rosagrå, med en grå linje för snittet">'
-               '<polygon class="sg-chart__bar" points="57,150 93,150 92,88 58,86"/>'
-               '<polygon class="sg-chart__bar" points="117,150 153,150 152,57 118,55"/>'
-               '<polygon class="sg-chart__bar" points="177,150 213,150 212,73 178,71"/>'
-               '<polygon class="sg-chart__bar sg-chart__bar--hi" points="237,150 273,150 272,36 238,34"/>'
-               '<line class="sg-chart__axis" x1="40" y1="150" x2="285" y2="150"/>'
-               '<line class="sg-chart__ref" x1="40" y1="63" x2="285" y2="63"/>'
-               '<text class="sg-chart__note" x="42" y="58">Snitt 16,8</text>'
-               '<g class="sg-chart__vals" text-anchor="middle"><text x="75" y="105">12</text><text x="135" y="74">18</text><text x="195" y="90">15</text>'
-               '<text class="sg-chart__val--hi" x="255" y="53">22</text></g>'
-               '<g class="sg-chart__ticks" text-anchor="middle"><text x="75" y="166">Q1</text><text x="135" y="166">Q2</text><text x="195" y="166">Q3</text><text x="255" y="166">Q4</text></g></svg>')
-    line_bad = ('<svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Felaktigt diagram med magenta referenslinje, blå stödlinjer och en ram i magenta">'
-                '<rect class="sg-chart__bad-frame" x="36" y="20" width="252" height="132"/>'
-                '<line class="sg-chart__bad-grid" x1="40" y1="117.5" x2="285" y2="117.5"/><line class="sg-chart__bad-grid" x1="40" y1="52.5" x2="285" y2="52.5"/>'
-                '<line class="sg-chart__bad-ref" x1="40" y1="85" x2="285" y2="85"/>'
-                '<polyline class="sg-chart__series sg-chart__series--orange" points="45,111 92,98 139,78.5 186,91.5 233,65.5 280,52.5"/>'
-                f'<g class="sg-chart__ticks" text-anchor="middle">{months}</g></svg>')
-    def hbar(x0, x1, y, h=16, cls=""):
-        return f'<polygon class="sg-chart__bar {cls}" points="{x0},{y+1} {x1},{y} {x1-1},{y+h} {x0},{y+h}"/>'
-    def legend(items):
-        out, x = "", 0
-        for cls, label in items:
-            out += f'<polygon class="sg-chart__bar {cls}" points="{x},4 {x+10},3 {x+10},13 {x},14"/><text x="{x+15}" y="13">{label}</text>'
-            x += 22 + len(label) * 5.4
-        return f'<g class="sg-chart__legend">{out}</g>'
-    people = [("Anna", 32, "sg-chart__bar--green"), ("Björn", 24, "sg-chart__bar--green"), ("Cecilia", 17, "sg-chart__bar--green"),
-              ("David", 6, "sg-chart__bar--orange"), ("Erik", -4, "sg-chart__bar--red")]
-    rows = ""
-    for i, (name, v, cls) in enumerate(people):
-        y = 30 + i * 25
-        x1 = 120 + v * 4
-        rows += hbar(min(120, x1), max(120, x1), y, cls=cls)
-        rows += f'<text class="sg-chart__name" x="{min(120, x1) - 6}" y="{y + 12}" text-anchor="end">{name}</text>'
-        rows += f'<text class="sg-chart__val" x="{max(120, x1) + 6}" y="{y + 12}">{"+" if v > 0 else "−" if v < 0 else ""}{abs(v)} %</text>'
-    status_ok = ('<svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Liggande staplar sorterade efter marginal. Tre gröna når över 15 procent, en orange ligger mellan 0 och 15 och en röd ligger under break even. En streckad grå linje visar målet 20 procent.">'
-                 + legend([("sg-chart__bar--green", "Över 15 %"), ("sg-chart__bar--orange", "0–15 %"), ("sg-chart__bar--red", "Under 0")])
-                 + '<line class="sg-chart__axis" x1="120" y1="26" x2="120" y2="152"/>' + rows +
-                 '<line class="sg-chart__ref sg-chart__ref--dashed" x1="200" y1="24" x2="200" y2="156"/>'
-                 '<text class="sg-chart__note" x="200" y="170" text-anchor="middle">Mål 20 %</text></svg>')
-    act, fc = [12, 15, 11, 17, 19, 16], [18, 21, 23]
-    cols = ""
-    for i, v in enumerate(act + fc):
-        x = 44 + i * 26
-        top = 150 - v * 4.5
-        cls = "sg-chart__bar--hi" if i < len(act) else ""
-        cols += f'<polygon class="sg-chart__bar {cls}" points="{x},150 {x+18},150 {x+18},{top+1} {x},{top-1}"/>'
-        cols += f'<text class="sg-chart__val" x="{x+9}" y="{top-6}" text-anchor="middle">{v}</text>'
-    labels = "".join(f'<text x="{53 + i*26}" y="166">{m}</text>' for i, m in enumerate(["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep"]))
-    forecast_ok = ('<svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Staplar för utfall januari till juni i magenta och prognos juli till september i rosagrått, åtskilda av en lodrät streckad linje. En grå streckad linje visar budget 18.">'
-                   + legend([("sg-chart__bar--hi", "Utfall"), ("", "Prognos")]) + cols +
-                   '<line class="sg-chart__axis" x1="38" y1="150" x2="285" y2="150"/>'
-                   '<line class="sg-chart__ref sg-chart__ref--dashed" x1="38" y1="69" x2="285" y2="69"/>'
-                   '<text class="sg-chart__note" x="40" y="64">Budget 18</text>'
-                   '<line class="sg-chart__ref sg-chart__ref--dashed" x1="199" y1="22" x2="199" y2="152"/>'
-                   f'<g class="sg-chart__ticks" text-anchor="middle">{labels}</g></svg>')
-    fig = lambda ok, title, svg, text: (f'<figure class="sg-chart-card"><span class="sg-demo-label">{"Rätt" if ok else "Fel"}</span>'
-                                        f'<p class="sg-chart-card__title">{title}</p>{svg}<figcaption>{text}</figcaption></figure>')
-    charts = sg.block("diagram", "Komponent", "Diagram och datavisualiseringar",
-        "I diagram får linjer bära data. Dataserien har accentfärg, eftersom den är det läsaren ska se. "
-        "Axlar, stödlinjer och referenslinjer, som ett mål eller ett snitt, är grå eller rosagrå och ger sammanhang.",
-        sg.demo('<div class="sg-three">' +
-                fig(True, "Tillgänglighet per månad", line_ok, "Dataserien i magenta. Målet som streckad referenslinje i grått. Stödlinjer i rosagrått.") +
-                fig(True, "Leveranser per kvartal", bars_ok, "Staplarna är polygoner. Magenta lyfter det viktiga kvartalet. Snittet är en heldragen grå linje.") +
-                fig(False, "Tillgänglighet per månad", line_bad, "Referenslinjen i magenta konkurrerar med datan. Ram i accentfärg och blå stödlinjer är dekoration.") +
-                '</div>', "white") +
-        sg.demo('<div class="sg-two">' +
-                fig(True, "Fyra konsulter når målet på 20 %", status_ok, "Rubriken säger slutsatsen. Staplarna är sorterade, värdena står vid staplarna och färgerna visar status mot målet, förklarade ovanför.") +
-                fig(True, "Prognosen ligger över budget från augusti", forecast_ok, "Utfallet i magenta, prognosen i rosagrått och en streckad linje där prognosen börjar. Budgeten är en streckad grå referenslinje.") +
-                '</div>', "white") +
-        sg.sub("Pedagogik", "Ett diagram ska gå att förstå på några sekunder. Bygg det i den här ordningen.") +
-        sg.spec(["Steg", "Så gör du"], [
-            ["Ett budskap", "Bestäm vad läsaren ska se. Ett diagram per budskap"],
-            ["Rubriken säger slutsatsen", "Till exempel <em>Fyra konsulter når målet på 20 %</em>. En etikett ovanför säger vad som mäts och i vilken enhet, till exempel <em>Timpris mot break even, november</em>"],
-            ["Rätt diagramtyp", "Utveckling över tid: staplar eller linje per månad. Jämförelse mellan personer eller delar: liggande staplar"],
-            ["Sortera", "Störst först, så att ordningen berättar. Tid läses alltid från vänster till höger"],
-            ["Värden vid staplarna", "Skriv ut värdena och hoppa över värdeaxeln. Underlaget får stå i grått bredvid, till exempel <em>1 100 / 788</em>"],
-            ["Visa målet", "Mål, budget eller gräns som referenslinje med etikett direkt vid linjen"],
-            ["Färger som betyder något", "Förklara färgerna i en teckenförklaring ovanför diagrammet. Samma färg betyder samma sak i hela presentationen"],
-            ["Skilj utfall från prognos", "Utfall i magenta, prognos i rosagrått och en lodrät streckad linje där prognosen börjar"],
-            ["Animera med måtta", "I en grafisk presentation får staplarna växa fram en i taget i läsordning, med värdet när stapeln är klar. Inga animationer i en textbaserad presentation, och inga när <code>prefers-reduced-motion</code> är på"],
-        ]) +
-        sg.spec(["Del", "Färg", "Linje"], [
-            ["Dataserie (linjediagram)", "Accentfärg, magenta först", "2–2,5 px, rundade fogar"],
-            ["Staplar", "Rosagrå 200, magenta för det som ska lyftas", "Ingen. Fyllda polygoner, inga rundade hörn"],
-            ["Status mot ett mål", "Grön når målet, orange ligger nära, röd ligger under gränsen", "Ingen. Fyllda polygoner"],
-            ["Prognos och jämförelse", "Rosagrå 200, bredvid utfallet i magenta", "Ingen. Fyllda polygoner"],
-            ["Referenslinje (mål, snitt, gräns)", "Grå 300 eller text-2, med etikett", "1,5 px, heldragen eller streckad"],
-            ["Axel", "Rosagrå 200", "1 px, bara baslinjen"],
-            ["Stödlinjer", "Rosagrå 100", "1 px, få och vågräta"],
-            ["Etiketter och värden", "Text-2. Värden i staplarna, vita i en magenta stapel", "Roboto, minst 10 px"],
-        ]) +
-        sg.use(do=["Låt en dataserie bära accentfärgen och resten vara rosagrå",
-                   "Skriv ut vad referenslinjen betyder direkt vid linjen, till exempel <em>Mål 90 %</em>",
-                   "Rita staplar som polygoner med lite liv i topparna, som andra former"],
-               dont=["Referenslinjer eller stödlinjer i accentfärg",
-                     "Ramar runt diagrammet eller understrukna diagramrubriker",
-                     "Fler än fyra accentfärger i samma diagram",
-                     "Färger utan förklaring, eller samma färg för olika saker",
-                     "Rubriker som bara säger vad diagrammet visar, till exempel <em>Resultat per månad</em>"],
-               note=["Undantaget från regel 1 och 2 gäller bara linjer och färger som bär data. Allt runt diagrammet följer de vanliga reglerna",
-                     "Gul klarar inte kontrasten mot vitt. Använd orange för <em>nära målet</em>"]))
-    return buttons + cards + steps + quote + table + charts + timeline + contact
+    return buttons + cards + steps + quote + table + timeline + contact

@@ -222,6 +222,7 @@
 
 /* Diagram på Komponenter: linjer får bära data (D-72) */
 .sg-chart-card { margin: 0; }
+.sg-table-bad td { text-align: center; }
 .sg-chart-card__title { font: 700 1rem/1.2 var(--mg-font-head); margin: 0; }
 .sg-chart-card figcaption { font-size: .8125rem; color: var(--mg-text-2); line-height: 1.5; }
 .sg-chart { display: block; width: 100%; height: auto; }

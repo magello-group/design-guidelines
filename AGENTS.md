@@ -12,6 +12,7 @@ Du ska skapa eller ändra grafisk kommunikation för Magello: webb, dokument, pr
 |---|---|
 | **Alla uppdrag** | `docs/design-language.md` (designspråket i ord, sju principer) |
 | **Webb, UI, Strapi** | `docs/design-guidelines-web.md`, öppna `styleguide/` och kopiera `styleguide/css/magello.css` + `styleguide/js/magello.js` **oförändrade**. Med Tailwind: importera även `tokens/tailwind.css` (v4-tema) |
+| **Tabeller, diagram och siffror** | `styleguide/tabeller-diagram.html`: tabell eller diagram, bra tabeller (högerjusterade siffror med `.mg-num`, status med `.mg-status`) och diagram med pedagogik och färger |
 | **All text** (webb, dokument, presentationer, CV, LinkedIn, e-post) | `styleguide/sprak.html`: tonen (personligt men professionellt), ord vi använder (till exempel *tech-partner*) och ord vi aldrig använder (till exempel *gedigen*, som ersätts med *lång*, och överdrivet säljande text). Värdena finns i `voice` i `tokens/tokens.json` |
 | **Word** | `docs/design-language.md`, `docs/office-mallar.md`, `styleguide/word.html` och mallen `assets/templates/Word-mall.dotx` |
 | **PowerPoint** | **Fråga först vilket spår som gäller** (se avsnitt 2). Spår A, PowerPoint för manuell framtagning: `docs/office-mallar.md`, `styleguide/powerpoint.html`, `styleguide/typsnitt.html` (Kattux) och `assets/templates/Powerpoint-mall.potx`. Spår B, PowerPoint för AI-framtagning: `docs/presentation-webb.md` och `tools/presentation/`. Spår C, webbpresentation i HTML: `styleguide/presentationer/` (mall, exempel och README), `styleguide/css/magello-deck.css` och `styleguide/js/magello-deck.js` |
@@ -46,7 +47,7 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
      - **Enkel och textbaserad.** En rubrik och några korta punkter per bild, utan animationer. Passar arbetsmöten, beslutsunderlag och material som ska läsas utan talare.
 
      ★ Grafisk och visuell om presentationen visas av en talare, enkel och textbaserad om den ska läsas på egen hand.
-   - **Finns siffror? Fråga alltid om de ska visas som tydliga grafer.** Vill användaren det, bygg graferna med en genomtänkt pedagogik och färger som betyder något, enligt avsnittet Diagram i `styleguide/komponenter.html`. Accentfärger får användas i grafer.
+   - **Finns siffror? Fråga alltid om de ska visas som tydliga grafer.** Vill användaren det, bygg graferna med en genomtänkt pedagogik och färger som betyder något, enligt avsnittet Diagram i `styleguide/tabeller-diagram.html`. Accentfärger får användas i grafer.
      ★ Graf när siffrorna ska jämföras eller visa en utveckling, tabell när läsaren ska slå upp exakta värden.
 2. **Bygg med tokens, inte med ögonmått.** Färger, typsnitt, avstånd och former hämtas ur `tokens/tokens.json` eller `magello.css`. Hitta aldrig på mellanvärden.
 3. **Kopiera, skriv inte om.** På webben kopierar du `magello.css` och `magello.js`. Markup kopierar du från motsvarande styleguide-sida.
@@ -56,8 +57,8 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
 
 ## 3. Hårda regler (bryt aldrig utan att fråga)
 
-1. **Inga linjer som avgränsare.** Struktur skapas av luft, bakgrundsskiften och former. Undantag: hårlinjer i tabellceller, ramen runt formulärfält och mobilmenyns listor, i rosagrått. I diagram och datavisualiseringar får linjer användas: axlar, stödlinjer och referenslinjer (till exempel mål eller snitt) i grått eller rosagrått, och dataserier i linjediagram, som får ha accentfärg. Exempel och mått: avsnittet Diagram i `styleguide/komponenter.html`.
-2. **Accentfärger är fyllnad, aldrig kant, streck eller understrykning.** Magenta, blå, orange, grön, röd, gul fyller former, ikoner, knappar och text. I diagram får accentfärgerna bära betydelse, till exempel grön, orange och röd för status mot ett mål. Se avsnittet Diagram i `styleguide/komponenter.html`.
+1. **Inga linjer som avgränsare.** Struktur skapas av luft, bakgrundsskiften och former. Undantag: hårlinjer i tabellceller, ramen runt formulärfält och mobilmenyns listor, i rosagrått. I diagram och datavisualiseringar får linjer användas: axlar, stödlinjer och referenslinjer (till exempel mål eller snitt) i grått eller rosagrått, och dataserier i linjediagram, som får ha accentfärg. Exempel och mått: avsnittet Diagram i `styleguide/tabeller-diagram.html`.
+2. **Accentfärger är fyllnad, aldrig kant, streck eller understrykning.** Magenta, blå, orange, grön, röd, gul fyller former, ikoner, knappar och text. I diagram får accentfärgerna bära betydelse, till exempel grön, orange och röd för status mot ett mål. Se avsnittet Diagram i `styleguide/tabeller-diagram.html`.
 3. **Alla synliga former är polygoner.** Ingen kant är exakt vågrät eller lodrät. Hörnen avviker 2–7 %. Inga rundade hörn (personbilder är enda cirkeln).
 4. **Foton är alltid svartvita** (`grayscale(1) contrast(1.05)`) och beskurna i polygonform. Ikoner är alltid i full färg.
 5. **Rosagrått är kärnan.** Sidan är i huvudsak svart, vit och rosagrå. Magenta används sparsamt: primär knapp, sektionsrubrik, länk, utvalt ord.

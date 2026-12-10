@@ -1967,6 +1967,29 @@ img {
 .mg-prose tbody tr:nth-child(even) { background: var(--mg-rose-50); }
 .mg-table tbody td:first-child,
 .mg-prose tbody td:first-child { font-weight: 700; }
+.mg-table .mg-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mg-table--compare thead th:first-child { background: transparent; border-top-color: transparent; border-left-color: transparent; }
+.mg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.mg-status::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: none;
+  background: var(--mg-status, var(--mg-grey-300));
+  clip-path: polygon(0 6%, 100% 0, 94% 100%, 4% 94%);
+}
+.mg-status--good { --mg-status: var(--mg-green); }
+.mg-status--near { --mg-status: var(--mg-orange); }
+.mg-status--bad  { --mg-status: var(--mg-red); }
 .mg-table tfoot td {
   font-weight: 700;
   border-top: 2px solid var(--mg-rose-300);

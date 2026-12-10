@@ -48,7 +48,7 @@ def body(sg):
         sg.spec(["Fråga", "Val", "Förslag"], [
             ["Vilken stil?", "<strong>Grafisk och visuell</strong>, med foton, ikoner, diagram och animationer där det passar. Eller <strong>enkel och textbaserad</strong>, med rubrik och korta punkter",
              "Grafisk när någon presenterar, textbaserad när presentationen ska läsas på egen hand"],
-            ["Ska siffrorna visas som grafer?", "Tydliga grafer med en genomtänkt pedagogik och färger som betyder något, se <a href='komponenter.html#diagram'>Diagram</a>. Eller en tabell",
+            ["Ska siffrorna visas som grafer?", "Tydliga grafer med en genomtänkt pedagogik och färger som betyder något, se <a href='tabeller-diagram.html#diagram'>Diagram</a>. Eller en tabell",
              "Graf när siffrorna ska jämföras eller visa en utveckling, tabell när exakta värden ska slås upp"],
         ]) +
         sg.use(do=["Ge agenten innehållet: anteckningar, ett dokument eller en gammal presentation",
