@@ -6,7 +6,7 @@ TOOL = "https://linkedin-profile-image.magello.se"
 
 PAGE = dict(
     title="Bildbank", kicker="Bilder",
-    lead="Magellos svartvita foton från kontor, möten och event. Ladda ned dem i full storlek. Behöver du en profilbild, en LinkedIn-bild eller en egen miljöbild gör du den i bildverktyget.",
+    lead="Magellos svartvita foton från kontor, möten och event, och profilbilder på kontaktpersonerna. Ladda ned dem i full storlek. Behöver du en profilbild, en LinkedIn-bild eller en egen miljöbild gör du den i bildverktyget.",
     actions=[("Till bildverktyget", TOOL, "primary"),
              ("Så används bilderna", "bilder-ikoner.html", "secondary")],
 )
@@ -22,7 +22,16 @@ GROUPS = [
     ("workshop", "Workshop"),
     ("event", "Event"),
     ("powerpoint", "Till presentationer"),
+    ("profil", "Profilbilder"),
 ]
+
+# Visningsnamn för profilbilderna (filnamnen saknar å, ä och ö)
+PROFILE_NAMES = {
+    "amir-suhonjic": "Amir Suhonjic", "claes-ulvang": "Claes Ulväng", "dag-reuterskiold": "Dag Reuterskiöld",
+    "johan-ytterberg": "Johan Ytterberg", "louise-englund": "Louise Englund", "maria-waldenstrom": "Maria Waldenström",
+    "milad-amjad": "Milad Amjad", "moa-gardell": "Moa Gardell", "patric-jansson": "Patric Jansson",
+    "sandra-thelander-svensson": "Sandra Thelander Svensson", "tommy-paanola": "Tommy Paanola",
+}
 
 TOOLS = [
     ("Ny profilbild", "Svartvit profilbild med Magellos rosa ton."),
@@ -47,6 +56,16 @@ def figure(path, i):
     name = path.name
     stem = path.stem
     variant = "a" if i % 2 == 0 else "c"
+    if stem.startswith("profil-"):
+        label = PROFILE_NAMES.get(stem[7:], stem)
+        full = IMG + name
+        return (f'<figure class="sg-photo">'
+                f'<a href="{full}" target="_blank" rel="noopener">'
+                f'<img class="sg-photo__round" src="{THUMB}{stem}-{path.suffix[1:].lower()}.jpg" loading="lazy" '
+                f'onerror="this.onerror=null;this.src=\'{full}\'" alt="{label}"></a>'
+                f'<figcaption><span class="sg-photo__name">{label}</span>'
+                f'<a class="sg-photo__dl" href="{full}" download>Ladda ned · {path.suffix[1:].upper()} · {size(path)}</a>'
+                f'</figcaption></figure>')
     full = IMG + name
     return (f'<figure class="sg-photo">'
             f'<a href="{full}" target="_blank" rel="noopener">'

@@ -177,6 +177,7 @@
 .sg-photo { margin: 0; }
 .sg-photo > a { display: block; }
 .sg-photo img { display: block; background: var(--mg-rose-100); }
+.sg-photo .sg-photo__round { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .sg-photo figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: var(--mg-space-3); }
 .sg-photo__name { font: 700 .875rem/1.3 var(--mg-font-head); color: var(--mg-black); }
 .sg-photo__dl { font-size: .8125rem; line-height: 1.4; color: var(--mg-magenta); text-decoration: none; }
