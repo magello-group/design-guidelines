@@ -60,7 +60,7 @@ Texten räcker inte för att få rätt utseende. **Facit är `styleguide/` (leva
 1. **Inga linjer som avgränsare.** Struktur skapas av luft, bakgrundsskiften och former. Undantag: hårlinjer i tabellceller, ramen runt formulärfält och mobilmenyns listor, i rosagrått. I diagram och datavisualiseringar får linjer användas: axlar, stödlinjer och referenslinjer (till exempel mål eller snitt) i grått eller rosagrått, och dataserier i linjediagram, som får ha accentfärg. Exempel och mått: avsnittet Diagram i `styleguide/tabeller-diagram.html`.
 2. **Accentfärger är fyllnad, aldrig kant, streck eller understrykning.** Magenta, blå, orange, grön, röd, gul fyller former, ikoner, knappar och text. I diagram får accentfärgerna bära betydelse, till exempel grön, orange och röd för status mot ett mål. Se avsnittet Diagram i `styleguide/tabeller-diagram.html`.
 3. **Alla synliga former är polygoner.** Ingen kant är exakt vågrät eller lodrät. Hörnen avviker 2–7 %. Inga rundade hörn (personbilder är enda cirkeln).
-4. **Foton är alltid svartvita** (`grayscale(1) contrast(1.05)`) och beskurna i polygonform. Ikoner är alltid i full färg.
+4. **Foton är alltid svartvita** (`grayscale(1) contrast(1.05)`) och beskurna i polygonform. Ikoner är alltid i full färg. Undantag: **skärmdumpar och filmer av ett program** får alltid vara verklighetstrogna, i färg och med programmets eget utseende, så att programmet känns igen. Det gäller i instruktioner och i annat material. Formspråket gäller runt dem. Se avsnittet Skärmdumpar i `styleguide/bilder-ikoner.html`.
 5. **Rosagrått är kärnan.** Sidan är i huvudsak svart, vit och rosagrå. Magenta används sparsamt: primär knapp, sektionsrubrik, länk, utvalt ord.
 6. **Typsnitt:** Roboto Condensed för allt som signalerar (rubriker, knappar, etiketter), Roboto för allt som berättar (brödtext). Inga andra typsnitt. Undantag: specialtypsnittet **Kattux** (Kattux Abc 20) får användas vid speciella tillfällen, främst i PowerPoint, för ett kort budskap i stor storlek (minst 28 pt), högst ett element per bild eller sida, aldrig i brödtext, knappar eller navigation. Se `styleguide/typsnitt.html`.
 7. **Inga gradienter, inga skuggor, inget mörkt läge.** (Funktionella undantag finns, se `docs/design-guidelines-web.md` avsnitt 5 och 41.)
@@ -97,7 +97,7 @@ h2_pt   = t["type"]["print"]["h2"]["pt"]                       # 18  (Word)
 - [ ] Utgår Word från Magellos mall? Följer PowerPoint det spår användaren valt (A, manuell framtagning: mallens layouter. B, AI-framtagning: `docs/presentation-webb.md`)?
 - [ ] Syns den rosagrå signaturytan där den ska (förstasida, omslag, header)?
 - [ ] Är alla synliga former polygoner utan exakt raka kanter?
-- [ ] Är alla foton svartvita och beskurna i polygonform?
+- [ ] Är alla foton svartvita och beskurna i polygonform? Skärmdumpar och filmer av program undantagna: visar de programmet som det ser ut, utan personuppgifter?
 - [ ] Är magenta bara fyllnad, rubrikfärg och länk, aldrig linje?
 - [ ] Är rubriker Roboto Condensed och brödtext Roboto? På webben: är H2 magenta? I presentationer för AI-framtagning (spår B): är rubrikerna svarta, som DocTitle och h1? I webbpresentationer (spår C): följer rubrikerna D-62?
 - [ ] Presentation: frågade du om stil (grafisk och visuell eller enkel och textbaserad) och om siffrorna ska visas som grafer? Säger varje grafs rubrik slutsatsen, och förklaras färgerna?

@@ -78,7 +78,7 @@ Magenta, blå, orange, grön, röd och gul fyller former, ikoner, knappar och te
 Alla synliga former (rutor, knappar, bildbeskärningar, sektionsbakgrunder) är polygoner där hörnen avviker några procent från ett perfekt rätblock. Ingen kant är exakt horisontell eller vertikal. Det ser handgjort och levande ut, inte som ett misstag.
 
 ### 4. Allt är svartvitt utom varumärket
-Foton är alltid svartvita. Då får magenta och ikonernas färger hela scenen. Färgfoton konkurrerar med varumärket.
+Foton är alltid svartvita. Då får magenta och ikonernas färger hela scenen. Färgfoton konkurrerar med varumärket. Undantag: skärmdumpar och filmer av ett program visar programmet som det ser ut, se avsnittet Bilder.
 
 ### 5. Rosagrått är kärnan
 Svart text på vitt är grunden. Den rosagrå paletten ger varma ytor och struktur. Magenta används sparsamt och med avsikt. Sidor, bilder och dokument ska i huvudsak vara svarta, vita och rosagrå.
@@ -213,6 +213,7 @@ Där formerna är klickbara (digitalt material) blir de lite mer rektangulära n
 - **Personbilder är runda** och svartvita. Det är det enda stället där cirkelformen används.
 - **Bildmotiv**: kontor, möten, skärmar, whiteboards, händelser. Verkliga människor och miljöer, helst inte stockkänsla. Lugna kompositioner med plats för text.
 - **Bildtext och alt-text**: beskriv vad bilden visar, inte att det är en bild.
+- **Skärmdumpar och filmer av program är verklighetstrogna.** När en bild eller film visar ett program, i en instruktion eller i annat material, får den vara i färg och ha programmets egna linjer, rundade hörn och typsnitt, så att läsaren känner igen vad den ser. Beskär rakt och bara till det som behövs. Ändra inte i själva programmet. Formspråket gäller runt skärmdumpen: rubrik, bildtext, bakgrund och markeringar. Markera med en fylld magenta form, till exempel en pil eller en etikett, aldrig med en ring eller ram i accentfärg. Ta bort eller dölj personuppgifter och kunddata.
 - Bildbiblioteket ligger i `assets/images/black-and-white/`. Alla foton visas och kan laddas ned i styleguidens [Bildbank](https://magello-group.github.io/design-guidelines/styleguide/bildbank.html).
 
 ### Bildverktyget
@@ -338,7 +339,7 @@ Det här är återkommande byggstenar. Oavsett medium ska de se ut och bete sig 
 - [ ] Utgår ett Word-dokument eller en presentation från Magellos mall (`Word-mall.dotx`, `Powerpoint-mall.potx`)?
 - [ ] Syns den rosagrå signaturytan där den ska (förstasida, omslag)?
 - [ ] Är alla synliga former polygoner, utan exakt raka kanter?
-- [ ] Är alla foton svartvita och beskurna i polygonform?
+- [ ] Är alla foton svartvita och beskurna i polygonform? Skärmdumpar och filmer av program undantagna: visar de programmet som det ser ut, utan personuppgifter?
 - [ ] Är profilbilder, LinkedIn-bilder och kundlogotyper gjorda i bildverktyget (https://linkedin-profile-image.magello.se)?
 - [ ] Används magenta bara som fyllnad, rubrikfärg och länk, aldrig som linje?
 - [ ] Är rubriker i Roboto Condensed och brödtext i Roboto?

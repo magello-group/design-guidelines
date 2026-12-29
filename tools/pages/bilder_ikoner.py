@@ -45,6 +45,24 @@ def body(sg):
         sg.demo(f'<div class="sg-row"><img class="sg-avatar" src="{IMG}kontor-1.jpg" alt=""><img class="sg-avatar" src="{IMG}kontor-3.jpg" alt=""><img class="sg-avatar" src="{IMG}kontor-12.jpg" alt=""></div>') +
         sg.use(do=["Svartvit, rund, ansiktet centrerat", "Minst 80 px på webben"], dont=["Kvadratiska eller rundade rektangulära porträtt", "Färgade porträtt", "Cirklar för något annat än personer"]))
 
+    shots = sg.block("skarmdumpar", "Skärmdumpar", "Program visas som de ser ut",
+        "När en bild eller film visar ett program får den vara verklighetstrogen, både i instruktioner och i annat material, till exempel en presentation, ett case eller ett LinkedIn-inlägg. "
+        "Läsaren ska känna igen vad den ser på skärmen. Det är ett undantag från att foton är svartvita och beskurna i polygonform.",
+        sg.spec(["Del", "Så gör du"], [
+            ["Skärmdumpen", "I färg, med programmets egna linjer, rundade hörn och typsnitt. Ändra inte i själva programmet"],
+            ["Beskärning", "Rak och bara till det som behövs. Ingen polygonbeskärning, den gör programmet svårare att känna igen"],
+            ["Runt skärmdumpen", "Formspråket gäller: rubrik, bildtext, bakgrund och platta i Magellos former och färger"],
+            ["Markeringar", "En fylld magenta form, till exempel en pil eller en etikett med en kort text"],
+            ["Film", "Samma regler. Spela in i full upplösning, och klipp bort det som inte hör till budskapet"],
+            ["Innehåll", "Testdata eller påhittade namn. Dölj personuppgifter, kunddata och inloggningsuppgifter"],
+        ]) +
+        sg.use(do=["Visa hela fönstret första gången, sedan utsnitt",
+                   "Skriv i bildtexten vad läsaren ska titta på"],
+               dont=["Göra skärmdumpen svartvit eller rita om den",
+                     "Ringar, ramar eller understrykningar i accentfärg som markering",
+                     "Riktiga kunddata eller personuppgifter i bilden"],
+               note=["Undantaget gäller bara det som visar ett program. Foton av människor och miljöer är alltid svartvita"]))
+
     icons = []
     for name, spec in TOK["icons"].items():
         icons.append(f'<div class="sg-icon"><img src="../assets/{spec["file"]}" alt=""><div class="sg-icon__name">{name}</div><div class="sg-icon__meaning">{spec["color"]} · {spec["meaning"]}</div></div>')
@@ -56,4 +74,4 @@ def body(sg):
         sg.use(do=["Visa ikoner i full färg och full styrka", "Max 2–3 färger per ikon", "Ladda ikoner som <code>&lt;img&gt;</code> med <code>alt=\"\"</code> när de är dekorativa", "Välj färg efter betydelse: blå teknik, grön dialog och godkänt, röd tid, gul idé"],
                dont=["Opacity, gråskala eller mörkare filter på ikoner", "Gradienter, skuggor eller kantlinje på ikoner", "Att byta färg på en ikon för att den ska passa en sida", "Magentafärgade ikoner utanför värdeorden"],
                note=["Värdeordens ikoner (<code>personliga</code>, <code>trygga</code>, <code>kommunikativa</code>, <code>lärande</code>) används bara när Magello som bolag beskrivs", "Nya ikoner: SVG, solida fills, inga effekter, ritade för vit, rose-50 och rose-100 bakgrund"]), rose=True)
-    return photos + plate + people + icon_block
+    return photos + plate + people + shots + icon_block
