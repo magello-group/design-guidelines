@@ -15,7 +15,7 @@ out = root / "_site"
 # Kopieras alltid, i sin helhet
 dirs = ["styleguide", "tokens", "docs", "assets/graphics", "assets/logos", "assets/shapes",
         "assets/images/black-and-white", "assets/assignments-logos",
-        "assets/linkedin-banners", "assets/audio", "tools/presentation"]
+        "assets/linkedin-banners", "assets/audio", "assets/video", "tools/presentation"]
 # Enskilda filer: agentinstruktionerna och Office-mallarna med howto-dokument
 files = [# Instruktionerna som ren text, så att agenter kan läsa dem utan github.com
          "AGENTS.md", "CLAUDE.md", "README.md", "DECISIONS.md",
@@ -43,6 +43,12 @@ for photo in sorted((root / "assets/images/black-and-white").iterdir()):
         im = ImageOps.exif_transpose(im).convert("L")
         im.thumbnail((800, 800))
         im.save(thumbs / f"{photo.stem}-{photo.suffix[1:].lower()}.jpg", quality=78, optimize=True, progressive=True)
+
+# Claude Skill: design guidelines packade som magello-design.zip (se tools/build_skill.py)
+import sys
+sys.path.insert(0, str(root / "tools"))
+import build_skill
+build_skill.build(out / "skill")
 
 # Filer utanför styleguide/ som sidorna, CSS:en eller JS:en pekar på
 missing = []

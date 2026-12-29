@@ -222,6 +222,8 @@
 @media (max-width: 599px) { .sg-track .sg-photo__dl { padding-left: 0; } }
 
 /* Diagram på Komponenter: linjer får bära data (D-72) */
+.sg-video { margin: 0; }
+.sg-video video { display: block; width: 100%; height: auto; background: var(--mg-rose-100); }
 .sg-chart-card { margin: 0; }
 .sg-table-bad td { text-align: center; }
 .sg-chart-card__title { font: 700 1rem/1.2 var(--mg-font-head); margin: 0; }

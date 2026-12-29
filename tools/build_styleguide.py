@@ -60,6 +60,7 @@ NAV = [
         ("PowerPoint", "powerpoint.html"),
         ("Word", "word.html"),
         ("E-postsignatur", "e-postsignatur.html"),
+        ("Claude Skill", "claude-skill.html"),
     ]),
     ("Bildbank", "bildbank.html", [
         ("Foton", "bildbank.html"),
@@ -71,7 +72,7 @@ FEATURED = ("Tokens (JSON)", "../tokens/tokens.json")
 
 PAGES = ["index", "farg", "form", "typografi", "sprak", "typsnitt", "bilder-ikoner", "bildbank", "kundlogotyper", "linkedin-banners", "avstand-rorelse", "ljud",
          "komponenter", "tabeller-diagram", "sektioner", "formular-feedback", "navigation", "markdown", "powerpoint", "word",
-         "e-postsignatur"]
+         "e-postsignatur", "claude-skill"]
 
 
 def is_active(slug, url):
