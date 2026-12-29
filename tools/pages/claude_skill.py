@@ -4,24 +4,30 @@ PAGE = dict(
          "i presentationer, dokument, webb, bilder och text. Du installerar det direkt från GitHub, utan att ladda ned något, "
          "och det uppdateras när design guidelines uppdateras.",
     actions=[("Installera i Claude", "#claude", "primary"),
-             ("För administratörer", "#admin", "secondary")],
+             ("Se filmen", "#film", "secondary")],
 )
 
 REPO = "magello-group/design-guidelines"
+VIDEO = "../assets/video/"
 
 
 def body(sg):
+    film = sg.block("film", "Instruktionsfilm", "Så installerar du pluginet",
+        "Filmen visar installationen i Claude med riktiga skärmdumpar. Den är en dryg minut, utan berättarröst.",
+        f'<figure class="sg-video"><video controls preload="metadata" playsinline poster="{VIDEO}claude-skill-poster.png">'
+        f'<source src="{VIDEO}claude-skill.mp4" type="video/mp4">'
+        f'Din webbläsare kan inte visa filmen. <a href="{VIDEO}claude-skill.mp4">Ladda ned den</a>.</video></figure>')
+
     claude = sg.block("claude", "Claude", "Installera i Claude-appen",
-        "Öppna Claude-appen på datorn. Du lägger till Magellos marknadsplats en gång och installerar pluginet <strong>magello-design</strong> därifrån.",
-        sg.steps("Gå till <strong>Anpassa › Plugins</strong>",
-                 "Välj <strong>Lägg till › Lägg till marknadsplats</strong> och klistra in adressen nedan",
-                 "Installera pluginet <strong>magello-design</strong>",
-                 "Slå på <strong>Synka automatiskt</strong> för marknadsplatsen") +
+        "Fungerar i Claude-appen och på claude.ai. Du lägger till Magellos marknadsplats en gång och installerar pluginet <strong>Magello design</strong> därifrån.",
+        sg.steps("Öppna <strong>Plugins</strong> i sidomenyn. Välj <strong>Add › Add marketplace</strong>",
+                 "Klistra in adressen nedan och klicka på <strong>Sync</strong>",
+                 "Håll muspekaren över raden <strong>Magello design</strong> och klicka på <strong>+</strong>",
+                 "Prova med <strong>Try in chat</strong>, eller be Claude göra något för Magello") +
         sg.sub("Adressen att klistra in") +
         sg.prompt("repo", REPO) +
         sg.use(do=["Prova med en uppgift, till exempel <em>Gör en presentation om vårt erbjudande inom Cloud, tio bilder</em>. Claude använder skillen av sig själv när uppgiften handlar om Magello"],
-               note=["Finns inte <em>Synka automatiskt</em>, välj <strong>Sök efter uppdateringar</strong> på marknadsplatsen ibland",
-                     "På engelska heter menyerna <em>Customize › Plugins › Add › Add marketplace</em>",
+               note=["Uppdateringar hämtar du med <strong>Check for updates</strong> i marknadsplatsens meny. <em>Sync automatically</em> kräver att Claudes GitHub-app har åtkomst till repot, så hoppa över <em>Grant access</em>",
                      "Foton, kundlogotyper och PowerPoint-mallen ingår inte, de är för stora. Claude hämtar dem från sajten, eller ber dig ladda upp dem"]))
 
     code = sg.block("claude-code", "Claude Code", "Installera i Claude Code",
@@ -50,4 +56,4 @@ def body(sg):
         ]) +
         sg.use(dont=["Ändra i <code>plugins/</code> för hand. Mappen byggs av <code>tools/build_skill.py</code> från <code>skill/SKILL.md</code> och resten av repot"]))
 
-    return claude + code + admin + content
+    return film + claude + code + admin + content

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Gör instruktionsfilmen om hur man installerar Magellos Claude Skill.
+"""Gör instruktionsfilmen om hur man installerar Magellos Claude-plugin.
 
-Bilderna ritas som HTML i Magellos formspråk och fotograferas med Chrome.
+Bilderna ritas som HTML i Magellos formspråk, med riktiga skärmdumpar från Claude
+(tools/video/claude-skill/, sidomenyn suddad), och fotograferas med Chrome.
 Filmen har ingen berättarröst: texten på bilderna bär instruktionen. Ljudet följer
 Magellos ljudregler: introt under titeln, bakgrunden under stegen och ljudlogotypen sist.
 
@@ -20,39 +21,39 @@ BAR = 2.18                      # en takt i Magellos ljud, 110 BPM
 SITE = "magello-group.github.io/design-guidelines"
 
 
-def chips(*items):
-    """Menyväg som plattor: Inställningar › Funktioner › …"""
-    sep = '<span class="sep">›</span>'
-    return '<div class="path">' + sep.join(f'<span class="chip">{html.escape(i)}</span>' for i in items) + "</div>"
+SHOTS = ROOT / "tools" / "video" / "claude-skill"   # skärmdumpar från Claude, sidomenyn suddad
+REPO = "magello-group/design-guidelines"
+
+
+def shot(name):
+    """Skärmdumpen beskärs till det som steget handlar om (crop: x0, y0, x1, y1 i bilden)."""
+    return f'<div class="frame"><img src="{(SHOTS / name).as_uri()}" alt=""></div>'
 
 
 # (kicker, rubrik, innehåll (HTML), längd i takter, variant). Filmen har ingen berättarröst,
-# så texten på bilden bär instruktionen. En takt är 2,18 s.
+# så texten på bilden bär instruktionen. En takt är 2,18 s. Skärmdumparna visar Claude som det ser ut.
 SCENES = [
-    ("Instruktionsfilm", "Installera Magellos skill i\u00a0Claude",
-     '<p class="lead">Så vet Claude hur Magello ser ut och låter.</p>', 3, "title"),
-    ("Claude Skill", "Vad är en skill?",
-     '<ul><li>En mapp med instruktioner som Claude läser när den behövs</li>'
-     '<li>Färger, typsnitt, former och mallar</li><li>Regler för hur vi skriver</li></ul>', 4, ""),
-    ("Steg 1", "Ladda ned skillen",
-     chips(SITE, "Mallar", "Claude Skill", "Ladda ned skillen") +
-     '<p class="note">Filen heter <strong>magello-design.zip</strong>. Packa inte upp den.</p>', 4, ""),
-    ("Steg 2", "Slå på filskapande i Claude-appen",
-     chips("Inställningar", "Funktioner", "Kodkörning och filskapande") +
-     '<p class="note">Öppna Claude-appen på datorn. Inställningen heter ibland <strong>Skapa och redigera filer</strong>.</p>', 4, ""),
-    ("Steg 3", "Ladda upp skillen",
-     chips("Anpassa", "Skills", "Ladda upp", "magello-design.zip") +
-     '<p class="note">Menyn heter <strong>Skills</strong> eller <strong>Plugins</strong>. Slå på skillen i listan.</p>', 4, ""),
-    ("Steg 4", "Prova",
-     '<div class="prompt">Gör en presentation om vårt erbjudande inom Cloud, tio bilder.</div>'
-     '<p class="note">Claude använder skillen av sig själv när uppgiften handlar om Magello.</p>', 4, ""),
+    ("Instruktionsfilm", "Installera Magellos design guidelines i\u00a0Claude",
+     '<p class="lead">Direkt från GitHub, utan att ladda ned något.</p>', 3, "title"),
+    ("Steg 1", "Lägg till marknadsplatsen",
+     '<p class="note">Öppna <strong>Plugins</strong> i Claude. Välj <strong>Add</strong> och <strong>Add marketplace</strong>.</p>'
+     + shot("1-add.png"), 4, "shot"),
+    ("Steg 2", "Klistra in adressen",
+     f'<div class="code">{REPO}</div><p class="note">Klicka på <strong>Sync</strong>.</p>'
+     + shot("2-adress.png"), 5, "shot"),
+    ("Steg 3", "Installera Magello design",
+     '<p class="note">Håll muspekaren över raden och klicka på <strong>+</strong>.</p>'
+     + shot("3-installera.png"), 4, "shot"),
+    ("Klart", "Claude kan Magello",
+     '<p class="note">Claude använder skillen av sig själv när uppgiften handlar om Magello. '
+     'Prova med <strong>Try in chat</strong>.</p>' + shot("4-klart.png"), 5, "shot"),
+    ("Uppdateringar", "Håll pluginet aktuellt",
+     '<p class="note">Välj <strong>Check for updates</strong> i marknadsplatsens meny, så får du det senaste.</p>'
+     + shot("5-uppdatera.png"), 4, "shot"),
     ("Claude Code", "Använder du Claude Code?",
-     '<div class="code">~/.claude/skills/magello-design/SKILL.md</div>'
-     '<p class="note">Packa upp zip-filen där. Skriv <strong>/skills</strong> för att se att den är laddad.</p>', 4, ""),
-    ("Uppdateringar", "Håll skillen aktuell",
-     '<ul><li>Designspråket uppdateras ibland</li><li>Ladda ned en ny zip-fil och ersätt den gamla</li>'
-     '<li>Versionen står i filen VERSION i skillen</li></ul>', 4, ""),
-    ("", "", f'<p class="url">{SITE}</p>', 4, "end"),
+     f'<div class="code">/plugin marketplace add {REPO}<br>/plugin install magello-design@magello</div>'
+     '<p class="note">Plugins som du installerat i Claude följer också med när du är inloggad.</p>', 4, ""),
+    ("", "", '<p class="url">magello-group.github.io/design-guidelines</p>', 4, "end"),
 ]
 
 CSS = """
@@ -76,12 +77,20 @@ li::before{content:"";position:absolute;left:0;top:16px;width:26px;height:26px;b
 .note strong{color:#000}
 .prompt{font-size:50px;line-height:1.35;background:var(--mg-rose-100);padding:56px 64px;max-width:1450px;
   clip-path:polygon(0 3%,4% 0,97% 2%,100% 6%,98% 94%,94% 100%,2% 97%,0 93%)}
-.code{font:500 46px/1.3 "SF Mono",Menlo,monospace;background:#1e1e1e;color:#f2f2f2;padding:44px 56px;display:inline-block}
+.code{font:500 36px/1.4 "SF Mono",Menlo,monospace;background:#1e1e1e;color:#f2f2f2;padding:44px 56px;display:inline-block}
 .title .bg{position:absolute;inset:0 0 auto 0;height:860px;background:var(--mg-rose-100);
   clip-path:polygon(0 0,100% 0,100% 55%,6% 100%,0 82%)}
 .title .slide{padding-top:300px}
 .title h1{font-size:130px}
 .lead{font-size:52px;line-height:1.35;color:var(--mg-text-2)}
+.shot .slide{padding-right:0}
+.shot h1{font-size:80px;max-width:640px;margin:30px 0 44px}
+.shot .note{font-size:38px;margin-top:0;max-width:620px}
+.shot .code{font-size:28px;max-width:640px;margin-bottom:44px}
+.shot .logo{display:none}
+.frame{position:absolute;right:90px;top:70px;width:1010px;height:940px;background:var(--mg-rose-100);
+  clip-path:polygon(3% 0,100% 2%,98% 100%,0 97%);display:flex;align-items:center;justify-content:center}
+.frame img{width:940px;height:870px;object-fit:contain;display:block}
 .end .slide{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
 .end .big{width:620px}
 .url{font:500 44px/1 "Roboto",sans-serif;color:var(--mg-text-2);margin-top:70px}
