@@ -1,0 +1,11 @@
+{
+  "name": "magello",
+  "owner": { "name": "Magello" },
+  "plugins": [
+    {
+      "name": "magello-design",
+      "source": "./plugins/magello-design",
+      "description": "Magellos designspråk, formspråk och språk och ton: färger, typsnitt, former, mallar och regler för presentationer, dokument, webb, bilder och text."
+    }
+  ]
+}

@@ -26,6 +26,6 @@ Den här skillen är Magellos design guidelines, packade för Claude. Den inneh�
 | `tools/presentation/` | Biblioteket för PowerPoint med AI (spår B) |
 | `DECISIONS.md` | Alla beslut om formspråket, med motivering |
 
-## Versionen
+## Uppdateringar
 
-Skillen byggs om varje gång design guidelines uppdateras. Versionen står i `VERSION`. Är den äldre än det användaren beskriver, be hen ladda ned en ny skill från https://magello-group.github.io/design-guidelines/styleguide/claude-skill.html.
+Skillen installeras som pluginet `magello-design` från GitHub-repot `magello-group/design-guidelines` och uppdateras därifrån när design guidelines uppdateras. Verkar något föråldrat, be användaren söka efter uppdateringar för pluginet i Claude, eller jämför med https://magello-group.github.io/design-guidelines/.

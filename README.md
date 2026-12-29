@@ -11,7 +11,7 @@ Styleguiden finns på **https://magello-group.github.io/design-guidelines/**: en
 | [`AGENTS.md`](AGENTS.md) | **Börja här om du är en AI-agent.** Läsordning, hårda regler, checklista, hur formspråket utvecklas (`CLAUDE.md` pekar hit) |
 | [`styleguide/`](styleguide/) | Statisk styleguide. Levande exempel, "Gör / Gör inte / Tänk på", markup att kopiera |
 | [`styleguide/css/magello.css`](styleguide/css/magello.css) + [`styleguide/js/magello.js`](styleguide/js/magello.js) | **Det delade biblioteket**: all CSS och JS. Kopiera oförändrade till andra webbprojekt |
-| [`styleguide/claude-skill.html`](styleguide/claude-skill.html) | Claude Skill: design guidelines som skill för Claude, med instruktionsfilm för Claude-appen. Zip-filen byggs av `tools/build_skill.py` från `skill/SKILL.md`, och filmen av `tools/video/make_skill_video.py` |
+| [`styleguide/claude-skill.html`](styleguide/claude-skill.html) | Claude Skill: design guidelines som plugin i Claude, installeras direkt från GitHub. Pluginet i `plugins/magello-design/` byggs av `tools/build_skill.py` från `skill/SKILL.md` när styleguiden byggs |
 | [`styleguide/tabeller-diagram.html`](styleguide/tabeller-diagram.html) | Tabeller och diagram: när man väljer vad, bra tabeller och diagram med pedagogik och färger |
 | [`styleguide/sprak.html`](styleguide/sprak.html) | Språk och ton: personligt men professionellt, ord vi använder och ord vi aldrig använder |
 | [`docs/design-language.md`](docs/design-language.md) | Designspråket i ord, utan webbdetaljer. Underlag för PowerPoint, Word, PDF, bilder |
@@ -42,6 +42,16 @@ Styleguiden finns på **https://magello-group.github.io/design-guidelines/**: en
 3. Word: utgå alltid från `assets/templates/Word-mall.dotx`. PowerPoint: välj spår. PowerPoint för manuell framtagning (spår A): använd `assets/templates/Powerpoint-mall.potx` när du själv ska kunna ändra (`docs/office-mallar.md`). PowerPoint för AI-framtagning (spår B): låt en agent konstruera presentationen i webbens formspråk (`docs/presentation-webb.md`). Eller gör en webbpresentation i HTML från `styleguide/presentationer/mall/`.
 4. Profilbilder, LinkedIn-bilder och kundlogotyper: gör dem i [bildverktyget](https://linkedin-profile-image.magello.se).
 5. Be en agent läsa `AGENTS.md` först. Den vet vilken fil som gäller för vilket uppdrag.
+
+## Claude-plugin
+
+Repot är en plugin-marknadsplats för Claude. Installera Magellos design guidelines i Claude-appen under **Anpassa › Plugins › Lägg till marknadsplats** med adressen `magello-group/design-guidelines`, eller i Claude Code:
+
+```
+/plugin install magello-design --marketplace magello-group/design-guidelines
+```
+
+Se [`styleguide/claude-skill.html`](styleguide/claude-skill.html).
 
 ## Uppdatera sajten
 

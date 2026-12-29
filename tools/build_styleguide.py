@@ -246,6 +246,9 @@ def main():
         page["body"] = mod.body(sg)
         (OUT / f"{slug}.html").write_text(layout(page))
         print("skrev", f"styleguide/{slug}.html")
+    # Claude-pluginet innehåller sidorna, så det byggs om samtidigt (se tools/build_skill.py)
+    import build_skill
+    build_skill.build()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabeller och diagram — Magello styleguide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/magello.css">
+<link rel="stylesheet" href="css/styleguide.css">
+</head>
+<body>
+
+<!-- ═══ SIDOSPÅR ═══════════════════════════════════════════════ -->
+<div class="mg-side-nav" aria-label="Sidonavigering">
+  <a class="mg-side-nav__logo" href="index.html" aria-label="Magello">
+    <img src="../assets/logos/icon-logotype.svg" alt="Magello">
+  </a>
+  <ul class="mg-side-nav__links">
+    <li class="mg-side-has-sub">
+      <div class="mg-side-parent">
+        <a href="farg.html">Grunder</a>
+        <button class="mg-side-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-side-sub"><li><a href="farg.html">Färg</a></li><li><a href="form.html">Form</a></li><li><a href="typografi.html">Typografi</a></li><li><a href="sprak.html">Språk &amp; ton</a></li><li><a href="typsnitt.html">Specialtypsnitt</a></li><li><a href="bilder-ikoner.html">Bilder &amp; ikoner</a></li><li><a href="avstand-rorelse.html">Avstånd &amp; rörelse</a></li><li><a href="ljud.html">Ljud</a></li></ul>
+    </li>
+    <li class="mg-side-has-sub">
+      <div class="mg-side-parent">
+        <a href="komponenter.html" class="is-active">Byggstenar</a>
+        <button class="mg-side-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-side-sub"><li><a href="komponenter.html">Komponenter</a></li><li><a href="tabeller-diagram.html" class="is-active">Tabeller &amp; diagram</a></li><li><a href="sektioner.html">Sektioner</a></li><li><a href="formular-feedback.html">Formulär &amp; feedback</a></li><li><a href="markdown.html">Markdown</a></li></ul>
+    </li>
+    <li><a href="navigation.html">Navigation</a></li>
+    <li class="mg-side-has-sub">
+      <div class="mg-side-parent">
+        <a href="powerpoint.html">Mallar</a>
+        <button class="mg-side-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-side-sub"><li><a href="powerpoint.html">PowerPoint</a></li><li><a href="word.html">Word</a></li><li><a href="e-postsignatur.html">E-postsignatur</a></li><li><a href="claude-skill.html">Claude Skill</a></li></ul>
+    </li>
+    <li class="mg-side-has-sub">
+      <div class="mg-side-parent">
+        <a href="bildbank.html">Bildbank</a>
+        <button class="mg-side-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-side-sub"><li><a href="bildbank.html">Foton</a></li><li><a href="kundlogotyper.html">Kundlogotyper</a></li><li><a href="linkedin-banners.html">LinkedIn-banners</a></li></ul>
+    </li>
+  </ul>
+  <a class="mg-side-nav__featured" href="../tokens/tokens.json">Tokens (JSON)</a>
+</div>
+
+<!-- ═══ HEADER ═════════════════════════════════════════════════ -->
+<div class="mg-page-header mg-page-header--rotate">
+  <div class="mg-header-shape"></div>
+  <nav class="mg-nav">
+    <div class="mg-nav__inner">
+      <a class="mg-nav__logo" href="index.html" aria-label="Magello">
+        <svg viewBox="0 0 1298 333" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <title>Magello</title>
+          <rect x="114" y="41" width="1096" height="251" fill="white"/>
+          <path d="M383.475 127.758L378.345 171.487L398.438 170.63L397.583 126.043L383.475 127.758Z" fill="#EC008C"/>
+          <path d="M1040.56 171.916L1084.16 180.49L1096.99 227.221L1147.86 177.918L1151.28 131.616L1088.44 120.47L1040.56 171.916Z" fill="#EC008C"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M138.513 0L50.0185 22.7221L1.71003 95.1756L0 290.243L47.026 318.109L97.472 322.825L320.632 332.686L1226.09 325.826L1295.78 257.66L1297.06 24.8657L1267.56 6.43078L138.513 0ZM293.271 258.946L244.535 266.234L241.115 197.639L212.899 216.932L190.241 197.639L188.104 267.521H138.94L135.093 210.93L139.795 93.4607H176.989L218.884 152.195L255.65 93.8894H293.698L293.271 258.946ZM410.408 260.232L401.003 190.351H376.635L369.795 256.374H321.487L340.297 135.046C340.297 135.046 353.55 80.5992 356.115 81.4566C358.68 82.314 420.241 85.3151 420.241 85.3151L443.327 138.476L462.564 265.377L410.408 260.232ZM604.925 256.803L576.282 262.805L510.018 257.66L483.94 222.076L482.23 187.35L481.802 150.909L492.062 119.613L514.72 92.1746L558.754 85.3151L585.687 89.6022L613.047 93.4607L612.192 107.18L604.497 141.049L557.044 128.187L531.821 146.193L528.401 190.78L548.494 214.359L567.732 210.072V187.35C560.891 186.493 560.036 186.493 560.036 186.493C559.181 186.064 560.036 167.2 560.036 167.2L613.902 171.059V192.924L614.33 214.788L604.925 256.803ZM752.843 135.046L695.984 135.904V154.339L743.438 152.195L743.01 192.495L692.992 195.925L696.412 213.502L752.415 218.218L751.988 260.661L647.248 260.232L648.103 93.4607L752.843 96.4618V135.046ZM893.493 259.804L787.899 259.375L788.754 80.5992L834.497 81.0279L835.779 213.931L894.348 212.216L893.493 259.804ZM909.739 247.371L905.891 116.612L910.594 72.0248L952.917 74.5971L952.062 203.213L989.255 203.641L1008.92 205.356L1009.35 252.944L909.739 247.371ZM1180.35 225.935L1135.04 262.805L1040.98 242.655L1019.61 165.486L1034.14 96.8905C1034.14 96.8905 1091 79.7417 1099.98 78.8843L1140.59 84.4576L1187.19 133.76L1180.35 225.935Z" fill="#EC008C"/>
+        </svg>
+      </a>
+      <ul class="mg-nav__links">
+        <li class="mg-nav__has-sub">
+          <a href="farg.html">Grunder</a>
+          <button class="mg-nav__chevron-btn" aria-expanded="false" aria-label="Expandera Grunder"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="mg-nav__sub"><li><a href="farg.html">Färg</a></li><li><a href="form.html">Form</a></li><li><a href="typografi.html">Typografi</a></li><li><a href="sprak.html">Språk &amp; ton</a></li><li><a href="typsnitt.html">Specialtypsnitt</a></li><li><a href="bilder-ikoner.html">Bilder &amp; ikoner</a></li><li><a href="avstand-rorelse.html">Avstånd &amp; rörelse</a></li><li><a href="ljud.html">Ljud</a></li></ul>
+        </li>
+        <li class="mg-nav__has-sub">
+          <a href="komponenter.html" class="is-active">Byggstenar</a>
+          <button class="mg-nav__chevron-btn" aria-expanded="false" aria-label="Expandera Byggstenar"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="mg-nav__sub"><li><a href="komponenter.html">Komponenter</a></li><li><a href="tabeller-diagram.html" class="is-active">Tabeller &amp; diagram</a></li><li><a href="sektioner.html">Sektioner</a></li><li><a href="formular-feedback.html">Formulär &amp; feedback</a></li><li><a href="markdown.html">Markdown</a></li></ul>
+        </li>
+        <li><a href="navigation.html">Navigation</a></li>
+        <li class="mg-nav__has-sub">
+          <a href="powerpoint.html">Mallar</a>
+          <button class="mg-nav__chevron-btn" aria-expanded="false" aria-label="Expandera Mallar"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="mg-nav__sub"><li><a href="powerpoint.html">PowerPoint</a></li><li><a href="word.html">Word</a></li><li><a href="e-postsignatur.html">E-postsignatur</a></li><li><a href="claude-skill.html">Claude Skill</a></li></ul>
+        </li>
+        <li class="mg-nav__has-sub">
+          <a href="bildbank.html">Bildbank</a>
+          <button class="mg-nav__chevron-btn" aria-expanded="false" aria-label="Expandera Bildbank"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="mg-nav__sub"><li><a href="bildbank.html">Foton</a></li><li><a href="kundlogotyper.html">Kundlogotyper</a></li><li><a href="linkedin-banners.html">LinkedIn-banners</a></li></ul>
+        </li>
+      </ul>
+      <a class="mg-nav__featured" href="../tokens/tokens.json">Tokens (JSON)</a>
+      <button class="mg-nav__burger" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <rect width="24" height="2" rx="1" fill="currentColor"/>
+          <rect y="8" width="24" height="2" rx="1" fill="currentColor"/>
+          <rect y="16" width="24" height="2" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══ MOBILMENY ══════════════════════════════════════════════ -->
+<div class="mg-mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Mobilnavigering">
+  <div class="mg-mobile-menu__head">
+    <a href="index.html" class="mg-nav__logo" aria-label="Magello">
+      <svg style="height:32px;width:auto" viewBox="0 0 1298 333" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <title>Magello</title>
+          <rect x="114" y="41" width="1096" height="251" fill="white"/>
+          <path d="M383.475 127.758L378.345 171.487L398.438 170.63L397.583 126.043L383.475 127.758Z" fill="#EC008C"/>
+          <path d="M1040.56 171.916L1084.16 180.49L1096.99 227.221L1147.86 177.918L1151.28 131.616L1088.44 120.47L1040.56 171.916Z" fill="#EC008C"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M138.513 0L50.0185 22.7221L1.71003 95.1756L0 290.243L47.026 318.109L97.472 322.825L320.632 332.686L1226.09 325.826L1295.78 257.66L1297.06 24.8657L1267.56 6.43078L138.513 0ZM293.271 258.946L244.535 266.234L241.115 197.639L212.899 216.932L190.241 197.639L188.104 267.521H138.94L135.093 210.93L139.795 93.4607H176.989L218.884 152.195L255.65 93.8894H293.698L293.271 258.946ZM410.408 260.232L401.003 190.351H376.635L369.795 256.374H321.487L340.297 135.046C340.297 135.046 353.55 80.5992 356.115 81.4566C358.68 82.314 420.241 85.3151 420.241 85.3151L443.327 138.476L462.564 265.377L410.408 260.232ZM604.925 256.803L576.282 262.805L510.018 257.66L483.94 222.076L482.23 187.35L481.802 150.909L492.062 119.613L514.72 92.1746L558.754 85.3151L585.687 89.6022L613.047 93.4607L612.192 107.18L604.497 141.049L557.044 128.187L531.821 146.193L528.401 190.78L548.494 214.359L567.732 210.072V187.35C560.891 186.493 560.036 186.493 560.036 186.493C559.181 186.064 560.036 167.2 560.036 167.2L613.902 171.059V192.924L614.33 214.788L604.925 256.803ZM752.843 135.046L695.984 135.904V154.339L743.438 152.195L743.01 192.495L692.992 195.925L696.412 213.502L752.415 218.218L751.988 260.661L647.248 260.232L648.103 93.4607L752.843 96.4618V135.046ZM893.493 259.804L787.899 259.375L788.754 80.5992L834.497 81.0279L835.779 213.931L894.348 212.216L893.493 259.804ZM909.739 247.371L905.891 116.612L910.594 72.0248L952.917 74.5971L952.062 203.213L989.255 203.641L1008.92 205.356L1009.35 252.944L909.739 247.371ZM1180.35 225.935L1135.04 262.805L1040.98 242.655L1019.61 165.486L1034.14 96.8905C1034.14 96.8905 1091 79.7417 1099.98 78.8843L1140.59 84.4576L1187.19 133.76L1180.35 225.935Z" fill="#EC008C"/>
+        </svg>
+    </a>
+    <button class="mg-mobile-menu__close" aria-label="Stäng meny">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <ul class="mg-mobile-menu__links">
+    <li class="mg-mob-has-sub">
+      <div class="mg-mob-parent">
+        <a href="farg.html">Grunder</a>
+        <button class="mg-mob-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-mob-sub"><li><a href="farg.html">Färg</a></li><li><a href="form.html">Form</a></li><li><a href="typografi.html">Typografi</a></li><li><a href="sprak.html">Språk &amp; ton</a></li><li><a href="typsnitt.html">Specialtypsnitt</a></li><li><a href="bilder-ikoner.html">Bilder &amp; ikoner</a></li><li><a href="avstand-rorelse.html">Avstånd &amp; rörelse</a></li><li><a href="ljud.html">Ljud</a></li></ul>
+    </li>
+    <li class="mg-mob-has-sub">
+      <div class="mg-mob-parent">
+        <a href="komponenter.html" class="is-active">Byggstenar</a>
+        <button class="mg-mob-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-mob-sub"><li><a href="komponenter.html">Komponenter</a></li><li><a href="tabeller-diagram.html" class="is-active">Tabeller &amp; diagram</a></li><li><a href="sektioner.html">Sektioner</a></li><li><a href="formular-feedback.html">Formulär &amp; feedback</a></li><li><a href="markdown.html">Markdown</a></li></ul>
+    </li>
+    <li><a href="navigation.html">Navigation</a></li>
+    <li class="mg-mob-has-sub">
+      <div class="mg-mob-parent">
+        <a href="powerpoint.html">Mallar</a>
+        <button class="mg-mob-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-mob-sub"><li><a href="powerpoint.html">PowerPoint</a></li><li><a href="word.html">Word</a></li><li><a href="e-postsignatur.html">E-postsignatur</a></li><li><a href="claude-skill.html">Claude Skill</a></li></ul>
+    </li>
+    <li class="mg-mob-has-sub">
+      <div class="mg-mob-parent">
+        <a href="bildbank.html">Bildbank</a>
+        <button class="mg-mob-toggle" aria-expanded="false" aria-label="Visa undermeny"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="mg-mob-sub"><li><a href="bildbank.html">Foton</a></li><li><a href="kundlogotyper.html">Kundlogotyper</a></li><li><a href="linkedin-banners.html">LinkedIn-banners</a></li></ul>
+    </li>
+  </ul>
+  <a class="mg-mobile-menu__featured" href="../tokens/tokens.json">Tokens (JSON)</a>
+</div>
+
+<!-- ═══ SIDHUVUD ═══════════════════════════════════════════════ -->
+<div class="mg-ingang-hero">
+  <div class="mg-ingang-col">
+    <nav class="mg-breadcrumb" aria-label="Brödsmula">
+      <a href="index.html">Hem</a>
+      <span class="mg-breadcrumb__sep">/</span>
+      <span aria-current="page">Tabeller och diagram</span>
+    </nav>
+    <p class="mg-kicker">Byggstenar</p>
+    <h1 class="mg-ingang-title">Tabeller och diagram</h1>
+    <p class="mg-ingang-sub">Så visar vi siffror och jämförelser: tabeller när läsaren ska slå upp exakta värden, diagram när siffrorna ska jämföras eller visa en utveckling. Varje exempel visas levande, med reglerna bakom.</p>
+    <div class="mg-ingang-actions"><a href="#tabeller" class="mg-btn mg-btn--primary">Tabeller</a><a href="#diagram" class="mg-btn mg-btn--secondary">Diagram</a></div>
+  </div>
+</div>
+
+<main id="main-content">
+<section class="sg-block" id="valj" aria-labelledby="h-valj">
+<div class="mg-wrap">
+  <div class="mg-section-head">
+    <p class="mg-label">Välj</p>
+    <h2 id="h-valj">Tabell eller diagram</h2>
+    <p>Börja med frågan: vad ska läsaren göra med siffrorna? Svaret avgör formen.</p>
+  </div>
+<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Läsaren ska</th><th>Välj</th><th>Exempel</th></tr></thead><tbody><tr><td>Slå upp ett exakt värde</td><td>Tabell</td><td>Timpris och break even per konsult</td></tr><tr><td>Jämföra några få värden</td><td>Liggande staplar, sorterade</td><td>Marginal per konsult mot målet</td></tr><tr><td>Se en utveckling över tid</td><td>Staplar eller linje per månad</td><td>Resultat per månad med budget</td></tr><tr><td>Jämföra alternativ på flera punkter</td><td>Tabell med text</td><td>Två erbjudanden sida vid sida</td></tr><tr><td>Se en enda siffra</td><td>Ingen tabell. Skriv siffran stort, med vad den betyder</td><td><em>32 % över break even</em></td></tr></tbody></table></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>I en presentation frågar agenten alltid om siffrorna ska visas som grafer. Se <a href='powerpoint.html#tva-spar'>PowerPoint</a></li></ul></div></div>
+</div>
+</section>
+<section class="mg-section--rose sg-block sg-block--rose" id="tabeller" aria-labelledby="h-tabeller">
+<div class="mg-wrap">
+  <div class="mg-section-head">
+    <p class="mg-label">Tabeller</p>
+    <h2 id="h-tabeller">Bra tabeller</h2>
+    <p>En bra tabell går att läsa rad för rad utan att man behöver tänka. Siffror står rakt under varandra, enheten står en gång och summan står sist. Tabellen bygger på komponenten <a href='komponenter.html#tabell'>Tabell</a>.</p>
+  </div>
+<h3 class="sg-sub">Siffror med status</h3><p class="sg-text">Jämför värden och visa status mot ett mål. Sorterad störst först, siffrorna högerjusterade och statusen med samma färger som i diagrammen.</p><div class="sg-demo sg-demo--plain">
+<div class="mg-table-wrap"><table class="mg-table"><thead><tr><th>Konsult</th><th class="mg-num">Timpris (kr)</th><th class="mg-num">Break even (kr)</th><th class="mg-num">Marginal</th><th>Status</th></tr></thead><tbody><tr><td>Anna Berg</td><td class="mg-num">1&nbsp;100</td><td class="mg-num">788</td><td class="mg-num">+40&nbsp;%</td><td><span class="mg-status mg-status--good">Över målet</span></td></tr><tr><td>Björn Ek</td><td class="mg-num">930</td><td class="mg-num">700</td><td class="mg-num">+33&nbsp;%</td><td><span class="mg-status mg-status--good">Över målet</span></td></tr><tr><td>Cecilia Holm</td><td class="mg-num">1&nbsp;050</td><td class="mg-num">913</td><td class="mg-num">+15&nbsp;%</td><td><span class="mg-status mg-status--near">Nära målet</span></td></tr><tr><td>David Lind</td><td class="mg-num">875</td><td class="mg-num">824</td><td class="mg-num">+6&nbsp;%</td><td><span class="mg-status mg-status--near">Nära målet</span></td></tr><tr><td>Erik Sand</td><td class="mg-num">820</td><td class="mg-num">847</td><td class="mg-num">−3&nbsp;%</td><td><span class="mg-status mg-status--bad">Under break even</span></td></tr></tbody><tfoot><tr><td>Snitt</td><td class="mg-num">955</td><td class="mg-num">814</td><td class="mg-num">+17&nbsp;%</td><td></td></tr></tfoot></table></div>
+</div><h3 class="sg-sub">Utfall mot budget</h3><p class="sg-text">Tid uppifrån och ned. Minustecken, inte bindestreck, och tecken på avvikelsen så att plus och minus syns direkt.</p><div class="sg-demo sg-demo--plain">
+<div class="mg-table-wrap"><table class="mg-table"><thead><tr><th>Månad</th><th class="mg-num">Utfall (tkr)</th><th class="mg-num">Budget (tkr)</th><th class="mg-num">Avvikelse (tkr)</th></tr></thead><tbody><tr><td>Januari</td><td class="mg-num">−235</td><td class="mg-num">−68</td><td class="mg-num">−167</td></tr><tr><td>Februari</td><td class="mg-num">−199</td><td class="mg-num">−378</td><td class="mg-num">+179</td></tr><tr><td>Mars</td><td class="mg-num">−66</td><td class="mg-num">−272</td><td class="mg-num">+206</td></tr><tr><td>April</td><td class="mg-num">−105</td><td class="mg-num">−289</td><td class="mg-num">+184</td></tr></tbody><tfoot><tr><td>Summa</td><td class="mg-num">−605</td><td class="mg-num">−1&nbsp;007</td><td class="mg-num">+402</td></tr></tfoot></table></div>
+</div><h3 class="sg-sub">Jämföra alternativ med text</h3><p class="sg-text">När alternativen ska jämföras på flera punkter står kriterierna i första kolumnen och alternativen i var sin kolumn. Första kolumnen är fet och har ingen rubrik.</p><div class="sg-demo sg-demo--plain">
+<div class="mg-table-wrap"><table class="mg-table mg-table--compare"><thead><tr><th></th><th>Spår A: manuell</th><th>Spår B: med AI</th></tr></thead><tbody><tr><td>Passar när</td><td>Du själv ska ändra efteråt</td><td>Agenten ska leverera en färdig presentation</td></tr><tr><td>Bygger på</td><td>PowerPoint-mallen</td><td>Webbens formspråk</td></tr><tr><td>Ändra efteråt</td><td>Enkelt, via layouterna</td><td>Möjligt, men former ligger fritt</td></tr></tbody></table></div>
+</div><h3 class="sg-sub">Rätt och fel</h3><p class="sg-text">Samma siffror, gjorda fel och rätt.</p><div class="sg-demo sg-demo--white">
+<div class="sg-two"><figure class="sg-chart-card"><span class="sg-demo-label">Fel</span><p class="sg-chart-card__title">Svår att läsa</p><div class="mg-table-wrap"><table class="mg-table sg-table-bad"><thead><tr><th>Namn</th><th>Pris</th><th>BE</th><th>%</th></tr></thead><tbody><tr><td>Anna Berg</td><td>1100</td><td>788,00</td><td>39,59</td></tr><tr><td>Erik Sand</td><td>820</td><td>847</td><td>-3,2</td></tr><tr><td>Björn Ek</td><td>930 kr</td><td>700</td><td>32,9</td></tr></tbody></table></div><figcaption>Förkortade rubriker utan enhet, enheten i en cell, siffror centrerade och med olika antal decimaler, bindestreck i stället för minustecken och ingen sortering.</figcaption></figure><figure class="sg-chart-card"><span class="sg-demo-label">Rätt</span><p class="sg-chart-card__title">Lätt att läsa</p><div class="mg-table-wrap"><table class="mg-table"><thead><tr><th>Konsult</th><th class="mg-num">Timpris (kr)</th><th class="mg-num">Marginal</th></tr></thead><tbody><tr><td>Anna Berg</td><td class="mg-num">1&nbsp;100</td><td class="mg-num">+40&nbsp;%</td></tr><tr><td>Björn Ek</td><td class="mg-num">930</td><td class="mg-num">+33&nbsp;%</td></tr><tr><td>Erik Sand</td><td class="mg-num">820</td><td class="mg-num">−3&nbsp;%</td></tr></tbody></table></div><figcaption>Hela ord i rubrikerna, enheten i rubriken, siffrorna högerjusterade med lika många decimaler och raderna sorterade.</figcaption></figure></div>
+</div><div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Regel</th><th>Så gör du</th></tr></thead><tbody><tr><td>Rubriker</td><td>Hela ord och enheten inom parentes, till exempel <em>Timpris (kr)</em>. Aldrig enheten i varje cell</td></tr><tr><td>Siffror</td><td>Högerjustera med <code>.mg-num</code>, så att entalen står under varandra. Lika många decimaler i en kolumn</td></tr><tr><td>Tusental och minus</td><td>Mellanslag som tusentalsavgränsare (<em>1&nbsp;100</em>) och riktigt minustecken (<em>−</em>), inte bindestreck</td></tr><tr><td>Ordning</td><td>Sortera så att ordningen berättar: störst först, eller i tidsordning</td></tr><tr><td>Status</td><td><code>.mg-status--good</code>, <code>--near</code> och <code>--bad</code>: en liten polygon i grönt, orange eller rött och alltid en text, så att färgen inte bär betydelsen ensam</td></tr><tr><td>Summa och snitt</td><td>Sist, i <code>&lt;tfoot&gt;</code></td></tr><tr><td>Storlek</td><td>Högst sex kolumner och tio rader i en presentation. Fler rader hör hemma i en bilaga eller i ett diagram</td></tr></tbody></table></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Ge tabellen en rubrik som säger slutsatsen, som för diagram</li><li>Lyft en rad genom att skriva om den i texten ovanför, inte med färg</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--error">Gör inte</span><ul><li>Färgade celler eller rader, utöver statusmarkeringen</li><li>Linjer i accentfärg eller tjockare linjer än hårlinjerna</li><li>Centrerade siffror</li></ul></div></div>
+</div>
+</section>
+<section class="sg-block" id="diagram" aria-labelledby="h-diagram">
+<div class="mg-wrap">
+  <div class="mg-section-head">
+    <p class="mg-label">Diagram</p>
+    <h2 id="h-diagram">Diagram och datavisualiseringar</h2>
+    <p>I diagram får linjer bära data. Dataserien har accentfärg, eftersom den är det läsaren ska se. Axlar, stödlinjer och referenslinjer, som ett mål eller ett snitt, är grå eller rosagrå och ger sammanhang.</p>
+  </div>
+<div class="sg-demo sg-demo--white">
+<div class="sg-three"><figure class="sg-chart-card"><span class="sg-demo-label">Rätt</span><p class="sg-chart-card__title">Tillgänglighet per månad</p><svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Linjediagram i magenta med grå streckad referenslinje för målet 90 procent"><line class="sg-chart__axis" x1="40" y1="150" x2="285" y2="150"/><line class="sg-chart__grid" x1="40" y1="117.5" x2="285" y2="117.5"/><line class="sg-chart__grid" x1="40" y1="52.5" x2="285" y2="52.5"/><line class="sg-chart__ref sg-chart__ref--dashed" x1="40" y1="85" x2="285" y2="85"/><text class="sg-chart__note" x="283" y="80" text-anchor="end">Mål 90 %</text><polyline class="sg-chart__series" points="45,111 92,98 139,78.5 186,91.5 233,65.5 280,52.5"/><circle class="sg-chart__dot" cx="280" cy="52.5" r="4"/><g class="sg-chart__ticks" text-anchor="end"><text x="34" y="153">80</text><text x="34" y="88">90</text><text x="34" y="56">95</text></g><g class="sg-chart__ticks" text-anchor="middle"><text x="45" y="166">jan</text><text x="92" y="166">feb</text><text x="139" y="166">mar</text><text x="186" y="166">apr</text><text x="233" y="166">maj</text><text x="280" y="166">jun</text></g></svg><figcaption>Dataserien i magenta. Målet som streckad referenslinje i grått. Stödlinjer i rosagrått.</figcaption></figure><figure class="sg-chart-card"><span class="sg-demo-label">Rätt</span><p class="sg-chart-card__title">Leveranser per kvartal</p><svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Stapeldiagram där fjärde kvartalet är magenta och övriga rosagrå, med en grå linje för snittet"><polygon class="sg-chart__bar" points="57,150 93,150 92,88 58,86"/><polygon class="sg-chart__bar" points="117,150 153,150 152,57 118,55"/><polygon class="sg-chart__bar" points="177,150 213,150 212,73 178,71"/><polygon class="sg-chart__bar sg-chart__bar--hi" points="237,150 273,150 272,36 238,34"/><line class="sg-chart__axis" x1="40" y1="150" x2="285" y2="150"/><line class="sg-chart__ref" x1="40" y1="63" x2="285" y2="63"/><text class="sg-chart__note" x="42" y="58">Snitt 16,8</text><g class="sg-chart__vals" text-anchor="middle"><text x="75" y="105">12</text><text x="135" y="74">18</text><text x="195" y="90">15</text><text class="sg-chart__val--hi" x="255" y="53">22</text></g><g class="sg-chart__ticks" text-anchor="middle"><text x="75" y="166">Q1</text><text x="135" y="166">Q2</text><text x="195" y="166">Q3</text><text x="255" y="166">Q4</text></g></svg><figcaption>Staplarna är polygoner. Magenta lyfter det viktiga kvartalet. Snittet är en heldragen grå linje.</figcaption></figure><figure class="sg-chart-card"><span class="sg-demo-label">Fel</span><p class="sg-chart-card__title">Tillgänglighet per månad</p><svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Felaktigt diagram med magenta referenslinje, blå stödlinjer och en ram i magenta"><rect class="sg-chart__bad-frame" x="36" y="20" width="252" height="132"/><line class="sg-chart__bad-grid" x1="40" y1="117.5" x2="285" y2="117.5"/><line class="sg-chart__bad-grid" x1="40" y1="52.5" x2="285" y2="52.5"/><line class="sg-chart__bad-ref" x1="40" y1="85" x2="285" y2="85"/><polyline class="sg-chart__series sg-chart__series--orange" points="45,111 92,98 139,78.5 186,91.5 233,65.5 280,52.5"/><g class="sg-chart__ticks" text-anchor="middle"><text x="45" y="166">jan</text><text x="92" y="166">feb</text><text x="139" y="166">mar</text><text x="186" y="166">apr</text><text x="233" y="166">maj</text><text x="280" y="166">jun</text></g></svg><figcaption>Referenslinjen i magenta konkurrerar med datan. Ram i accentfärg och blå stödlinjer är dekoration.</figcaption></figure></div>
+</div><div class="sg-demo sg-demo--white">
+<div class="sg-two"><figure class="sg-chart-card"><span class="sg-demo-label">Rätt</span><p class="sg-chart-card__title">Fyra konsulter når målet på 20 %</p><svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Liggande staplar sorterade efter marginal. Tre gröna når över 15 procent, en orange ligger mellan 0 och 15 och en röd ligger under break even. En streckad grå linje visar målet 20 procent."><g class="sg-chart__legend"><polygon class="sg-chart__bar sg-chart__bar--green" points="0,4 10,3 10,13 0,14"/><text x="15" y="13">Över 15 %</text><polygon class="sg-chart__bar sg-chart__bar--orange" points="70.6,4 80.6,3 80.6,13 70.6,14"/><text x="85.6" y="13">0–15 %</text><polygon class="sg-chart__bar sg-chart__bar--red" points="125.0,4 135.0,3 135.0,13 125.0,14"/><text x="140.0" y="13">Under 0</text></g><line class="sg-chart__axis" x1="120" y1="26" x2="120" y2="152"/><polygon class="sg-chart__bar sg-chart__bar--green" points="120,31 248,30 247,46 120,46"/><text class="sg-chart__name" x="114" y="42" text-anchor="end">Anna</text><text class="sg-chart__val" x="254" y="42">+32 %</text><polygon class="sg-chart__bar sg-chart__bar--green" points="120,56 216,55 215,71 120,71"/><text class="sg-chart__name" x="114" y="67" text-anchor="end">Björn</text><text class="sg-chart__val" x="222" y="67">+24 %</text><polygon class="sg-chart__bar sg-chart__bar--green" points="120,81 188,80 187,96 120,96"/><text class="sg-chart__name" x="114" y="92" text-anchor="end">Cecilia</text><text class="sg-chart__val" x="194" y="92">+17 %</text><polygon class="sg-chart__bar sg-chart__bar--orange" points="120,106 144,105 143,121 120,121"/><text class="sg-chart__name" x="114" y="117" text-anchor="end">David</text><text class="sg-chart__val" x="150" y="117">+6 %</text><polygon class="sg-chart__bar sg-chart__bar--red" points="104,131 120,130 119,146 104,146"/><text class="sg-chart__name" x="98" y="142" text-anchor="end">Erik</text><text class="sg-chart__val" x="126" y="142">−4 %</text><line class="sg-chart__ref sg-chart__ref--dashed" x1="200" y1="24" x2="200" y2="156"/><text class="sg-chart__note" x="200" y="170" text-anchor="middle">Mål 20 %</text></svg><figcaption>Rubriken säger slutsatsen. Staplarna är sorterade, värdena står vid staplarna och färgerna visar status mot målet, förklarade ovanför.</figcaption></figure><figure class="sg-chart-card"><span class="sg-demo-label">Rätt</span><p class="sg-chart-card__title">Prognosen ligger över budget från augusti</p><svg class="sg-chart" viewBox="0 0 300 180" role="img" aria-label="Staplar för utfall januari till juni i magenta och prognos juli till september i rosagrått, åtskilda av en lodrät streckad linje. En grå streckad linje visar budget 18."><g class="sg-chart__legend"><polygon class="sg-chart__bar sg-chart__bar--hi" points="0,4 10,3 10,13 0,14"/><text x="15" y="13">Utfall</text><polygon class="sg-chart__bar " points="54.400000000000006,4 64.4,3 64.4,13 54.400000000000006,14"/><text x="69.4" y="13">Prognos</text></g><polygon class="sg-chart__bar sg-chart__bar--hi" points="44,150 62,150 62,97.0 44,95.0"/><text class="sg-chart__val" x="53" y="90.0" text-anchor="middle">12</text><polygon class="sg-chart__bar sg-chart__bar--hi" points="70,150 88,150 88,83.5 70,81.5"/><text class="sg-chart__val" x="79" y="76.5" text-anchor="middle">15</text><polygon class="sg-chart__bar sg-chart__bar--hi" points="96,150 114,150 114,101.5 96,99.5"/><text class="sg-chart__val" x="105" y="94.5" text-anchor="middle">11</text><polygon class="sg-chart__bar sg-chart__bar--hi" points="122,150 140,150 140,74.5 122,72.5"/><text class="sg-chart__val" x="131" y="67.5" text-anchor="middle">17</text><polygon class="sg-chart__bar sg-chart__bar--hi" points="148,150 166,150 166,65.5 148,63.5"/><text class="sg-chart__val" x="157" y="58.5" text-anchor="middle">19</text><polygon class="sg-chart__bar sg-chart__bar--hi" points="174,150 192,150 192,79.0 174,77.0"/><text class="sg-chart__val" x="183" y="72.0" text-anchor="middle">16</text><polygon class="sg-chart__bar " points="200,150 218,150 218,70.0 200,68.0"/><text class="sg-chart__val" x="209" y="63.0" text-anchor="middle">18</text><polygon class="sg-chart__bar " points="226,150 244,150 244,56.5 226,54.5"/><text class="sg-chart__val" x="235" y="49.5" text-anchor="middle">21</text><polygon class="sg-chart__bar " points="252,150 270,150 270,47.5 252,45.5"/><text class="sg-chart__val" x="261" y="40.5" text-anchor="middle">23</text><line class="sg-chart__axis" x1="38" y1="150" x2="285" y2="150"/><line class="sg-chart__ref sg-chart__ref--dashed" x1="38" y1="69" x2="285" y2="69"/><text class="sg-chart__note" x="40" y="64">Budget 18</text><line class="sg-chart__ref sg-chart__ref--dashed" x1="199" y1="22" x2="199" y2="152"/><g class="sg-chart__ticks" text-anchor="middle"><text x="53" y="166">jan</text><text x="79" y="166">feb</text><text x="105" y="166">mar</text><text x="131" y="166">apr</text><text x="157" y="166">maj</text><text x="183" y="166">jun</text><text x="209" y="166">jul</text><text x="235" y="166">aug</text><text x="261" y="166">sep</text></g></svg><figcaption>Utfallet i magenta, prognosen i rosagrått och en streckad linje där prognosen börjar. Budgeten är en streckad grå referenslinje.</figcaption></figure></div>
+</div><h3 class="sg-sub">Pedagogik</h3><p class="sg-text">Ett diagram ska gå att förstå på några sekunder. Bygg det i den här ordningen.</p><div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Steg</th><th>Så gör du</th></tr></thead><tbody><tr><td>Ett budskap</td><td>Bestäm vad läsaren ska se. Ett diagram per budskap</td></tr><tr><td>Rubriken säger slutsatsen</td><td>Till exempel <em>Fyra konsulter når målet på 20 %</em>. En etikett ovanför säger vad som mäts och i vilken enhet, till exempel <em>Timpris mot break even, november</em></td></tr><tr><td>Rätt diagramtyp</td><td>Utveckling över tid: staplar eller linje per månad. Jämförelse mellan personer eller delar: liggande staplar</td></tr><tr><td>Sortera</td><td>Störst först, så att ordningen berättar. Tid läses alltid från vänster till höger</td></tr><tr><td>Värden vid staplarna</td><td>Skriv ut värdena och hoppa över värdeaxeln. Underlaget får stå i grått bredvid, till exempel <em>1 100 / 788</em></td></tr><tr><td>Visa målet</td><td>Mål, budget eller gräns som referenslinje med etikett direkt vid linjen</td></tr><tr><td>Färger som betyder något</td><td>Förklara färgerna i en teckenförklaring ovanför diagrammet. Samma färg betyder samma sak i hela presentationen</td></tr><tr><td>Skilj utfall från prognos</td><td>Utfall i magenta, prognos i rosagrått och en lodrät streckad linje där prognosen börjar</td></tr><tr><td>Animera med måtta</td><td>I en grafisk presentation får staplarna växa fram en i taget i läsordning, med värdet när stapeln är klar. Inga animationer i en textbaserad presentation, och inga när <code>prefers-reduced-motion</code> är på</td></tr></tbody></table></div><div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Del</th><th>Färg</th><th>Linje</th></tr></thead><tbody><tr><td>Dataserie (linjediagram)</td><td>Accentfärg, magenta först</td><td>2–2,5 px, rundade fogar</td></tr><tr><td>Staplar</td><td>Rosagrå 200, magenta för det som ska lyftas</td><td>Ingen. Fyllda polygoner, inga rundade hörn</td></tr><tr><td>Status mot ett mål</td><td>Grön når målet, orange ligger nära, röd ligger under gränsen</td><td>Ingen. Fyllda polygoner</td></tr><tr><td>Prognos och jämförelse</td><td>Rosagrå 200, bredvid utfallet i magenta</td><td>Ingen. Fyllda polygoner</td></tr><tr><td>Referenslinje (mål, snitt, gräns)</td><td>Grå 300 eller text-2, med etikett</td><td>1,5 px, heldragen eller streckad</td></tr><tr><td>Axel</td><td>Rosagrå 200</td><td>1 px, bara baslinjen</td></tr><tr><td>Stödlinjer</td><td>Rosagrå 100</td><td>1 px, få och vågräta</td></tr><tr><td>Etiketter och värden</td><td>Text-2. Värden i staplarna, vita i en magenta stapel</td><td>Roboto, minst 10 px</td></tr></tbody></table></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Låt en dataserie bära accentfärgen och resten vara rosagrå</li><li>Skriv ut vad referenslinjen betyder direkt vid linjen, till exempel <em>Mål 90 %</em></li><li>Rita staplar som polygoner med lite liv i topparna, som andra former</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--error">Gör inte</span><ul><li>Referenslinjer eller stödlinjer i accentfärg</li><li>Ramar runt diagrammet eller understrukna diagramrubriker</li><li>Fler än fyra accentfärger i samma diagram</li><li>Färger utan förklaring, eller samma färg för olika saker</li><li>Rubriker som bara säger vad diagrammet visar, till exempel <em>Resultat per månad</em></li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Undantaget från regel 1 och 2 gäller bara linjer och färger som bär data. Allt runt diagrammet följer de vanliga reglerna</li><li>Gul klarar inte kontrasten mot vitt. Använd orange för <em>nära målet</em></li></ul></div></div>
+</div>
+</section>
+<section class="mg-section--rose sg-block sg-block--rose" id="ai" aria-labelledby="h-ai">
+<div class="mg-wrap">
+  <div class="mg-section-head">
+    <p class="mg-label">Med AI</p>
+    <h2 id="h-ai">Gör tabeller och diagram med en AI-agent</h2>
+    <p>Låt en AI-agent göra tabellen eller diagrammet. Agenten följer reglerna på den här sidan.</p>
+  </div>
+<div class="mg-steps sg-start-steps" role="list"><div class="mg-step mg-step--blue" role="listitem"><span class="mg-step__num">Steg 1</span>Öppna din AI-agent</div><div class="mg-step mg-step--orange" role="listitem"><span class="mg-step__num">Steg 2</span>Kopiera texten nedan</div><div class="mg-step mg-step--green" role="listitem"><span class="mg-step__num">Steg 3</span>Beskriv vad du vill ha</div><div class="mg-step mg-step--magenta" role="listitem"><span class="mg-step__num">Steg 4</span>Granska och använd</div></div><h3 class="sg-sub">Texten att klistra in</h3><p class="sg-text">Kopiera texten och klistra in den i agenten. Skriv sedan vad du vill ha. Till exempel <em>timpris och break even per konsult för november</em>.</p><pre class="sg-code sg-code--prompt"><code id="ai-prompt">Läs https://magello-group.github.io/design-guidelines/AGENTS.md och följ den. Läs filerna ordagrant, inte via en sammanfattning. Kan du inte det, be mig först om åtkomst till GitHub-repot https://github.com/magello-group/design-guidelines.
+Visa de här siffrorna som en tabell eller ett diagram enligt Magellos formspråk. Siffrorna: </code></pre><p class="sg-copy-row"><button type="button" class="mg-btn mg-btn--secondary" data-mg-copy="#ai-prompt">Kopiera texten</button></p>
+</div>
+</section>
+
+</main>
+
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════ -->
+<footer class="mg-footer">
+  <div class="mg-wrap">
+    <div class="mg-footer__inner">
+      <div class="mg-footer__col"><span class="sg-footer-name">Magello</span><br>Git commit: <a href="https://github.com/magello-group/design-guidelines/commit/991ea3b">991ea3b</a><br>Formspråk för webb, dokument<br>och sociala medier</div>
+      <div class="mg-footer__col">
+        <a href="../tokens/tokens.json">tokens.json</a><br>
+        <a href="../docs/design-language.md">design-language.md</a><br>
+        <a href="../docs/design-guidelines-web.md">design-guidelines-web.md</a>
+      </div>
+      <div class="mg-footer__col" style="text-align:right">Västgötagatan 2<br>118 27 Stockholm<br>info@magello.se</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/magello.js"></script>
+</body>
+</html>

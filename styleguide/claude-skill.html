@@ -161,30 +161,20 @@
     </nav>
     <p class="mg-kicker">Mallar</p>
     <h1 class="mg-ingang-title">Claude Skill</h1>
-    <p class="mg-ingang-sub">Magellos design guidelines som en skill för Claude. Med skillen vet Claude hur Magello ser ut och låter, i presentationer, dokument, webb, bilder och text. Ladda ned den en gång, så använder Claude den av sig själv.</p>
-    <div class="mg-ingang-actions"><a href="../skill/magello-design.zip" class="mg-btn mg-btn--primary">Ladda ned skillen</a><a href="#film" class="mg-btn mg-btn--secondary">Se filmen</a></div>
+    <p class="mg-ingang-sub">Magellos design guidelines som plugin i Claude. Med det vet Claude hur Magello ser ut och låter, i presentationer, dokument, webb, bilder och text. Du installerar det direkt från GitHub, utan att ladda ned något, och det uppdateras när design guidelines uppdateras.</p>
+    <div class="mg-ingang-actions"><a href="#claude" class="mg-btn mg-btn--primary">Installera i Claude</a><a href="#admin" class="mg-btn mg-btn--secondary">För administratörer</a></div>
   </div>
 </div>
 
 <main id="main-content">
-<section class="sg-block" id="film" aria-labelledby="h-film">
-<div class="mg-wrap">
-  <div class="mg-section-head">
-    <p class="mg-label">Instruktionsfilm</p>
-    <h2 id="h-film">Så installerar du skillen</h2>
-    <p>Filmen visar hur du laddar ned skillen, installerar den i Claude-appen och provar den. Den är en dryg minut, utan berättarröst.</p>
-  </div>
-<figure class="sg-video"><video controls preload="metadata" playsinline poster="../assets/video/claude-skill-poster.png"><source src="../assets/video/claude-skill.mp4" type="video/mp4">Din webbläsare kan inte visa filmen. <a href="../assets/video/claude-skill.mp4">Ladda ned den</a>.</video></figure>
-</div>
-</section>
 <section class="sg-block" id="claude" aria-labelledby="h-claude">
 <div class="mg-wrap">
   <div class="mg-section-head">
     <p class="mg-label">Claude</p>
     <h2 id="h-claude">Installera i Claude-appen</h2>
-    <p>Fungerar i alla Claude-planer. Skillen behöver att Claude får skapa filer.</p>
+    <p>Öppna Claude-appen på datorn. Du lägger till Magellos marknadsplats en gång och installerar pluginet <strong>magello-design</strong> därifrån.</p>
   </div>
-<div class="mg-steps" role="list"><div class="mg-step mg-step--blue" role="listitem"><span class="mg-step__num">Steg 1</span>Ladda ned <strong>magello-design.zip</strong> med knappen överst. Packa inte upp den</div><div class="mg-step mg-step--orange" role="listitem"><span class="mg-step__num">Steg 2</span>Öppna Claude-appen på datorn. Gå till <strong>Inställningar › Funktioner</strong> och slå på <strong>Kodkörning och filskapande</strong> (heter ibland <em>Skapa och redigera filer</em>)</div><div class="mg-step mg-step--green" role="listitem"><span class="mg-step__num">Steg 3</span>Gå till <strong>Skills</strong>, under <em>Anpassa</em> eller <em>Plugins</em>, välj <strong>Ladda upp</strong> och välj zip-filen</div><div class="mg-step mg-step--magenta" role="listitem"><span class="mg-step__num">Steg 4</span>Slå på skillen i listan och be Claude göra något för Magello</div></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Prova med en uppgift, till exempel <em>Gör en presentation om vårt erbjudande inom Cloud, tio bilder</em></li><li>Ladda ned en ny skill när designspråket uppdateras och ersätt den gamla</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Menyernas namn skiljer sig lite mellan versioner av Claude och mellan svenska och engelska. På engelska heter de <em>Settings › Capabilities</em> och <em>Skills › Upload skill</em></li><li>Foton, kundlogotyper och PowerPoint-mallen är för stora för skillen. Claude hämtar dem från sajten, eller ber dig ladda upp dem</li></ul></div></div>
+<div class="mg-steps" role="list"><div class="mg-step mg-step--blue" role="listitem"><span class="mg-step__num">Steg 1</span>Gå till <strong>Anpassa › Plugins</strong></div><div class="mg-step mg-step--orange" role="listitem"><span class="mg-step__num">Steg 2</span>Välj <strong>Lägg till › Lägg till marknadsplats</strong> och klistra in adressen nedan</div><div class="mg-step mg-step--green" role="listitem"><span class="mg-step__num">Steg 3</span>Installera pluginet <strong>magello-design</strong></div><div class="mg-step mg-step--magenta" role="listitem"><span class="mg-step__num">Steg 4</span>Slå på <strong>Synka automatiskt</strong> för marknadsplatsen</div></div><h3 class="sg-sub">Adressen att klistra in</h3><pre class="sg-code sg-code--prompt"><code id="repo">magello-group/design-guidelines</code></pre><p class="sg-copy-row"><button type="button" class="mg-btn mg-btn--secondary" data-mg-copy="#repo">Kopiera texten</button></p><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Prova med en uppgift, till exempel <em>Gör en presentation om vårt erbjudande inom Cloud, tio bilder</em>. Claude använder skillen av sig själv när uppgiften handlar om Magello</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Finns inte <em>Synka automatiskt</em>, välj <strong>Sök efter uppdateringar</strong> på marknadsplatsen ibland</li><li>På engelska heter menyerna <em>Customize › Plugins › Add › Add marketplace</em></li><li>Foton, kundlogotyper och PowerPoint-mallen ingår inte, de är för stora. Claude hämtar dem från sajten, eller ber dig ladda upp dem</li></ul></div></div>
 </div>
 </section>
 <section class="mg-section--rose sg-block sg-block--rose" id="claude-code" aria-labelledby="h-claude-code">
@@ -192,31 +182,30 @@
   <div class="mg-section-head">
     <p class="mg-label">Claude Code</p>
     <h2 id="h-claude-code">Installera i Claude Code</h2>
-    <p>Packa upp zip-filen i mappen för dina skills. Då finns skillen i alla dina projekt.</p>
+    <p>Är du inloggad med ditt Claude-konto följer plugins som du har installerat i Claude-appen med till Claude Code. Annars lägger du till marknadsplatsen med två kommandon.</p>
   </div>
-<pre class="sg-code"><code>mkdir -p ~/.claude/skills
-cd ~/.claude/skills
-unzip ~/Downloads/magello-design.zip</code></pre><p class="sg-text">Skillen hamnar i <code>~/.claude/skills/magello-design/</code>. Skriv <code>/skills</code> i Claude Code för att se att den är laddad. Vill du dela den i ett projekt i stället, packa upp den i projektets <code>.claude/skills/</code>.</p><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Ersätt hela mappen när du uppdaterar, så att gamla filer inte blir kvar</li></ul></div></div>
+<pre class="sg-code"><code>/plugin marketplace add magello-group/design-guidelines
+/plugin install magello-design@magello</code></pre><p class="sg-text">Slå på automatisk uppdatering under <code>/plugin › Marketplaces › magello</code>. Skriv <code>/skills</code> för att se att skillen är laddad.</p>
 </div>
 </section>
 <section class="sg-block" id="admin" aria-labelledby="h-admin">
 <div class="mg-wrap">
   <div class="mg-section-head">
     <p class="mg-label">Administratörer</p>
-    <h2 id="h-admin">Ge skillen till alla på Magello</h2>
-    <p>I Claude Team och Enterprise kan en ägare av organisationen lägga in skillen åt alla medlemmar, så att ingen behöver installera den själv.</p>
+    <h2 id="h-admin">Ge pluginet till alla på Magello</h2>
+    <p>I Claude Team och Enterprise kan en ägare av organisationen synka pluginet från GitHub åt alla medlemmar. Då behöver ingen installera något, och alla får uppdateringarna direkt.</p>
   </div>
-<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Var</th><th>Gör så här</th></tr></thead><tbody><tr><td>Organisationens inställningar</td><td>Ladda upp <strong>magello-design.zip</strong> under skills för organisationen. Skillen blir påslagen för alla medlemmar</td></tr><tr><td>Kodkörning</td><td>Se till att kodkörning och filskapande är påslaget för organisationen</td></tr><tr><td>Nätverk</td><td>Tillåt domänen <code>magello-group.github.io</code>, så att Claude kan hämta foton och PowerPoint-mallen</td></tr></tbody></table></div>
+<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Steg</th><th>Gör så här</th></tr></thead><tbody><tr><td>Marknadsplats</td><td>Synkningen för organisationen kräver ett privat repo. Skapa ett privat repo, till exempel <code>magello-group/claude-marketplace</code>, med en <code>.claude-plugin/marketplace.json</code> som pekar på pluginet <code>plugins/magello-design</code> i det publika repot</td></tr><tr><td>Synka</td><td><strong>Organisationens inställningar › Plugins › Lägg till › Synka från GitHub</strong>. Installera Claudes GitHub-app på repot och slå på <strong>Synka automatiskt</strong></td></tr><tr><td>Åtkomst</td><td>Välj <strong>Installerat som standard</strong>, så får alla medlemmar pluginet</td></tr><tr><td>Filer och nätverk</td><td>Se till att kodkörning och filskapande är påslaget, och tillåt domänen <code>magello-group.github.io</code> så att Claude kan hämta foton och PowerPoint-mallen</td></tr></tbody></table></div>
 </div>
 </section>
 <section class="sg-block" id="innehall" aria-labelledby="h-innehall">
 <div class="mg-wrap">
   <div class="mg-section-head">
     <p class="mg-label">Innehåll</p>
-    <h2 id="h-innehall">Vad skillen innehåller</h2>
-    <p>Skillen byggs om varje gång design guidelines uppdateras, så den är alltid lika aktuell som sajten.</p>
+    <h2 id="h-innehall">Vad pluginet innehåller</h2>
+    <p>Pluginet ligger i <code>plugins/magello-design/</code> i repot och har en skill, <code>magello-design</code>. Det byggs om varje gång styleguiden byggs, så det som ligger på GitHub är alltid lika aktuellt som sajten.</p>
   </div>
-<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Del</th><th>Innehåll</th></tr></thead><tbody><tr><td><code>SKILL.md</code></td><td>Säger åt Claude när skillen ska användas och att börja med <code>AGENTS.md</code></td></tr><tr><td><code>AGENTS.md</code> och <code>docs/</code></td><td>Regler, arbetssätt, frågor att ställa och checklistor</td></tr><tr><td><code>tokens/</code></td><td>Färger, typografi, avstånd, former och regler i maskinläsbar form</td></tr><tr><td><code>styleguide/</code></td><td>Alla sidor i styleguiden, <code>magello.css</code>, <code>magello.js</code> och mallen för webbpresentationer</td></tr><tr><td><code>assets/</code></td><td>Logotyper, ikoner, former, Word-mallen och typsnittet Kattux</td></tr><tr><td><code>VERSION</code></td><td>Datum och commit som skillen byggdes från</td></tr></tbody></table></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--error">Gör inte</span><ul><li>Ändra i skillen på egen hand. Ändringar görs i design guidelines, så att alla får dem</li></ul></div></div>
+<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Del</th><th>Innehåll</th></tr></thead><tbody><tr><td><code>SKILL.md</code></td><td>Säger åt Claude när skillen ska användas och att börja med <code>AGENTS.md</code></td></tr><tr><td><code>AGENTS.md</code> och <code>docs/</code></td><td>Regler, arbetssätt, frågor att ställa och checklistor</td></tr><tr><td><code>tokens/</code></td><td>Färger, typografi, avstånd, former och regler i maskinläsbar form</td></tr><tr><td><code>styleguide/</code></td><td>Alla sidor i styleguiden, <code>magello.css</code>, <code>magello.js</code> och mallen för webbpresentationer</td></tr><tr><td><code>assets/</code></td><td>Logotyper, ikoner, former, Word-mallen och typsnittet Kattux</td></tr></tbody></table></div><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--error">Gör inte</span><ul><li>Ändra i <code>plugins/</code> för hand. Mappen byggs av <code>tools/build_skill.py</code> från <code>skill/SKILL.md</code> och resten av repot</li></ul></div></div>
 </div>
 </section>
 
@@ -227,7 +216,7 @@ unzip ~/Downloads/magello-design.zip</code></pre><p class="sg-text">Skillen hamn
 <footer class="mg-footer">
   <div class="mg-wrap">
     <div class="mg-footer__inner">
-      <div class="mg-footer__col"><span class="sg-footer-name">Magello</span><br>Git commit: <a href="https://github.com/magello-group/design-guidelines/commit/3f772c9">3f772c9</a><br>Formspråk för webb, dokument<br>och sociala medier</div>
+      <div class="mg-footer__col"><span class="sg-footer-name">Magello</span><br>Git commit: <a href="https://github.com/magello-group/design-guidelines/commit/991ea3b">991ea3b</a><br>Formspråk för webb, dokument<br>och sociala medier</div>
       <div class="mg-footer__col">
         <a href="../tokens/tokens.json">tokens.json</a><br>
         <a href="../docs/design-language.md">design-language.md</a><br>
