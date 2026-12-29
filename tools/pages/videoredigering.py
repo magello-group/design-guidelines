@@ -13,9 +13,18 @@ def link(url, label):
     return f'<a href="{url}">{label}</a>'
 
 
-def films(long_url, long_label, short_url):
-    return [["Film på YouTube", link(long_url, long_label)],
-            ["Short", link(short_url, "Stående klipp till YouTube och Instagram")]]
+THUMBS = "../assets/video/tumnaglar/"
+
+
+def films(name, long_url, long_label, short_url, short_label):
+    """Tumnaglarna från YouTube: filmen liggande och dess short stående, lika höga, med länk till YouTube."""
+    def item(url, img, label, kind, cls=""):
+        return (f'<a class="sg-thumb{cls}" href="{url}"><img src="{THUMBS}{img}.jpg" alt="Tumnagel: {label}" loading="lazy">'
+                f'<span class="sg-thumb__kind">{kind}</span><span class="sg-thumb__title">{label}</span></a>')
+    return ('<div class="sg-thumbs">'
+            + item(long_url, name, long_label, "Film på YouTube")
+            + item(short_url, f"{name}-short", short_label, "Short", " sg-thumb--short")
+            + "</div>")
 
 
 def body(sg):
@@ -29,9 +38,9 @@ def body(sg):
                 "<li>2–3 shorts med det roligaste eller mest intressanta</li>"
                 "<li>En nyhet till magello.se och hela talet som text</li></ul>") +
         sg.sub("Exempel") +
-        sg.spec(["Typ", "Länk"], films("https://youtu.be/T0sO78aq1Zw",
-                "Finns det någon där inne? Om AI och medvetande",
-                "https://youtube.com/shorts/CxIDGOjv5Mk")))
+        films("torsdagsfika", "https://youtu.be/T0sO78aq1Zw",
+              "Finns det någon där inne? Om AI och medvetande",
+              "https://youtube.com/shorts/CxIDGOjv5Mk", "Har AI känslor?"))
 
     vem = sg.block("vem-ar-konsulten", "Format", "Vem är konsulten?",
         f'En intervju med en konsult blir en färdig film. Repot: {link(GH + "vem-ar-konsulten", "magello-group/vem-ar-konsulten")}. Upplägget bygger på Torsdagsfika.',
@@ -42,9 +51,9 @@ def body(sg):
                 "<li>3–5 stående reels med text i bild till Instagram och TikTok, med förslag på inläggstexter</li>"
                 "<li>En nyhet till magello.se och hela intervjun som text</li></ul>") +
         sg.sub("Exempel") +
-        sg.spec(["Typ", "Länk"], films("https://youtu.be/JqibOO6SsiI",
-                "Vem är konsulten?",
-                "https://youtube.com/shorts/w5G74xDHIEQ")),
+        films("vem-ar-konsulten", "https://youtu.be/JqibOO6SsiI",
+              "Vem är konsulten? Peter Centellini",
+              "https://youtube.com/shorts/w5G74xDHIEQ", "I sin bubbla eller i ett team?"),
         rose=True)
 
     how = sg.block("sa-gor-du", "Kom igång", "Gör en film",

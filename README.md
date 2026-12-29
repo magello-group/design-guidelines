@@ -2,7 +2,11 @@
 
 Magellos formspråk, samlat i en katalog som du kan ta med och bygga vidare på i ett nytt projekt. Underlaget är gjort för att användas av **både människor och AI-agenter** som skapar grafisk kommunikation: webb, dokument, presentationer, bilder och sociala medier.
 
-Styleguiden finns på **https://magello-group.github.io/design-guidelines/**: en levande styleguide med bruksanvisning per färg, form, komponent, sektion och meny, och mallar och typsnitt att ladda ned.
+## Sajten: magello-group.github.io/design-guidelines
+
+**Design guidelines läser du på GitHub Pages: [magello-group.github.io/design-guidelines](https://magello-group.github.io/design-guidelines/).** Där finns styleguiden med levande exempel och bruksanvisning för färg, form, typografi, komponenter, sektioner och menyer, språk och ton, mallar för Word och PowerPoint, bildbanken, ljud och video. Det här repot är källan till sajten. Sajten byggs om och publiceras varje gång något pushas till `main`.
+
+[![Startsidan för Magellos formspråk på GitHub Pages](docs/images/sajten.png)](https://magello-group.github.io/design-guidelines/)
 
 ## Innehåll
 

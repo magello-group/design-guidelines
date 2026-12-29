@@ -3200,24 +3200,36 @@ design-guidelines/
 ├── docs/
 │   ├── design-language.md        ← Designspråket i ord (alla medier)
 │   ├── design-guidelines-web.md  ← Den här filen (webb)
-│   └── processteg.md
+│   ├── office-mallar.md          ← Word- och PowerPoint-mallarna
+│   ├── presentation-webb.md      ← PowerPoint för AI-framtagning (spår B)
+│   ├── processsteg.md
+│   └── images/                   ← Bilder till README, till exempel sajten.png
 ├── tokens/
-│   └── tokens.json               ← Maskinläsbara tokens, former och regler
+│   ├── tokens.json               ← Maskinläsbara tokens, former och regler
+│   └── tailwind.css              ← Tailwind v4-tema, genererat ur tokens.json
 ├── assets/
 │   ├── logos/                    ← magello-magenta.svg, icon-logotype.svg, vit logotyp
 │   ├── graphics/                 ← Ikoner, citation.svg, värdeord/
-│   ├── images/black-and-white/   ← Svartvita foton (urval)
+│   ├── images/black-and-white/   ← Svartvita foton
+│   ├── assignments-logos/        ← Kundlogotyper till CV:n
+│   ├── linkedin-banners/         ← Bakgrundsbilder till LinkedIn
+│   ├── audio/                    ← Intro, ljudlogotyp och bakgrundsmusik
+│   ├── video/                    ← Instruktionsfilmen för Claude-pluginet
+│   ├── fonts/                    ← Specialtypsnittet Kattux
 │   ├── shapes/                   ← SVG-former genererade ur tokens.json
 │   └── templates/                ← Word- och PowerPoint-mallar och howto-dokument
-├── styleguide/                   ← Statisk styleguide (öppna index.html)
+├── styleguide/                   ← Statisk styleguide, publiceras på GitHub Pages
 │   ├── css/magello.css           ← ALL CSS (tokens, bas, komponenter). Kopiera rakt av
 │   ├── css/styleguide.css        ← Bara dokumentationselement för styleguiden
+│   ├── css/magello-deck.css      ← Webbpresentationer (spår C)
 │   ├── js/magello.js             ← ALL JS (header, sidospår, mobilmeny, dropdown). Kopiera rakt av
+│   ├── js/magello-deck.js        ← Webbpresentationer (spår C)
 │   ├── img/                      ← Skärmdumpar av navigationens lägen
-│   └── index.html, farg.html, form.html, typografi.html, bilder-ikoner.html,
-│       avstand-rorelse.html, komponenter.html, tabeller-diagram.html, sektioner.html,
-│       formular-feedback.html, navigation.html, markdown.html
-└── tools/                        ← Byggscript: sidor, SVG-former, navigationsbilder
+│   ├── presentationer/           ← Mall och exempel för webbpresentationer (spår C)
+│   └── index.html och en sida per ämne, genererade ur tools/pages/
+├── skill/SKILL.md                ← Källan till Claude-skillen
+├── plugins/magello-design/       ← Claude-pluginet, genererat av tools/build_skill.py
+└── tools/                        ← Byggscript: sidor, SVG-former, plugin, film, ljud, presentationer
 ```
 
 Styleguiden genereras av `tools/build_styleguide.py` ur sidmodulerna i `tools/pages/`. Header, sidospår, mobilmeny och footer skrivs en gång (i `build_styleguide.py`) och blir identisk markup på alla sidor. `magello.css` hänvisar till `../graphics/citation.svg`; styleguiden åsidosätter sökvägen i `styleguide.css` eftersom grafiken ligger i `assets/graphics/`.
