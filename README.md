@@ -41,7 +41,7 @@ Styleguiden finns på **https://magello-group.github.io/design-guidelines/**: en
 2. Webb: länka `styleguide/css/magello.css` och `styleguide/js/magello.js`, och kopiera markup från styleguide-sidorna.
 3. Word: utgå alltid från `assets/templates/Word-mall.dotx`. PowerPoint: välj spår. PowerPoint för manuell framtagning (spår A): använd `assets/templates/Powerpoint-mall.potx` när du själv ska kunna ändra (`docs/office-mallar.md`). PowerPoint för AI-framtagning (spår B): låt en agent konstruera presentationen i webbens formspråk (`docs/presentation-webb.md`). Eller gör en webbpresentation i HTML från `styleguide/presentationer/mall/`.
 4. Profilbilder, LinkedIn-bilder och kundlogotyper: gör dem i [bildverktyget](https://linkedin-profile-image.magello.se).
-5. Be en agent läsa `AGENTS.md` först. Den vet vilken fil som gäller för vilket uppdrag.
+5. I Claude: installera pluginet Magello design och be Claude använda skillen `magello-design` (se `styleguide/claude-skill.html`). I andra agenter: be agenten läsa `AGENTS.md` först. Den vet vilken fil som gäller för vilket uppdrag.
 
 ## Claude-plugin
 

@@ -102,12 +102,16 @@ REPO_URL = "https://github.com/magello-group/design-guidelines"
 
 
 def ai_start(id_, intro, what, label="Kom igång", title="Börja med en AI-agent", example=""):
-    """Kom igång med AI: fyra steg och en text att kopiera. what = det agenten ska skapa."""
+    """Kom igång med AI: i Claude med skillen magello-design, i andra agenter med AGENTS.md. what = det agenten ska skapa."""
     ex = (f" Till exempel <em>{example}</em>." if example else "")
     return block(id_, label, title, intro,
-        steps("Öppna din AI-agent", "Kopiera texten nedan", "Beskriv vad du vill ha", "Granska och använd",
+        steps("Installera pluginet <strong>Magello design</strong> i Claude, en gång",
+              "Kopiera texten nedan", "Beskriv vad du vill ha", "Granska och använd",
               cls="sg-start-steps")
-        + sub("Texten att klistra in", "Kopiera texten och klistra in den i agenten. Skriv sedan vad du vill ha." + ex)
-        + prompt(f"{id_}-prompt", f"Läs {AGENTS_URL} och följ den. Läs filerna ordagrant, inte via en sammanfattning. "
+        + sub("I Claude, med skillen", 'Har du installerat pluginet räcker det att be Claude använda skillen. '
+              'Se <a href="claude-skill.html">Claude Skill</a> för hur du installerar det.' + ex)
+        + prompt(f"{id_}-prompt", f"Använd skillen magello-design.\n{what}")
+        + sub("I andra AI-agenter", "Copilot, ChatGPT eller Claude utan pluginet läser instruktionerna från sajten i stället.")
+        + prompt(f"{id_}-prompt-agents", f"Läs {AGENTS_URL} och följ den. Läs filerna ordagrant, inte via en sammanfattning. "
                  f"Kan du inte det, be mig först om åtkomst till GitHub-repot {REPO_URL}.\n{what}"),
         rose=True)

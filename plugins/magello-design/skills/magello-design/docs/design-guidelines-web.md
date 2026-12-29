@@ -105,7 +105,7 @@ All CSS och JavaScript som behövs ligger färdig i repot:
 
 ### Använd katalogen som referens i andra projekt
 
-Lägg ett par rader i det andra projektets `CLAUDE.md` eller `AGENTS.md` (byt sökväg till där katalogen ligger, eller använd repo-URL:en https://github.com/magello-group/design-guidelines):
+Använder du Claude eller Claude Code med pluginet Magello design installerat (se `styleguide/claude-skill.html`) räcker det att skriva *Använd skillen magello-design* i det andra projektets `CLAUDE.md`. Annars lägger du ett par rader i det andra projektets `CLAUDE.md` eller `AGENTS.md` (byt sökväg till där katalogen ligger, eller använd repo-URL:en https://github.com/magello-group/design-guidelines):
 
 ```markdown
 ## Design
