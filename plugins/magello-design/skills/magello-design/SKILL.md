@@ -28,4 +28,4 @@ Den här skillen är Magellos design guidelines, packade för Claude. Den inneh�
 
 ## Uppdateringar
 
-Skillen installeras som pluginet `magello-design` från GitHub-repot `magello-group/design-guidelines` och uppdateras därifrån när design guidelines uppdateras. Verkar något föråldrat, be användaren söka efter uppdateringar för pluginet i Claude, eller jämför med https://magello-group.github.io/design-guidelines/.
+Skillen installeras som pluginet `magello-design` från marknadsplatsen `magello-group/magello-marketplace`, hämtas ur GitHub-repot `magello-group/design-guidelines` och uppdateras därifrån när design guidelines uppdateras. Verkar något föråldrat, be användaren söka efter uppdateringar för pluginet i Claude, eller jämför med https://magello-group.github.io/design-guidelines/.

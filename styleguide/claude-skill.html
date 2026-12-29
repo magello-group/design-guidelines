@@ -172,7 +172,7 @@
   <div class="mg-section-head">
     <p class="mg-label">Instruktionsfilm</p>
     <h2 id="h-film">Så installerar du pluginet</h2>
-    <p>Filmen visar installationen i Claude med riktiga skärmdumpar. Den är en dryg minut, utan berättarröst.</p>
+    <p>Filmen visar installationen i Claude med skärmdumpar. Den är en dryg minut, utan berättarröst.</p>
   </div>
 <figure class="sg-video"><video controls preload="metadata" playsinline poster="../assets/video/claude-skill-poster.png"><source src="../assets/video/claude-skill.mp4" type="video/mp4">Din webbläsare kan inte visa filmen. <a href="../assets/video/claude-skill.mp4">Ladda ned den</a>.</video></figure>
 </div>
@@ -184,7 +184,7 @@
     <h2 id="h-claude">Installera i Claude-appen</h2>
     <p>Fungerar i Claude-appen och på claude.ai. Du lägger till Magellos marknadsplats en gång och installerar pluginet <strong>Magello design</strong> därifrån.</p>
   </div>
-<div class="mg-steps" role="list"><div class="mg-step mg-step--blue" role="listitem"><span class="mg-step__num">Steg 1</span>Öppna <strong>Plugins</strong> i sidomenyn. Välj <strong>Add › Add marketplace</strong></div><div class="mg-step mg-step--orange" role="listitem"><span class="mg-step__num">Steg 2</span>Klistra in adressen nedan och klicka på <strong>Sync</strong></div><div class="mg-step mg-step--green" role="listitem"><span class="mg-step__num">Steg 3</span>Håll muspekaren över raden <strong>Magello design</strong> och klicka på <strong>+</strong></div><div class="mg-step mg-step--magenta" role="listitem"><span class="mg-step__num">Steg 4</span>Prova med <strong>Try in chat</strong>, eller be Claude göra något för Magello</div></div><h3 class="sg-sub">Adressen att klistra in</h3><pre class="sg-code sg-code--prompt"><code id="repo">magello-group/design-guidelines</code></pre><p class="sg-copy-row"><button type="button" class="mg-btn mg-btn--secondary" data-mg-copy="#repo">Kopiera texten</button></p><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Prova med en uppgift, till exempel <em>Gör en presentation om vårt erbjudande inom Cloud, tio bilder</em>. Claude använder skillen av sig själv när uppgiften handlar om Magello</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Uppdateringar hämtar du med <strong>Check for updates</strong> i marknadsplatsens meny. <em>Sync automatically</em> kräver att Claudes GitHub-app har åtkomst till repot, så hoppa över <em>Grant access</em></li><li>Foton, kundlogotyper och PowerPoint-mallen ingår inte, de är för stora. Claude hämtar dem från sajten, eller ber dig ladda upp dem</li></ul></div></div>
+<div class="mg-steps" role="list"><div class="mg-step mg-step--blue" role="listitem"><span class="mg-step__num">Steg 1</span>Öppna <strong>Plugins</strong> i sidomenyn. Välj <strong>Add › Add marketplace</strong></div><div class="mg-step mg-step--orange" role="listitem"><span class="mg-step__num">Steg 2</span>Klistra in adressen nedan och klicka på <strong>Sync</strong></div><div class="mg-step mg-step--green" role="listitem"><span class="mg-step__num">Steg 3</span>Håll muspekaren över <strong>Magello design</strong> och klicka på <strong>+</strong></div><div class="mg-step mg-step--magenta" role="listitem"><span class="mg-step__num">Steg 4</span>Prova med <strong>Try in chat</strong>, eller be Claude göra något för Magello</div></div><h3 class="sg-sub">Adressen att klistra in</h3><pre class="sg-code sg-code--prompt"><code id="repo">magello-group/magello-marketplace</code></pre><p class="sg-copy-row"><button type="button" class="mg-btn mg-btn--secondary" data-mg-copy="#repo">Kopiera texten</button></p><div class="sg-use"><div class="sg-use__card"><span class="mg-pill mg-pill--success">Gör</span><ul><li>Prova med en uppgift, till exempel <em>Gör en presentation om vårt erbjudande inom Cloud, tio bilder</em>. Claude använder skillen av sig själv när uppgiften handlar om Magello</li></ul></div><div class="sg-use__card"><span class="mg-pill mg-pill--loading">Tänk på</span><ul><li>Uppdateringar hämtar du med <strong>Check for updates</strong> i marknadsplatsens meny. <em>Sync automatically</em> kräver att Claudes GitHub-app har åtkomst till repot, så hoppa över <em>Grant access</em></li><li>Har du tidigare lagt till <code>magello-group/design-guidelines</code>, ta bort den marknadsplatsen först och installera sedan om pluginet härifrån</li><li>Foton, kundlogotyper och PowerPoint-mallen ingår inte, de är för stora. Claude hämtar dem från sajten, eller ber dig ladda upp dem</li></ul></div></div>
 </div>
 </section>
 <section class="mg-section--rose sg-block sg-block--rose" id="claude-code" aria-labelledby="h-claude-code">
@@ -194,7 +194,7 @@
     <h2 id="h-claude-code">Installera i Claude Code</h2>
     <p>Är du inloggad med ditt Claude-konto följer plugins som du har installerat i Claude-appen med till Claude Code. Annars lägger du till marknadsplatsen med två kommandon.</p>
   </div>
-<pre class="sg-code"><code>/plugin marketplace add magello-group/design-guidelines
+<pre class="sg-code"><code>/plugin marketplace add magello-group/magello-marketplace
 /plugin install magello-design@magello</code></pre><p class="sg-text">Slå på automatisk uppdatering under <code>/plugin › Marketplaces › magello</code>. Skriv <code>/skills</code> för att se att skillen är laddad.</p>
 </div>
 </section>
@@ -205,7 +205,7 @@
     <h2 id="h-admin">Ge pluginet till alla på Magello</h2>
     <p>I Claude Team och Enterprise kan en ägare av organisationen synka pluginet från GitHub åt alla medlemmar. Då behöver ingen installera något, och alla får uppdateringarna direkt.</p>
   </div>
-<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Steg</th><th>Gör så här</th></tr></thead><tbody><tr><td>Marknadsplats</td><td>Synkningen för organisationen kräver ett privat repo. Skapa ett privat repo, till exempel <code>magello-group/claude-marketplace</code>, med en <code>.claude-plugin/marketplace.json</code> som pekar på pluginet <code>plugins/magello-design</code> i det publika repot</td></tr><tr><td>Synka</td><td><strong>Organisationens inställningar › Plugins › Lägg till › Synka från GitHub</strong>. Installera Claudes GitHub-app på repot och slå på <strong>Synka automatiskt</strong></td></tr><tr><td>Åtkomst</td><td>Välj <strong>Installerat som standard</strong>, så får alla medlemmar pluginet</td></tr><tr><td>Filer och nätverk</td><td>Se till att kodkörning och filskapande är påslaget, och tillåt domänen <code>magello-group.github.io</code> så att Claude kan hämta foton och PowerPoint-mallen</td></tr></tbody></table></div>
+<div class="mg-table-wrap"><table class="mg-table "><thead><tr><th>Steg</th><th>Gör så här</th></tr></thead><tbody><tr><td>Marknadsplats</td><td>Synkningen för organisationen kräver ett privat repo. Den gemensamma marknadsplatsen <code>magello-group/magello-marketplace</code> är publik. Skapa ett privat repo med en kopia av dess <code>.claude-plugin/marketplace.json</code></td></tr><tr><td>Synka</td><td><strong>Organisationens inställningar › Plugins › Lägg till › Synka från GitHub</strong>. Installera Claudes GitHub-app på repot och slå på <strong>Synka automatiskt</strong></td></tr><tr><td>Åtkomst</td><td>Välj <strong>Installerat som standard</strong>, så får alla medlemmar pluginet</td></tr><tr><td>Filer och nätverk</td><td>Se till att kodkörning och filskapande är påslaget, och tillåt domänen <code>magello-group.github.io</code> så att Claude kan hämta foton och PowerPoint-mallen</td></tr></tbody></table></div>
 </div>
 </section>
 <section class="sg-block" id="innehall" aria-labelledby="h-innehall">
@@ -226,7 +226,7 @@
 <footer class="mg-footer">
   <div class="mg-wrap">
     <div class="mg-footer__inner">
-      <div class="mg-footer__col"><span class="sg-footer-name">Magello</span><br>Git commit: <a href="https://github.com/magello-group/design-guidelines/commit/30ae5e7">30ae5e7</a><br>Formspråk för webb, dokument<br>och sociala medier</div>
+      <div class="mg-footer__col"><span class="sg-footer-name">Magello</span><br>Git commit: <a href="https://github.com/magello-group/design-guidelines/commit/04c0774">04c0774</a><br>Formspråk för webb, dokument<br>och sociala medier</div>
       <div class="mg-footer__col">
         <a href="../tokens/tokens.json">tokens.json</a><br>
         <a href="../docs/design-language.md">design-language.md</a><br>

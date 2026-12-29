@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Bygger Claude-pluginet magello-design med skillen magello-design.
 
-Repot är en plugin-marknadsplats för Claude (.claude-plugin/marketplace.json).
+Kollegor installerar pluginet från Magellos gemensamma marknadsplats (magello-group/magello-marketplace),
+som pekar på mappen plugins/magello-design/ i det här repot.
 Pluginet ligger i plugins/magello-design/ och skillen i
 plugins/magello-design/skills/magello-design/: skill/SKILL.md överst och en
 delmängd av repot med samma sökvägar, så att hänvisningarna i AGENTS.md fungerar.

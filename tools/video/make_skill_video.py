@@ -21,8 +21,8 @@ BAR = 2.18                      # en takt i Magellos ljud, 110 BPM
 SITE = "magello-group.github.io/design-guidelines"
 
 
-SHOTS = ROOT / "tools" / "video" / "claude-skill"   # skärmdumpar från Claude, sidomenyn suddad
-REPO = "magello-group/design-guidelines"
+SHOTS = ROOT / "tools" / "video" / "claude-skill"   # skärmdumpar från Claude, sidomenyn suddad, adressen och listan anpassade till den gemensamma marknadsplatsen
+REPO = "magello-group/magello-marketplace"
 
 
 def shot(name):
@@ -42,7 +42,7 @@ SCENES = [
      f'<div class="code">{REPO}</div><p class="note">Klicka på <strong>Sync</strong>.</p>'
      + shot("2-adress.png"), 5, "shot"),
     ("Steg 3", "Installera Magello design",
-     '<p class="note">Håll muspekaren över raden och klicka på <strong>+</strong>.</p>'
+     '<p class="note">Håll muspekaren över <strong>Magello design</strong> och klicka på <strong>+</strong>.</p>'
      + shot("3-installera.png"), 4, "shot"),
     ("Klart", "Claude kan Magello",
      '<p class="note">Claude använder skillen av sig själv när uppgiften handlar om Magello. '
@@ -86,7 +86,7 @@ li::before{content:"";position:absolute;left:0;top:16px;width:26px;height:26px;b
 .shot .slide{padding-right:0}
 .shot h1{font-size:80px;max-width:640px;margin:30px 0 44px}
 .shot .note{font-size:38px;margin-top:0;max-width:620px}
-.shot .code{font-size:28px;max-width:640px;margin-bottom:44px}
+.shot .code{font-size:26px;max-width:640px;white-space:nowrap;margin-bottom:44px}
 .shot .logo{display:none}
 .frame{position:absolute;right:90px;top:70px;width:1010px;height:940px;background:var(--mg-rose-100);
   clip-path:polygon(3% 0,100% 2%,98% 100%,0 97%);display:flex;align-items:center;justify-content:center}

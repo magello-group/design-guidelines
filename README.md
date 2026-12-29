@@ -45,10 +45,11 @@ Styleguiden finns på **https://magello-group.github.io/design-guidelines/**: en
 
 ## Claude-plugin
 
-Repot är en plugin-marknadsplats för Claude. Installera Magellos design guidelines i Claude-appen under **Anpassa › Plugins › Lägg till marknadsplats** med adressen `magello-group/design-guidelines`, eller i Claude Code:
+Design guidelines finns som plugin i Magellos gemensamma marknadsplats, [magello-group/magello-marketplace](https://github.com/magello-group/magello-marketplace). Installera det i Claude-appen under **Plugins › Add › Add marketplace** med adressen `magello-group/magello-marketplace`, eller i Claude Code:
 
 ```
-/plugin install magello-design --marketplace magello-group/design-guidelines
+/plugin marketplace add magello-group/magello-marketplace
+/plugin install magello-design@magello
 ```
 
 Se [`styleguide/claude-skill.html`](styleguide/claude-skill.html).
