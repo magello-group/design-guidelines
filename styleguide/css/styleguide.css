@@ -251,3 +251,6 @@
 .sg-chart__bad-frame { fill: none; stroke: var(--mg-magenta); stroke-width: 2; }
 .sg-chart__bad-grid { stroke: var(--mg-blue); stroke-width: 1; }
 .sg-chart__bad-ref { stroke: var(--mg-magenta); stroke-width: 2; stroke-dasharray: 5 4; }
+
+.sg-list{padding-left:1.15em;margin:0 0 var(--mg-space-5);max-width:70ch}
+.sg-list li{margin-bottom:var(--mg-space-2)}
