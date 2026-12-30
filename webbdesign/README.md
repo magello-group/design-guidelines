@@ -27,8 +27,6 @@ Mappen står för sig själv, så att den kan flyttas till ett eget repo:
 | `AGENTS.md` | Instruktioner för AI-agenter som arbetar med designen |
 | `DECISIONS.md` | Beslut och avvikelser från designspråket |
 
-Element märkta med en gul etikett, *Att designa: …*, är platshållare som visar var ett element hör hemma. De tas bort på den riktiga webbplatsen.
-
 ## Se sidorna lokalt
 
 Sidorna läser `magello.css` med en relativ sökväg, så de behöver öppnas från repots rot. Starta en enkel webbserver i roten och öppna `http://localhost:8000/webbdesign/`.
