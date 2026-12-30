@@ -1,0 +1,156 @@
+/* Ny design för magello.se — startsidan (Typografin, W-15 och W-16)
+   Läses in efter magello.css och webbdesign.css. Gemensamma delar har prefixet st-, startsidans egna sd-. */
+
+/* ── Gemensamt ─────────────────────────────────────────────────── */
+.st-hero { padding-top: var(--mg-header-h); position: relative; }
+.st-lead { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.5; color: var(--mg-text-2); max-width: 36rem; margin: var(--mg-space-5) 0 0; text-wrap: pretty; }
+.st-actions { display: flex; flex-wrap: wrap; gap: var(--mg-space-3); margin-top: var(--mg-space-6); }
+.st-h2 { font: 700 clamp(2rem, 1.5rem + 2vw, 3.25rem)/1.02 var(--mg-font-head); color: var(--mg-black); margin: 0 0 var(--mg-space-5); text-wrap: balance; }
+
+/* ── D Typografin ─────────────────────────────────────────────────
+   Inspirerat av bilsajter med stora bilder och lite text: rubriken bär sidan, bilderna går
+   kant i kant, och områdena visas i en karusell. Allt ligger på logotypens vänsterkant. */
+/* Två kolumner: text till vänster, fotot fyller högra halvan ut till kanten och upp under navigationen */
+.sd-hero { min-height: min(100vh, 1000px); display: flex; align-items: center; }
+.sd-hero__grid { position: relative; width: 100%; padding-block: var(--mg-space-8); }
+.sd-hero__text { max-width: min(44vw, 40rem); }
+.sd-hero .mg-kicker { display: block; margin-bottom: var(--mg-space-5); }
+.sd-mega { font: 700 clamp(3.25rem, 1rem + 6.2vw, 8rem)/.86 var(--mg-font-head); letter-spacing: -.025em; margin: 0; color: var(--mg-black); }
+.sd-mega span { display: block; }
+.sd-mega .sd-soft { color: var(--mg-grey-300); }
+.sd-hero__text .st-lead { margin-top: var(--mg-space-6); }
+.sd-bleed { position: absolute; top: 0; right: 0; bottom: 0; left: 52%; overflow: hidden;
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 96%); }
+.sd-bleed img { position: absolute; left: 0; top: -12.5%; width: 100%; height: 125%; object-fit: cover; object-position: 35% center; filter: grayscale(1) contrast(1.05); }
+
+.sd-statement .mg-wrap { padding-block: var(--mg-space-9); }
+.sd-statement p { font: 500 clamp(1.9rem, 1rem + 3.4vw, 4.25rem)/1.08 var(--mg-font-head); letter-spacing: -.01em; margin: 0; max-width: 20ch; color: var(--mg-grey-300); }
+.sd-statement p b { font-weight: 500; color: var(--mg-black); transition: color .6s ease; }
+.sd-statement p em { font-style: normal; color: var(--mg-magenta); }
+
+.sd-more { font: 500 1rem/1 var(--mg-font-head); color: var(--mg-magenta); display: inline-flex; gap: 10px; align-items: center; }
+.sd-more::after { content: ""; width: 22px; height: 13px; background: currentColor; clip-path: polygon(0 38%, 62% 40%, 58% 0, 100% 52%, 58% 100%, 62% 62%, 0 64%); transition: transform .3s ease; }
+
+.sd-duo .mg-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mg-space-6); padding-block: var(--mg-space-9); }
+.sd-duo a { display: block; color: var(--mg-black); text-decoration: none; }
+.sd-duo figure { margin: 0 0 var(--mg-space-5); overflow: hidden; clip-path: polygon(3% 0%, 100% 2%, 97% 100%, 0% 97%); }
+.sd-duo a:nth-child(2) figure { clip-path: polygon(0% 3%, 97% 0%, 100% 97%, 2% 100%); }
+.sd-duo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.sd-duo a:hover img, .sd-duo a:focus-visible img { transform: scale(1.04); }
+.sd-duo h2 { font: 700 clamp(2rem, 1.4rem + 2vw, 3.25rem)/.95 var(--mg-font-head); margin: 0 0 var(--mg-space-3); }
+.sd-duo p { margin: 0 0 var(--mg-space-4); color: var(--mg-text-2); max-width: 30rem; }
+
+.sd-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.sd-reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .sd-duo .mg-wrap { grid-template-columns: 1fr; }
+  .sd-hero { display: flex; flex-direction: column-reverse; min-height: 0; }
+  .sd-hero__text { max-width: none; }
+  .sd-hero__grid { padding-block: var(--mg-space-7) var(--mg-space-6); }
+  .sd-bleed { position: relative; left: auto; width: 100%; height: 52vh; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 95%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-reveal { opacity: 1; transform: none; transition: none; }
+  .sd-par img { transform: none !important; height: 100%; margin-top: 0; }
+  .sd-more::after, .sd-duo img, .sd-statement p b { transition: none; }
+  .sd-ix *, .sd-ix__panel { transition: none !important; }
+}
+.sd-duo a:hover .sd-more::after, .sd-duo a:focus-visible .sd-more::after { transform: translateX(6px); }
+.sd-duo a:hover h2, .sd-duo a:focus-visible h2 { color: var(--mg-magenta); }
+
+/* Kunder: logotyperna i färg */
+.sd-clients .mg-wrap { padding-block: var(--mg-space-8) var(--mg-space-7); }
+.sd-clients__h { font: 500 1.05rem/1.3 var(--mg-font-head); color: var(--mg-text-2); margin: 0 0 var(--mg-space-5); }
+.sd-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--mg-space-4) var(--mg-space-5); align-items: center; }
+.sd-logos img { width: 100%; max-width: 84px; height: auto; display: block; }
+
+/* Kundcase: stor rubrik och en tydlig siffra, bild och text byter sida varannan gång */
+.sd-cases .mg-wrap { padding-block: var(--mg-space-9); }
+.sd-case { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--mg-space-7); align-items: center; margin-top: var(--mg-space-8); }
+.sd-case--flip figure { order: 2; }
+.sd-case figure { margin: 0; overflow: hidden; clip-path: polygon(2% 3%, 100% 0%, 97% 100%, 0% 96%); }
+.sd-case--flip figure { clip-path: polygon(0% 0%, 97% 4%, 100% 97%, 3% 100%); }
+.sd-case img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.sd-case__meta { display: flex; flex-wrap: wrap; gap: var(--mg-space-2); margin: 0 0 var(--mg-space-4); }
+.sd-case__meta span { font: 700 .75rem/1 var(--mg-font-head); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; background: var(--mg-rose-100); clip-path: polygon(3% 0%, 100% 6%, 97% 100%, 0% 94%); }
+.sd-case h3 { font: 700 clamp(2rem, 1.4rem + 2vw, 3.25rem)/.98 var(--mg-font-head); letter-spacing: -.01em; margin: 0 0 var(--mg-space-5); text-wrap: balance; }
+.sd-case__body > p:not([class]) { font-size: 1.1rem; color: var(--mg-text-2); line-height: 1.6; margin: 0 0 var(--mg-space-5); max-width: 32rem; }
+.sd-case .sd-more { text-decoration: none; }
+.sd-case .sd-more:hover::after, .sd-case .sd-more:focus-visible::after { transform: translateX(6px); }
+
+@media (max-width: 860px) {
+  .sd-logos { grid-template-columns: repeat(4, 1fr); }
+  .sd-case { grid-template-columns: 1fr; gap: var(--mg-space-5); margin-top: var(--mg-space-7); }
+  .sd-case--flip figure { order: 0; }
+}
+
+/* Skärmdumpar av program visas i färg och utan beskärning (hård regel 4) */
+.sd-case .sd-shot img, .sd-cases__more .sd-shot img { filter: none; object-fit: contain; background: var(--mg-rose-50); }
+
+/* Fler case i en rad under de två stora */
+.sd-cases__more { list-style: none; margin: var(--mg-space-9) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--mg-space-6); }
+.sd-cases__more a { display: block; color: var(--mg-black); text-decoration: none; }
+.sd-cases__more figure { margin: 0 0 var(--mg-space-4); overflow: hidden; clip-path: polygon(2% 2%, 100% 0%, 98% 98%, 0% 100%); }
+.sd-cases__more li:nth-child(2) figure { clip-path: polygon(0% 0%, 98% 3%, 100% 100%, 2% 97%); }
+.sd-cases__more img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.sd-cases__more h3 { font: 700 1.6rem/1.05 var(--mg-font-head); margin: 0 0 var(--mg-space-3); text-wrap: balance; transition: color .2s ease; }
+.sd-cases__more a:hover img, .sd-cases__more a:focus-visible img { transform: scale(1.04); }
+.sd-cases__more a:hover h3, .sd-cases__more a:focus-visible h3 { color: var(--mg-magenta); }
+.sd-cases__more a:hover .sd-more::after, .sd-cases__more a:focus-visible .sd-more::after { transform: translateX(6px); }
+.sd-cases__all { margin: var(--mg-space-7) 0 0; }
+@media (max-width: 860px) {
+  .sd-cases__more { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .sd-cases__more img, .sd-cases__more h3 { transition: none; } }
+
+/* Parallax: bilden i en .sd-par-ram flyttas långsammare än sidan (js/startsida.js). Bilden är högre än ramen så att kanten aldrig syns */
+.sd-par { overflow: hidden; }
+.sd-par img { display: block; will-change: transform; }
+
+/* Områdena: alla sex namn i en lista, och rubrik, text, delar och ansvarig för ett i taget.
+   Listan byter område av sig själv tills besökaren väljer ett (js/startsida.js). Texten tonar in långsamt med flit */
+.sd-areas { padding-block: var(--mg-space-8) 0; }
+.sd-areas__head { margin-bottom: var(--mg-space-6); }
+/* Rubriken är större än områdesnamnen under, så att den står ut utan färg */
+.sd-areas__h { font: 700 clamp(2.6rem, 1.2rem + 3.6vw, 5rem)/.95 var(--mg-font-head); letter-spacing: -.02em; color: var(--mg-black); margin: 0 0 var(--mg-space-4); text-wrap: balance; }
+.sd-areas__lead { font-size: 1.15rem; line-height: 1.55; color: var(--mg-text-2); max-width: 44rem; margin: 0; }
+/* Skrollspår: avsnittet står still medan man skrollar igenom de sex områdena, ungefär 40 % av skärmhöjden per område */
+.sd-ix-track { height: calc(100vh + 6 * 40vh); }
+.sd-ix-pin { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--mg-nav-h); }
+.sd-ix-pin > .mg-wrap { width: 100%; }
+.sd-ix { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--mg-space-8); align-items: start; }
+.sd-ix__list { list-style: none; margin: 0; padding: 0; }
+.sd-ix__name { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: var(--mg-space-4); width: 100%; padding: var(--mg-space-2) 0;
+  font: 700 clamp(1.9rem, 1.1rem + 2vw, 3rem)/1.05 var(--mg-font-head); letter-spacing: -.015em; color: var(--mg-grey-300); transition: color .9s ease; }
+.sd-ix__name img { width: 44px; height: 44px; object-fit: contain; opacity: 0; transform: translateX(-14px) scale(.8); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.sd-ix__name[aria-pressed="true"] { color: var(--mg-black); }
+.sd-ix__name[aria-pressed="true"] img { opacity: 1; transform: none; }
+.sd-ix__name:hover { color: var(--mg-text-2); }
+.sd-ix__name[aria-pressed="true"]:hover { color: var(--mg-black); }
+.sd-ix__name:focus-visible { outline: 3px solid var(--mg-black); outline-offset: 4px; }
+.sd-ix__stage { display: grid; }
+.sd-ix__panel { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s .3s; }
+.sd-ix__panel.is-on { visibility: visible; transition-delay: 0s; z-index: 1; }
+.sd-ix__text { opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
+.sd-ix__panel.is-on .sd-ix__text { opacity: 1; transform: none; transition: opacity .8s ease .3s, transform 1s cubic-bezier(.2, .8, .2, 1) .3s; }
+.sd-ix__text h3 { font: 700 clamp(1.9rem, 1.1rem + 2vw, 3rem)/1.05 var(--mg-font-head); letter-spacing: -.015em; padding-top: var(--mg-space-2); margin: 0 0 var(--mg-space-3); }
+.sd-ix__text > p { font-size: 1.1rem; line-height: 1.55; color: var(--mg-text-2); margin: 0 0 var(--mg-space-4); max-width: 34rem; }
+.sd-ix__parts { list-style: none; margin: 0 0 var(--mg-space-5); padding: 0; }
+.sd-ix__parts li { position: relative; padding-left: 26px; margin-bottom: var(--mg-space-2); line-height: 1.45; }
+.sd-ix__parts li::before { content: ""; position: absolute; left: 0; top: .42em; width: 12px; height: 12px; background: var(--mg-magenta); clip-path: polygon(10% 0, 100% 15%, 85% 100%, 0 85%); }
+.sd-area__who { list-style: none; margin: 0 0 var(--mg-space-5); padding: var(--mg-space-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--mg-space-4) var(--mg-space-6); background: none; }
+.sd-area__who li { display: flex; align-items: center; gap: var(--mg-space-3); }
+.sd-area__who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; filter: grayscale(1); flex: none; }
+.sd-area__who span { font-size: .95rem; line-height: 1.35; color: var(--mg-text-2); }
+.sd-area__who strong { display: block; font: 700 1.1rem/1.2 var(--mg-font-head); color: var(--mg-black); }
+.sd-areas .sd-area__who { padding-top: 0; }
+.sd-areas .sd-more { text-decoration: none; }
+.sd-areas .sd-more:hover::after, .sd-areas .sd-more:focus-visible::after { transform: translateX(6px); }
+
+@media (max-width: 860px) {
+  .sd-ix { grid-template-columns: 1fr; gap: var(--mg-space-6); }
+  .sd-ix-track { height: auto; }
+  .sd-ix-pin { position: static; min-height: 0; padding-top: 0; }
+  .sd-areas { padding-bottom: var(--mg-space-9); }
+  }

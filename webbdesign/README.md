@@ -21,9 +21,11 @@ Mappen står för sig själv, så att den kan flyttas till ett eget repo:
 |---|---|
 | `index.html` | Startsida med alla sidor |
 | `sidor/artikel.html` | Artikelsida med alla element: video, bilder, citat, listor, tabell, textruta, infoblock, ljudspelare, nedladdning, frågor och svar, källor, taggar och dela, skribent, uppmaning och fler artiklar |
+| `sidor/startsida.html` | Startsidan, typografidriven (W-15, W-16) |
+| `css/startsida.css`, `js/startsida.js` | Det som bara startsidan använder. Klasserna börjar med `st-` och `sd-` |
 | `css/webbdesign.css` | Allt som är eget för den nya designen. Klasserna börjar med `art-` |
 | `js/webbdesign.js` | Video, ljudspelare, dela-knappar, bildpolygoner i Fler artiklar och bildvisningen |
-| `bilder/`, `ljud/` | Bilder och ljud som sidorna använder, nedskalade till högst 1600 px. `bilder/ikoner/` är kopior ur designspråkets ikonbibliotek (`assets/graphics/filtyper/` och `symboler/`). Ändra ikonerna där och kopiera dem hit |
+| `bilder/`, `ljud/` | Bilder och ljud som sidorna använder, nedskalade till högst 1600 px. `bilder/ikoner/` är kopior ur designspråkets ikonbibliotek (`assets/graphics/filtyper/` och `symboler/`). Ändra ikonerna där och kopiera dem hit. `bilder/kunder/` är kundlogotyper kopierade ur `assets/assignments-logos/`. `bilder/case/` är bilderna till kundcasen och `bilder/personer/` porträtten av områdesansvariga, hämtade från magello.se eller bildbanken |
 | `AGENTS.md` | Instruktioner för AI-agenter som arbetar med designen |
 | `DECISIONS.md` | Beslut och avvikelser från designspråket |
 
