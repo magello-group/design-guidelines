@@ -61,7 +61,6 @@
 
 /* Kunder: logotyperna i färg */
 .sd-clients .mg-wrap { padding-block: var(--mg-space-8) var(--mg-space-7); }
-.sd-clients__h { font: 500 1.05rem/1.3 var(--mg-font-head); color: var(--mg-text-2); margin: 0 0 var(--mg-space-5); }
 /* Kundlogotyperna glider långsamt i sidled i ett oändligt band. Listan finns två gånger efter varandra,
    och bandet flyttas en listas bredd så att skarven inte syns. Pausar när man pekar eller fokuserar */
 .sd-clients { overflow-x: clip; }
@@ -70,10 +69,20 @@
 .sd-marquee__track { display: flex; width: max-content; animation: sd-marquee 48s linear infinite; }
 .sd-marquee:hover .sd-marquee__track, .sd-marquee:focus-within .sd-marquee__track { animation-play-state: paused; }
 @keyframes sd-marquee { to { transform: translateX(-50%); } }
-.sd-logos { list-style: none; margin: 0; padding: 0 var(--mg-space-8) 0 0; display: flex; gap: var(--mg-space-8); align-items: center; }
+.sd-logos { list-style: none; margin: 0; padding: 0 var(--mg-space-7) 0 0; display: flex; gap: var(--mg-space-7); align-items: center; }
 .sd-logos li { flex: none; }
-.sd-logos img { width: 92px; height: 92px; object-fit: contain; display: block; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.sd-logos img:hover { transform: scale(1.12); }
+.sd-logos img { width: 48px; height: 48px; object-fit: contain; display: block; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+/* Varje logotyp är en länk. Vid hover eller fokus visas namnet under, och Ramavtal om vi har ett ramavtal med kunden */
+.sd-marquee { padding-block: var(--mg-space-2) var(--mg-space-6); }
+.sd-logo { position: relative; display: block; color: var(--mg-black); text-decoration: none; }
+.sd-logo:hover img, .sd-logo:focus-visible img { transform: scale(1.12); }
+.sd-logo:focus-visible { outline: 2px solid var(--mg-black); outline-offset: 4px; }
+.sd-logo__tip { position: absolute; left: 50%; top: calc(100% + 6px); transform: translate(-50%, -4px); white-space: nowrap;
+  display: flex; gap: var(--mg-space-2); align-items: baseline; font: 500 .85rem/1.2 var(--mg-font-head);
+  opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.sd-logo__name { color: var(--mg-black); }
+.sd-logo__deal { font-weight: 700; color: var(--mg-magenta); }
+.sd-logo:hover .sd-logo__tip, .sd-logo:focus-visible .sd-logo__tip { opacity: 1; transform: translate(-50%, 0); }
 
 /* Kundcase: stor rubrik och en tydlig siffra, bild och text byter sida varannan gång */
 .sd-cases .mg-wrap { padding-block: var(--mg-space-9); }
@@ -90,7 +99,7 @@
 .sd-case .sd-more:hover::after, .sd-case .sd-more:focus-visible::after { transform: translateX(6px); }
 
 @media (max-width: 860px) {
-  .sd-logos img { width: 72px; height: 72px; }
+  .sd-logos img { width: 40px; height: 40px; }
   .sd-logos, .sd-marquee__track { gap: var(--mg-space-7); }
   .sd-logos { padding-right: var(--mg-space-7); }
   .sd-case { grid-template-columns: 1fr; gap: var(--mg-space-5); margin-top: var(--mg-space-7); }
@@ -176,22 +185,28 @@
   .sd-marquee__track { animation: none; width: auto; }
   .sd-marquee__track .sd-logos[aria-hidden] { display: none; }
   .sd-logos { flex-wrap: wrap; padding-right: 0; gap: var(--mg-space-5); }
-  .sd-logos img { transition: none; }
+  .sd-logos img, .sd-logo__tip { transition: none; }
 }
 
 /* Startsidan som en presentation (W-26). På dator är varje avsnitt en bild som fyller skärmen,
    och skrollen snäpper från bild till bild. Avsnitt som är högre än skärmen går att skrolla i som vanligt.
    På mobil skrollar sidan fritt */
 @media (min-width: 861px) {
+  :root { --sd-clients-h: 7rem; }
   html:has(.sd-slides) { scroll-snap-type: y mandatory; }
-  .sd-hero { min-height: 100vh; scroll-snap-align: start; }
-  .sd-clients, .sd-cases, .sd-statement, .sd-duo, .sd-slides .art-cta, .sd-slides .art-more {
+  /* Första bilden: heron och kundbandet delar på skärmen, bandet längst ned */
+  .sd-hero { min-height: calc(100vh - var(--sd-clients-h)); scroll-snap-align: start; }
+  .sd-hero__grid { padding-block: var(--mg-space-4) var(--mg-space-5); }
+  /* Rubriken skalar också med skärmens höjd, så att heron och kundbandet ryms på låga skärmar */
+  .sd-mega { font-size: min(clamp(3.25rem, 1rem + 6.2vw, 8rem), 11.5vh); }
+  .sd-hero .st-lead { font-size: min(clamp(1.15rem, 1rem + .5vw, 1.4rem), 2.6vh); margin-top: min(var(--mg-space-5), 2.6vh); }
+  .sd-hero .st-actions { margin-top: min(var(--mg-space-6), 3.6vh); }
+  .sd-clients { height: var(--sd-clients-h); display: flex; flex-direction: column; justify-content: center; }
+  .sd-clients .mg-wrap { padding-block: 0; }
+    .sd-cases, .sd-statement, .sd-duo, .sd-slides .art-cta, .sd-slides .art-more {
     min-height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
-  .sd-clients > *, .sd-cases > *, .sd-statement > *, .sd-duo > *, .sd-slides .art-cta > *, .sd-slides .art-more > * { width: 100%; }
+  .sd-cases > *, .sd-statement > *, .sd-duo > *, .sd-slides .art-cta > *, .sd-slides .art-more > * { width: 100%; }
   .sd-slides ~ .mg-footer { scroll-snap-align: end; }
-  .sd-clients .mg-wrap { padding-block: var(--mg-space-9); }
-  .sd-clients__h { font: 700 clamp(2.6rem, 1.2rem + 3.6vw, 5rem)/.95 var(--mg-font-head); letter-spacing: -.02em; color: var(--mg-black); margin-bottom: var(--mg-space-8); }
-  .sd-clients .sd-logos img { width: 112px; height: 112px; }
 }
 
 /* Var man är (W-27): små rosagrå polygoner till vänster, en per bild. Den aktuella är grå och längre.
@@ -208,5 +223,16 @@
   .sd-where__dot[aria-current]::before { background: var(--mg-grey-300); top: -4px; bottom: -4px; }
   .sd-where__dot:hover::before { background: var(--mg-text-2); }
   .sd-where__dot:focus-visible { outline: 2px solid var(--mg-black); outline-offset: 2px; }
+  /* Vart man hamnar: rubriken på en vit platta bredvid polygonen man pekar på eller fokuserar */
+  .sd-where__dot::after { content: attr(data-label); position: absolute; left: 22px; top: 50%; transform: translate(-6px, -50%);
+    white-space: nowrap; padding: var(--mg-space-2) var(--mg-space-3); background: var(--mg-rose-100); color: var(--mg-black);
+    font: 500 .85rem/1.2 var(--mg-font-head); clip-path: polygon(2% 4%, 100% 0, 98% 100%, 0 94%);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .sd-where__dot:hover::after, .sd-where__dot:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+  /* Namnet på bilden, lodrätt och läst nedifrån och upp, så att det ryms i marginalen */
+  .sd-where__now { margin-top: var(--mg-space-3); writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+    max-height: 40vh; overflow: hidden; text-overflow: ellipsis;
+    font: 500 .72rem/1 var(--mg-font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--mg-text-2); opacity: 0; }
+  .sd-where__now.is-in { opacity: 1; transition: opacity .5s ease .15s; }
 }
-@media (prefers-reduced-motion: reduce) { .sd-where__dot::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sd-where__dot::before, .sd-where__dot::after, .sd-where__now.is-in { transition: none; } }
