@@ -213,6 +213,11 @@ img {
   justify-content: center;
   gap: 0;
 }
+/* Med JavaScript: listan ligger still och undermenyerna fälls ut nedåt (se magello.js) */
+.mg-side-nav__links.is-anchored {
+  justify-content: flex-start;
+  padding-top: var(--mg-side-top, 0px);
+}
 .mg-side-nav__links a {
   font: 400 .8rem/1 var(--mg-font-body);
   text-decoration: none;
@@ -241,6 +246,7 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .mg-page-header, .mg-side-nav { transition: none; }
+  .mg-side-sub, .mg-side-toggle svg { transition-duration: 0s; }   /* Fördröjningen finns kvar, rörelsen tas bort */
 }
 @media (max-width: 768px) {
   .mg-side-nav { display: none !important; }
@@ -594,17 +600,21 @@ img {
   flex-shrink: 0;
   transition: transform .2s ease;
 }
-.mg-side-toggle svg { transition: transform .2s ease; }
+/* Sidomenyn öppnas med hover, men segt: undermenyn öppnas först när muspekaren stannat en
+   kort stund (--mg-side-open) och stängs först en stund efter att den lämnat (--mg-side-close).
+   Då hinner man flytta musen ned till underlänkarna utan att menyn hoppar. */
+.mg-side-nav { --mg-side-open: .18s; --mg-side-close: .45s; }
+.mg-side-toggle svg { transition: transform .3s ease var(--mg-side-close); }
 .mg-side-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.mg-side-has-sub:hover .mg-side-toggle svg { transform: rotate(180deg); }
+.mg-side-has-sub:hover .mg-side-toggle svg { transform: rotate(180deg); transition-delay: var(--mg-side-open); }
 .mg-side-sub {
   list-style: none;
   max-height: 0;
   overflow: hidden;
-  transition: max-height .3s ease;
+  transition: max-height .4s ease var(--mg-side-close);
 }
-.mg-side-sub.is-open { max-height: 200px; }
-.mg-side-has-sub:hover .mg-side-sub, .mg-side-sub.is-open { max-height: 200px; }
+.mg-side-sub.is-open { max-height: 200px; transition-delay: 0s; }
+.mg-side-has-sub:hover .mg-side-sub { max-height: 200px; transition-delay: var(--mg-side-open); }
 .mg-side-sub a {
   display: block;
   font: 400 .78rem/1 var(--mg-font-head);

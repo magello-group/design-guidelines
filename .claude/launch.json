@@ -4,8 +4,26 @@
     {
       "name": "design-guidelines-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8775", "--directory", "_site"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8775",
+        "--directory",
+        "_site"
+      ],
       "port": 8775
+    },
+    {
+      "name": "artikel-test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8776",
+        "--directory",
+        "."
+      ],
+      "port": 8776
     }
   ]
 }

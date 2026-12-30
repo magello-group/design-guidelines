@@ -32,6 +32,27 @@
     onScroll();
   }
 
+  /* ── Sidospårets länkar fälls ut nedåt ────────────────────────────────
+     Listan centreras efter sin höjd när alla undermenyer är stängda och
+     ligger sedan still. En undermeny som öppnas växer nedåt, så att
+     menyalternativet man pekar på stannar där muspekaren är. */
+  var sideLinks = $('.mg-side-nav__links');
+  if (sideLinks) {
+    var placeSide = function () {
+      var closed = 0;
+      Array.prototype.forEach.call(sideLinks.children, function (li) {
+        var sub = $('.mg-side-sub', li);
+        closed += li.offsetHeight - (sub ? sub.offsetHeight : 0);
+      });
+      var free = sideLinks.clientHeight - closed;   // clientHeight räknar med padding, som är det vi sätter
+      sideLinks.style.setProperty('--mg-side-top', Math.max(0, free / 2) + 'px');
+    };
+    sideLinks.classList.add('is-anchored');
+    placeSide();
+    window.addEventListener('resize', placeSide);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSide);
+  }
+
   /* ── Mobilmeny (hamburgare) ────────────────────────────────────────── */
   var burger     = $('.mg-nav__burger');
   var mobileMenu = $('.mg-mobile-menu');
