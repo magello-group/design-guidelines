@@ -24,16 +24,16 @@
   }
   var words = document.querySelectorAll('.sd-statement b');
   if (words.length && !reduced) {
-    var st = document.querySelector('.sd-statement'), t2 = false;
+    // Orden tänds ett i taget när påståendet kommer in i bild, eftersom sidan snäpper till avsnittet i stället för att skrolla igenom det
+    var st = document.querySelector('.sd-statement'), lit = false;
     words.forEach(function (w) { w.style.color = 'var(--mg-grey-300)'; });
     var light = function () {
-      t2 = false;
-      var r = st.getBoundingClientRect(), p = Math.min(1, Math.max(0, (window.innerHeight * .8 - r.top) / (r.height * .9)));
-      var n = Math.round(p * words.length);
-      words.forEach(function (w, i) { w.style.color = i < n ? '' : 'var(--mg-grey-300)'; });
+      if (lit) return; lit = true;
+      words.forEach(function (w, i) { setTimeout(function () { w.style.color = ''; }, 200 + i * 70); });
     };
-    window.addEventListener('scroll', function () { if (!t2) { t2 = true; requestAnimationFrame(light); } }, { passive: true });
-    light();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { light(); o.disconnect(); } }, { threshold: .5 }).observe(st);
+    } else light();
   }
   var rev = document.querySelectorAll('.sd-reveal');
   if (rev.length && 'IntersectionObserver' in window && !reduced) {
@@ -42,7 +42,8 @@
   } else { rev.forEach(function (el) { el.classList.add('is-in'); }); }
 })();
 
-/* Områdena: på dator står avsnittet still medan man skrollar igenom de sex områdena, ett i taget.
+/* Områdena: på dator står avsnittet still medan man skrollar igenom de sex områdena, ett i taget. Skrollen snäpper till
+   ett stopp per område (.sd-ix-stop), så varje område blir en egen bild i presentationen.
    Annars byter listan område av sig själv var 3,5 sekund tills besökaren väljer ett med klick eller piltangenter.
    Att peka visar området och pausar bytet. Bytet pausar när listan inte syns, en stund efter att man skrollat,
    och är avstängt vid minskad rörelse */
@@ -74,11 +75,11 @@
   var pinned = function () { return track && window.innerWidth > 860; };
   var onScroll = function () {
     if (!pinned()) return;
-    var r = track.getBoundingClientRect(), span = r.height - window.innerHeight;
-    if (r.top > 0 || r.bottom < window.innerHeight) { scrollIdx = -1; return; }
-    var i = Math.min(names.length - 1, Math.floor((-r.top / span) * names.length));
+    var r = track.getBoundingClientRect(), step = (r.height - window.innerHeight) / (names.length - 1);
+    if (r.top > 1 || r.bottom < window.innerHeight - 1) { scrollIdx = -1; return; }
+    var i = Math.max(0, Math.min(names.length - 1, Math.round(-r.top / step)));
     lastScroll = Date.now();
-    if (i !== scrollIdx) { scrollIdx = i; show(i); }
+    if (i !== scrollIdx || i !== cur) { scrollIdx = i; show(i); }
     tick();
   };
   var sTick = false;
@@ -89,7 +90,7 @@
     if (pinned()) {
       var r = track.getBoundingClientRect();
       if (r.top <= 0 && r.bottom >= window.innerHeight) {
-        var span = r.height - window.innerHeight, top = window.scrollY + r.top + span * (i + .5) / names.length;
+        var step = (r.height - window.innerHeight) / (names.length - 1), top = window.scrollY + r.top + step * i;
         scrollIdx = i;
         window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
       }
@@ -114,4 +115,51 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; tick(); }, { threshold: .35 }).observe(ix);
   } else { visible = true; tick(); }
+})();
+
+/* Var man är: en diskret kolumn med små polygoner till vänster, en per bild i presentationen (W-27).
+   Den aktuella bilden är mörkare och längre. Polygonerna är knappar som går till bilden. Bara på dator */
+(function () {
+  var main = document.querySelector('.sd-slides');
+  if (!main) return;
+  var sel = '.sd-hero, .sd-clients, .sd-ix-stop, .sd-cases, .sd-statement, .sd-duo, .sd-slides > .art-cta, .sd-slides > .art-more';
+  var targets = Array.prototype.slice.call(document.querySelectorAll(sel));
+  var areaNames = Array.prototype.slice.call(document.querySelectorAll('.sd-ix__name span'));
+  var label = function (el, i) {
+    if (el.classList.contains('sd-ix-stop')) return areaNames[Number(el.style.getPropertyValue('--i'))].textContent;
+    if (el.classList.contains('sd-statement')) return 'Sedan 1996';
+    if (el.classList.contains('sd-duo')) return 'Torsdagsfika och jobb';
+    var h = el.querySelector('h1') || el.querySelector('h2') || el.querySelector('p');
+    return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Del ' + (i + 1);
+  };
+  var nav = document.createElement('nav');
+  nav.className = 'sd-where';
+  nav.setAttribute('aria-label', 'Delar av sidan');
+  var dots = targets.map(function (el, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sd-where__dot' + (el.classList.contains('sd-ix-stop') ? ' sd-where__dot--area' : '');
+    b.setAttribute('aria-label', label(el, i));
+    b.title = label(el, i);
+    b.addEventListener('click', function () {
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    nav.appendChild(b);
+    return b;
+  });
+  document.body.appendChild(nav);
+  var cur = -1, ticking = false;
+  var update = function () {
+    ticking = false;
+    var at = 0, mid = window.innerHeight * .4;
+    targets.forEach(function (el, i) { if (el.getBoundingClientRect().top <= mid) at = i; });
+    if (at === cur) return;
+    if (cur >= 0) dots[cur].removeAttribute('aria-current');
+    dots[at].setAttribute('aria-current', 'true');
+    cur = at;
+  };
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

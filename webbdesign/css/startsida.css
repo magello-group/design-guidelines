@@ -122,13 +122,15 @@
 
 /* Områdena: alla sex namn i en lista, och rubrik, text, delar och ansvarig för ett i taget.
    Listan byter område av sig själv tills besökaren väljer ett (js/startsida.js). Texten tonar in långsamt med flit */
-.sd-areas { padding-block: var(--mg-space-8) 0; }
+.sd-areas { padding-block: 0; }
 .sd-areas__head { margin-bottom: var(--mg-space-6); }
 /* Rubriken är större än områdesnamnen under, så att den står ut utan färg */
 .sd-areas__h { font: 700 clamp(2.6rem, 1.2rem + 3.6vw, 5rem)/.95 var(--mg-font-head); letter-spacing: -.02em; color: var(--mg-black); margin: 0 0 var(--mg-space-4); text-wrap: balance; }
 .sd-areas__lead { font-size: 1.15rem; line-height: 1.55; color: var(--mg-text-2); max-width: 44rem; margin: 0; }
-/* Skrollspår: avsnittet står still medan man skrollar igenom de sex områdena, ungefär 40 % av skärmhöjden per område */
-.sd-ix-track { height: calc(100vh + 6 * 40vh); }
+/* Skrollspår: avsnittet står still medan man skrollar igenom de sex områdena, 70 % av skärmhöjden per område */
+.sd-ix-track { position: relative; height: calc(100vh + 5 * 70vh); }
+/* Ett stopp per område. På dator snäpper skrollen till varje stopp, så att varje område blir en egen bild */
+.sd-ix-stop { position: absolute; left: 0; top: calc(var(--i) * 70vh); width: 1px; height: 1px; scroll-snap-align: start; }
 .sd-ix-pin { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--mg-nav-h); }
 .sd-ix-pin > .mg-wrap { width: 100%; }
 .sd-ix { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--mg-space-8); align-items: start; }
@@ -163,6 +165,7 @@
 @media (max-width: 860px) {
   .sd-ix { grid-template-columns: 1fr; gap: var(--mg-space-6); }
   .sd-ix-track { height: auto; }
+  .sd-ix-stop { display: none; }
   .sd-ix-pin { position: static; min-height: 0; padding-top: 0; }
   .sd-areas { padding-bottom: var(--mg-space-9); }
   }
@@ -175,3 +178,35 @@
   .sd-logos { flex-wrap: wrap; padding-right: 0; gap: var(--mg-space-5); }
   .sd-logos img { transition: none; }
 }
+
+/* Startsidan som en presentation (W-26). På dator är varje avsnitt en bild som fyller skärmen,
+   och skrollen snäpper från bild till bild. Avsnitt som är högre än skärmen går att skrolla i som vanligt.
+   På mobil skrollar sidan fritt */
+@media (min-width: 861px) {
+  html:has(.sd-slides) { scroll-snap-type: y mandatory; }
+  .sd-hero { min-height: 100vh; scroll-snap-align: start; }
+  .sd-clients, .sd-cases, .sd-statement, .sd-duo, .sd-slides .art-cta, .sd-slides .art-more {
+    min-height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
+  .sd-clients > *, .sd-cases > *, .sd-statement > *, .sd-duo > *, .sd-slides .art-cta > *, .sd-slides .art-more > * { width: 100%; }
+  .sd-slides ~ .mg-footer { scroll-snap-align: end; }
+  .sd-clients .mg-wrap { padding-block: var(--mg-space-9); }
+  .sd-clients__h { font: 700 clamp(2.6rem, 1.2rem + 3.6vw, 5rem)/.95 var(--mg-font-head); letter-spacing: -.02em; color: var(--mg-black); margin-bottom: var(--mg-space-8); }
+  .sd-clients .sd-logos img { width: 112px; height: 112px; }
+}
+
+/* Var man är (W-27): små rosagrå polygoner till vänster, en per bild. Den aktuella är grå och längre.
+   Diskret med flit, och bara på dator där sidan snäpper */
+.sd-where { display: none; }
+@media (min-width: 861px) {
+  .sd-where { display: flex; flex-direction: column; align-items: center; gap: 6px; position: fixed; z-index: 40;
+    left: calc(var(--mg-gutter) / 2 - 7px); top: 50%; transform: translateY(-50%); }
+  .sd-where__dot { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 14px; height: 14px; position: relative; }
+  .sd-where__dot::before { content: ""; position: absolute; left: 4px; right: 4px; top: 3px; bottom: 3px; background: var(--mg-rose-200);
+    clip-path: polygon(10% 0, 100% 12%, 88% 100%, 0 86%); transition: background-color .4s ease, top .4s ease, bottom .4s ease; }
+  .sd-where__dot--area { height: 9px; }
+  .sd-where__dot--area::before { top: 1px; bottom: 1px; }
+  .sd-where__dot[aria-current]::before { background: var(--mg-grey-300); top: -4px; bottom: -4px; }
+  .sd-where__dot:hover::before { background: var(--mg-text-2); }
+  .sd-where__dot:focus-visible { outline: 2px solid var(--mg-black); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .sd-where__dot::before { transition: none; } }
