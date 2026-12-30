@@ -66,6 +66,6 @@ def body(sg):
                    "Följ ljudreglerna på sidan <a href=\"ljud.html\">Ljud</a>: introt under titeln, bakgrunden under innehållet och ljudlogotypen sist"],
                dont=["Lägg upp något om en dragning eller intervju innan talaren eller konsulten har sagt ja. Repona är öppna",
                      "Lägg råmaterial eller färdiga filmer i repot. De stannar i <code>filmer/</code> på din dator"],
-               note=["Filmer av ett program, till exempel en instruktionsfilm, får visa programmet som det ser ut. Se avsnittet Skärmdumpar på <a href=\"bilder-ikoner.html\">Bilder & ikoner</a>"]))
+               note=["Filmer av ett program, till exempel en instruktionsfilm, får visa programmet som det ser ut. Se avsnittet Skärmdumpar på <a href=\"bilder-ikoner.html\">Bilder</a>"]))
 
     return fika + vem + how

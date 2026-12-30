@@ -37,4 +37,7 @@ def body(sg):
         "Det enklaste sättet att skapa något i Magellos formspråk är att låta en AI-agent göra jobbet, till exempel Claude eller Copilot. Agenten läser reglerna själv. Du beskriver bara vad du vill ha.",
         "Jag vill skapa: ",
         example="en presentation om vårt erbjudande inom Cloud, eller en LinkedIn-bild till en ny medarbetare")
-    return start + intro + principles + nav
+    web = sg.block("ny-webb", "Utkast", "Ny design för magello.se",
+        "Ett utkast till nästa version av www.magello.se, med början i en artikelsida. Designen bygger på formspråket men gör egna val, till exempel foton i färg. Den ligger för sig själv och gäller bara den nya webbplatsen.",
+        '<p><a class="mg-btn mg-btn--secondary" href="../webbdesign/">Till den nya designen</a></p>')
+    return start + intro + principles + nav + web

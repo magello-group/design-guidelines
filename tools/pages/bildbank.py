@@ -97,7 +97,7 @@ def body(sg):
     photos = sg.block("foton", "Bildbank", f"{len(files)} svartvita foton",
         "Klicka på en bild för att se den i full storlek, eller ladda ned den direkt. Filerna är i full upplösning och kan vara stora.",
         gallery +
-        sg.use(do=["Beskär fotot i en polygon när du använder det (se <a href=\"bilder-ikoner.html\">Bilder &amp; ikoner</a>)",
+        sg.use(do=["Beskär fotot i en polygon när du använder det (se <a href=\"bilder-ikoner.html\">Bilder</a>)",
                    "Välj en bild med lugn komposition och plats för text",
                    "Skriv en alt-text som beskriver vad bilden visar"],
                dont=["Färglägga, tona eller lägga filter på fotona",

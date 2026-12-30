@@ -1,0 +1,668 @@
+/* Ny design för magello.se — artikelsidan
+   Bygger på Magellos designspråk: läses in efter styleguide/css/magello.css och använder dess tokens (--mg-*).
+   Klasserna börjar med art- (artikel). Se ../README.md och ../DECISIONS.md. */
+
+/* Tillägg för testsidan. Det som finns här saknas i magello.css i dag:
+   bilder och inbäddad video i löptext (.mg-prose). Testa här, flytta till magello.css om det ska gälla alla. */
+.mg-prose img:not(.mg-contact-card__photo):not(.art-callout__icon){display:block;width:100%;height:auto;
+  clip-path:polygon(0% 3%,4% 0%,97% 2%,100% 6%,98% 94%,94% 100%,2% 97%,0% 93%)}
+.mg-prose p:has(> img:only-child){margin-block:var(--mg-space-6)}
+
+/* Avståndet mellan sidhuvudet och artikeln: sidhuvudet har redan luft under sig (space-9),
+   så den första sektionen behöver ingen egen luft ovanför. Annars blir det dubbelt, 192 px. */
+.mg-ingang-hero + main > .mg-section:first-child{padding-top:0}
+/* Lika mycket luft under datumet som mellan brödsmulan och etiketten ovanför rubriken (space-7, 48 px) */
+.mg-ingang-hero:has(+ main) .mg-ingang-col{padding-bottom:var(--mg-space-7)}
+.mg-ingang-hero:has(+ main) .mg-ingang-col > :last-child{margin-bottom:0}
+
+/* Datumet ligger ovanför rubriken, på samma rad som etiketten */
+.art-meta{margin:0 0 var(--mg-space-4);padding-top:var(--mg-space-2);display:flex;align-items:baseline;gap:var(--mg-space-4);flex-wrap:wrap}
+.art-meta .mg-kicker{margin:0}
+.art-meta time{font:400 .875rem/1.2 var(--mg-font-body);color:var(--mg-text-2)}
+
+/* Ingressen. Bibliotekets .mg-ingang-intro har en linje ovanför och liten grå text.
+   På artiklar: ingen linje, större text i svart, och samma luft som mellan etiketten och rubriken. */
+.mg-ingang-intro--lead{border-top:0;padding-top:0;margin-top:var(--mg-space-5);max-width:62ch;
+  font:400 1.3rem/1.55 var(--mg-font-body);color:var(--mg-black)}
+.mg-prose > .art-video:first-child{margin-top:0}
+
+/* Bilder i artiklar är i färg. Bilder med personer ligger i texten, 35 % breda, och texten flyter runt.
+   Avviker från regel 4 (foton svartvita): beslut för artiklar, testas här. */
+.mg-prose .art-fig--person{float:right;width:35%;margin:var(--mg-space-2) 0 var(--mg-space-5) var(--mg-space-6)}
+.mg-prose h2{clear:both}
+@media (max-width:600px){.mg-prose .art-fig--person{float:none;width:100%;margin:0 0 var(--mg-space-5)}}
+/* Personbilderna växlar sida: höger, vänster, höger … */
+.mg-prose .art-fig--left{float:left;margin:var(--mg-space-2) var(--mg-space-6) var(--mg-space-5) 0}
+@media (max-width:600px){.mg-prose .art-fig--left{float:none;margin:0 0 var(--mg-space-5)}}
+
+/* Bilderna har olika polygoner ur tokens.json: image-a, image-b, image-c */
+.mg-prose .art-fig--a img{clip-path:polygon(7% 0%,94% 2%,100% 10%,98% 90%,93% 100%,5% 97%,0% 88%,2% 8%)}
+.mg-prose .art-fig--b img{clip-path:polygon(6% 0%,97% 3%,100% 15%,96% 96%,88% 100%,2% 98%,0% 84%,4% 4%)}
+.mg-prose .art-fig--c img{clip-path:polygon(0% 5%,4% 0%,98% 2%,100% 12%,96% 100%,2% 96%)}
+.mg-prose figure{margin:0}
+/* Bildtexten: bibliotekets grå (grey-300) är för ljus för 4,5 : 1, så här används text-2 */
+.mg-prose figcaption.mg-article-image__caption{color:var(--mg-text-2)}
+
+/* Videon. En egen startbild i stället för YouTubes spelare, så att ingen YouTube-ram syns förrän man trycker.
+   Den rosagrå ytan växer ut bakom bilden när videon kommer in i bild. */
+.art-video{position:relative;isolation:isolate;margin:var(--mg-space-6) 0;padding:var(--mg-space-5)}
+.art-video::before{content:"";position:absolute;inset:0;background:var(--mg-rose-100);z-index:-1;
+  clip-path:polygon(0% 3%,4% 0%,97% 2%,100% 6%,98% 94%,94% 100%,2% 97%,0% 93%);
+  transform:scale(.9);opacity:0;transition:transform 700ms cubic-bezier(0,0,.2,1),opacity 400ms ease}
+.art-video.is-in::before{transform:none;opacity:1}
+.art-video__poster,.art-video iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;
+  clip-path:polygon(0% 2%,2% 0%,98.5% 1%,100% 3.5%,99.5% 97%,97.5% 100%,1.5% 99%,0% 96.5%)}
+.art-video__poster{cursor:pointer;background:var(--mg-rose-200);transform:scale(.96);opacity:0;
+  transition:transform 700ms cubic-bezier(0,0,.2,1) 120ms,opacity 500ms ease 120ms}
+.art-video.is-in .art-video__poster{transform:none;opacity:1}
+.art-video__poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 400ms ease}
+.art-video__poster:hover img{transform:scale(1.03)}
+.art-video__play{position:absolute;left:50%;top:50%;width:112px;height:96px;margin:-48px 0 0 -56px;
+  display:grid;place-items:center;background:var(--mg-magenta);color:var(--mg-white);
+  clip-path:polygon(0% 6%,5% 0%,92% 2%,100% 9%,98% 90%,93% 100%,3% 96%);transition:transform 350ms ease,clip-path 350ms ease}
+/* Knappen utgår från callout i tokens.json, med en extra punkt i nedre högra hörnet. Hover-formen har lika många punkter (7), så att formen glider mjukt */
+.art-video__poster:hover .art-video__play,.art-video__poster:focus-visible .art-video__play{clip-path:polygon(0% 9%,4% 2%,95% 0%,100% 6%,99% 93%,95% 98%,2% 100%)}
+.art-video__play svg{width:38px;height:42px;margin-left:6px}
+.art-video__poster:hover .art-video__play,.art-video__poster:focus-visible .art-video__play{transform:scale(1.1)}
+/* clip-path klipper bort en outline, så fokus syns som en mörkare yta bakom bilden */
+.art-video__poster:focus-visible{outline:0}
+.art-video:has(.art-video__poster:focus-visible)::before{background:var(--mg-rose-300, var(--mg-rose-200))}
+.art-video__meta{position:absolute;right:var(--mg-space-5);bottom:var(--mg-space-5);background:var(--mg-white);
+  padding:var(--mg-space-3) var(--mg-space-4);font:500 .95rem/1.3 var(--mg-font-head);color:var(--mg-black);text-align:left;
+  clip-path:polygon(2% 5%,99% 0%,100% 88%,97% 100%,0% 95%)}
+.art-video__meta .mg-kicker{display:block;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){
+  .art-video::before,.art-video__poster,.art-video__poster img,.art-video__play{transition:none;transform:none;opacity:1}
+}
+
+/* ── Dummy-element att designa. Etiketterna tas bort när elementen är klara ── */
+.art-dummy{clear:both;margin:var(--mg-space-7) 0 var(--mg-space-3)!important}
+.art-dummy + *{margin-top:0}
+.art-note{font-size:.8125rem;color:var(--mg-text-2)}
+.mg-prose .art-fig--wide{clear:both;margin:var(--mg-space-6) 0}
+
+/* ── Frågor och svar ──
+   Varje fråga är en rosagrå polygonplatta, inga linjer mellan. Plattorna växlar mellan två former
+   och ändrar form vid hover, som korten (350 ms). Pilen är en smal, ojämn polygon-chevron i magenta,
+   och vrids nedåt när svaret är öppet. Svaret glider fram där webbläsaren klarar det. */
+:root{interpolate-size:allow-keywords}
+.art-faq{display:grid;gap:var(--mg-space-2);margin:var(--mg-space-5) 0}
+.art-faq details{background:var(--mg-rose-100);
+  clip-path:polygon(0% 0%,100% 4%,99% 96%,97% 100%,2% 98%,0% 6%);
+  transition:clip-path 350ms ease,background 350ms ease}
+.art-faq details:nth-child(even){clip-path:polygon(1% 3%,99% 0%,100% 94%,96% 100%,0% 100%)}
+.art-faq details:hover{background:var(--mg-rose-200);clip-path:polygon(0% 4%,98% 0%,100% 96%,99% 100%,1% 100%,0% 0%)}
+.art-faq details:nth-child(even):hover{clip-path:polygon(0% 0%,100% 2%,99% 100%,98% 100%,0% 97%)}
+.art-faq details[open]{background:var(--mg-rose-200)}
+.art-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--mg-space-5);padding:var(--mg-space-5) var(--mg-space-6);
+  font:700 1.15rem/1.3 var(--mg-font-head);color:var(--mg-black)}
+.art-faq summary::-webkit-details-marker{display:none}
+.art-faq summary:focus-visible{outline:3px solid var(--mg-black);outline-offset:-6px}
+.art-faq__icon{flex:none;width:12px;height:18px;background:var(--mg-magenta);
+  clip-path:polygon(2% 3%,40% 0%,100% 52%,38% 100%,0% 96%,58% 50%);transition:transform 350ms ease}
+.art-faq details[open] .art-faq__icon{transform:rotate(90deg)}
+.art-faq__answer{padding:0 var(--mg-space-6) var(--mg-space-5)}
+.art-faq__answer p{margin:0;max-width:62ch}
+.art-faq details::details-content{block-size:0;overflow:hidden;
+  transition:block-size 350ms ease,content-visibility 350ms allow-discrete}
+.art-faq details[open]::details-content{block-size:auto}
+@media (prefers-reduced-motion:reduce){
+  .art-faq details,.art-faq__icon,.art-faq details::details-content{transition:none}
+}
+
+/* ── Fotnoter och källor ──
+   Fotnoten i texten är en liten magenta polygon med vit siffra. Samma form, i rosagrått, står vid källan,
+   så att man ser att de hör ihop. Båda är länkar: till källan och tillbaka. Den man hoppar till blinkar till i rosagrått. */
+.art-fn{line-height:0;vertical-align:super;margin-left:3px}
+.art-fn a,.art-sources__num{display:inline-grid;place-items:center;text-decoration:none;
+  font:700 .7rem/1 var(--mg-font-head);
+  clip-path:polygon(0% 8%,90% 0%,100% 86%,8% 100%);transition:clip-path 350ms ease,background 350ms ease,color 350ms ease}
+.mg-prose .art-fn a{min-width:18px;height:18px;padding:0 4px;background:var(--mg-magenta);color:var(--mg-white)}
+.mg-prose .art-fn a:hover,.mg-prose .art-fn a:focus-visible{clip-path:polygon(8% 0%,100% 10%,92% 100%,0% 90%);background:var(--mg-black)}
+.art-fn a:focus-visible,.art-sources__num:focus-visible{outline:0}
+[id^="ref-"],.art-sources li{scroll-margin-top:calc(var(--mg-header-h, 96px) + var(--mg-space-5))}
+
+.art-sources{margin-top:var(--mg-space-7)}
+.art-sources .mg-kicker{margin-bottom:var(--mg-space-4)}
+.art-sources ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--mg-space-2)}
+.art-sources li{display:flex;gap:var(--mg-space-4);align-items:baseline;margin:0;
+  padding:var(--mg-space-3) var(--mg-space-4) var(--mg-space-3) var(--mg-space-3);
+  clip-path:polygon(0% 0%,100% 6%,99% 100%,1% 94%)}
+.art-sources li::before{content:none}
+.mg-prose .art-sources__num{flex:none;width:28px;height:24px;font-size:.8rem;background:var(--mg-rose-200);color:var(--mg-black)}
+.mg-prose .art-sources__num:hover,.mg-prose .art-sources__num:focus-visible{background:var(--mg-magenta);color:var(--mg-white);
+  clip-path:polygon(8% 0%,100% 10%,92% 100%,0% 90%)}
+.art-sources p{margin:0;font-size:.9375rem;line-height:1.5;color:var(--mg-text-2)}
+.art-sources strong{font:700 1rem/1.3 var(--mg-font-head);color:var(--mg-black);margin-right:var(--mg-space-2)}
+.art-sources li:target{animation:art-flash 2s ease}
+@keyframes art-flash{0%,40%{background:var(--mg-rose-200)}100%{background:transparent}}
+sup:has(> a:target) a{animation:art-flash-fn 2s ease}
+@keyframes art-flash-fn{0%,40%{background:var(--mg-black)}100%{background:var(--mg-magenta)}}
+@media (prefers-reduced-motion:reduce){
+  .art-fn a,.art-sources__num{transition:none}
+  .art-sources li:target{animation:none;background:var(--mg-rose-200)}
+  sup:has(> a:target) a{animation:none}
+}
+
+/* ── Nedladdning ──
+   Hela plattan är länken. Filikonen är ett papper med vikt hörn i full färg, med filtypen i vitt
+   (PDF magenta, PowerPoint orange). Pilen till höger är svart och blir magenta och sjunker lite vid hover. */
+.art-downloads{display:grid;gap:var(--mg-space-2);margin:var(--mg-space-5) 0}
+.mg-prose a.art-download{display:flex;align-items:center;gap:var(--mg-space-5);text-decoration:none;color:var(--mg-black);
+  padding:var(--mg-space-4) var(--mg-space-6) var(--mg-space-4) var(--mg-space-5);background:var(--mg-rose-100);
+  clip-path:polygon(0% 6%,99% 0%,100% 92%,97% 100%,1% 100%);transition:clip-path 350ms ease,background 350ms ease}
+.mg-prose a.art-download:nth-child(even){clip-path:polygon(1% 0%,100% 4%,99% 100%,0% 96%)}
+.mg-prose a.art-download:hover,.mg-prose a.art-download:focus-visible{background:var(--mg-rose-200);outline:0;
+  clip-path:polygon(0% 0%,100% 6%,99% 100%,2% 95%)}
+.art-download__file{flex:none;position:relative;width:44px;height:56px;background:var(--mg-magenta);
+  clip-path:polygon(0% 2%,66% 0%,100% 26%,98% 100%,3% 98%)}
+.art-download--pptx .art-download__file{background:var(--mg-orange)}
+.art-download__file span{position:absolute;left:0;right:0;bottom:9px;text-align:center;
+  font:700 .62rem/1 var(--mg-font-head);letter-spacing:.06em;color:var(--mg-white)}
+.art-download--pptx .art-download__file span{color:var(--mg-black)}
+.art-download__body{flex:1;display:grid;gap:4px}
+.art-download__title{font:700 1.1rem/1.3 var(--mg-font-head)}
+.art-download__meta{font:400 .875rem/1.4 var(--mg-font-body);color:var(--mg-text-2)}
+
+.mg-prose a.art-download:focus-visible .art-download__title{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.mg-prose a.art-download{transition:none}}
+
+/* ── Taggar och dela ──
+   Ämnena till vänster, delning till höger, på samma baslinje. Etiketterna i grått som når 4,5 : 1.
+   Taggarna är rosagrå polygoner, delningsknapparna fyrkantiga polygoner med svarta ikoner.
+   Hover: magenta fyllnad och vit text eller ikon, och formen ändras. */
+.art-meta-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--mg-space-6);margin-top:var(--mg-space-5)}
+.mg-prose .art-foot-label{margin:0 0 var(--mg-space-3);font:700 .6875rem/1 var(--mg-font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--mg-text-2)}
+.art-tags__list,.art-share__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--mg-space-2)}
+.mg-prose .art-tags__list li,.mg-prose .art-share__list li{margin:0;padding:0}
+.mg-prose .art-tags__list li::before,.mg-prose .art-share__list li::before{content:none}
+.mg-prose .art-tags__list a{display:block;padding:9px 16px;text-decoration:none;background:var(--mg-rose-200);color:var(--mg-black);
+  font:500 .9rem/1 var(--mg-font-head);clip-path:polygon(2% 8%,99% 0%,100% 86%,96% 100%,0% 94%);
+  transition:clip-path 350ms ease,background 350ms ease,color 350ms ease}
+.mg-prose .art-tags__list li:nth-child(even) a{clip-path:polygon(0% 0%,97% 6%,100% 100%,3% 92%)}
+.art-share{text-align:right}
+.art-share__list{justify-content:flex-end}
+.mg-prose .art-share__btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer;
+  background:var(--mg-rose-200);color:var(--mg-black);clip-path:polygon(4% 2%,100% 0%,96% 96%,0% 100%);
+  transition:clip-path 350ms ease,background 350ms ease,color 350ms ease}
+.mg-prose .art-share__list li:nth-child(2) .art-share__btn{clip-path:polygon(0% 4%,96% 0%,100% 100%,3% 96%)}
+.art-share__btn svg{width:20px;height:20px}
+.mg-prose .art-tags__list a:hover,.mg-prose .art-tags__list a:focus-visible,.mg-prose .art-share__btn:hover,.mg-prose .art-share__btn:focus-visible,.mg-prose .art-share__btn.is-done{
+  background:var(--mg-magenta);color:var(--mg-white);outline:0;clip-path:polygon(0% 0%,100% 6%,97% 100%,2% 94%)}
+.mg-prose .art-share__status{min-height:1.4em;margin:var(--mg-space-2) 0 0;font:500 .875rem/1.4 var(--mg-font-head);color:var(--mg-text-2)}
+@media (max-width:600px){.art-share{text-align:left}.art-share__list{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.mg-prose .art-tags__list a,.mg-prose .art-share__btn{transition:none}}
+
+/* ── Skribent ──
+   En kompakt platta, inte ett helt kontaktkort. Personbilden är rund (den enda cirkeln i formspråket).
+   Utan foto visas initialerna på rosagrått. Länken till fler artiklar är huvudhandlingen,
+   LinkedIn och e-post är samma knappar som under Dela. */
+.art-author{display:flex;gap:var(--mg-space-5);align-items:flex-start;margin-top:var(--mg-space-5);
+  padding:var(--mg-space-5) var(--mg-space-6);background:var(--mg-rose-100);
+  clip-path:polygon(0% 4%,98% 0%,100% 94%,97% 100%,1% 98%)}
+.art-author__photo{flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--mg-rose-200);
+  display:grid;place-items:center;font:700 1.6rem/1 var(--mg-font-head);color:var(--mg-black);letter-spacing:.04em}
+.art-author__photo img{width:100%;height:100%;object-fit:cover;clip-path:none!important}
+.art-author__body{flex:1;min-width:0}
+.mg-prose .art-author .art-foot-label{margin-bottom:var(--mg-space-2)}
+.mg-prose .art-author__name{margin:0;font:700 1.35rem/1.2 var(--mg-font-head);color:var(--mg-black)}
+.mg-prose .art-author__role{margin:2px 0 0;font:500 .95rem/1.4 var(--mg-font-head);color:var(--mg-text-2)}
+.mg-prose .art-author__bio{margin:var(--mg-space-3) 0 0;font-size:.95rem;line-height:1.55;max-width:56ch}
+.art-author__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--mg-space-4);margin-top:var(--mg-space-4)}
+
+.mg-prose .art-author .art-share__btn{background:var(--mg-white)}
+.mg-prose .art-author .art-share__btn:hover,.mg-prose .art-author .art-share__btn:focus-visible{background:var(--mg-magenta)}
+@media (max-width:600px){.art-author{flex-direction:column;padding:var(--mg-space-5)}.art-author__photo{width:72px;height:72px}}
+
+/* ── Ljudspelare ──
+   Samma uppspelningsknapp som videon (magenta polygon med polygonpil). Spolfältet är en vågform av
+   små polygonstaplar i rosagrått som fylls med magenta när ljudet spelas. Inga linjer.
+   Hastigheten växlar 1×, 1,25×, 1,5×, 2×. Piltangenterna spolar 5 sekunder. */
+.art-audio{display:flex;align-items:center;gap:var(--mg-space-5);margin:var(--mg-space-5) 0;
+  padding:var(--mg-space-5) var(--mg-space-6) var(--mg-space-5) var(--mg-space-5);background:var(--mg-rose-100);
+  clip-path:polygon(0% 6%,99% 0%,100% 92%,97% 100%,1% 100%)}
+.art-audio__play{flex:none;width:72px;height:64px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:var(--mg-magenta);color:var(--mg-white);
+  clip-path:polygon(0% 6%,5% 0%,92% 2%,100% 9%,98% 90%,93% 100%,3% 96%);transition:clip-path 350ms ease,transform 350ms ease}
+.art-audio__play:hover,.art-audio__play:focus-visible{outline:0;transform:scale(1.06);
+  clip-path:polygon(0% 9%,4% 2%,95% 0%,100% 6%,99% 93%,95% 98%,2% 100%)}
+.art-audio__play svg{width:24px;height:26px;fill:currentColor}
+.art-audio__i-play{margin-left:4px}
+.art-audio__i-pause,.art-audio.is-playing .art-audio__i-play{display:none}
+.art-audio.is-playing .art-audio__i-pause{display:block}
+.art-audio__body{flex:1;min-width:0}
+.mg-prose .art-audio .art-foot-label{margin-bottom:var(--mg-space-3);color:var(--mg-black)}
+.art-audio__wave{display:flex;align-items:center;gap:3px;height:44px;cursor:pointer}
+.art-audio__wave:focus-visible{outline:3px solid var(--mg-black);outline-offset:4px}
+.art-audio__wave span{flex:1;min-width:2px;background:var(--mg-rose-300);
+  clip-path:polygon(0% 6%,100% 0%,100% 94%,0% 100%);transition:background 200ms ease}
+.art-audio__wave span:nth-child(even){clip-path:polygon(0% 0%,100% 8%,100% 100%,0% 92%)}
+.art-audio__wave span.is-on{background:var(--mg-magenta)}
+.art-audio__wave:hover span:not(.is-on){background:var(--mg-grey-300)}
+.art-audio__row{display:flex;justify-content:space-between;align-items:center;margin-top:var(--mg-space-3)}
+.art-audio__time{font:500 .875rem/1 var(--mg-font-head);color:var(--mg-text-2);font-variant-numeric:tabular-nums}
+.art-audio__speed{border:0;cursor:pointer;padding:6px 10px;background:var(--mg-white);color:var(--mg-black);
+  font:700 .8125rem/1 var(--mg-font-head);clip-path:polygon(4% 4%,100% 0%,96% 100%,0% 96%);transition:background 350ms ease,color 350ms ease}
+.art-audio__speed:hover,.art-audio__speed:focus-visible{outline:0;background:var(--mg-magenta);color:var(--mg-white)}
+@media (prefers-reduced-motion:reduce){.art-audio__play,.art-audio__wave span,.art-audio__speed{transition:none}}
+
+/* ── Uppmaning (CTA) ──
+   En svart polygonplatta, så att uppmaningen skiljer sig från både artikeln (vit) och Flera artiklar (rosagrå).
+   Rubrik och text i vitt, sidans enda primära knapp i magenta. Till höger en kontaktperson med rund bild.
+   Plattan växer fram och rubriken glider upp när den kommer in i bild. */
+.art-cta{padding-block:var(--mg-space-7) var(--mg-space-9)}
+
+.art-cta__heading{margin:0;font:700 clamp(2rem,1.4rem + 2.2vw,3.2rem)/1.05 var(--mg-font-head);color:var(--mg-white)}
+
+.art-cta__name{margin:0;font:700 1.15rem/1.2 var(--mg-font-head);color:var(--mg-white)}
+.art-cta__role{margin:2px 0 var(--mg-space-2);font:500 .9rem/1.4 var(--mg-font-head);color:var(--mg-rose-200)}
+.art-cta__links{margin:0;display:grid;gap:2px}
+.art-cta__links a{color:var(--mg-white);font-size:.95rem;text-underline-offset:3px}
+.art-cta__links a:hover{color:var(--mg-rose-200)}
+
+/* Citattecknet: magello.css pekar på ../graphics/, här ligger grafiken i repots assets (samma lösning som styleguide.css) */
+.mg-pullquote::before,.mg-prose blockquote::before{background-image:url('../../assets/graphics/citation.svg')}
+
+/* ── Numrerad lista ──
+   Som standard ligger en numrerad lista på en rosagrå polygonplatta. Siffrorna är feta, i Roboto Condensed. */
+.mg-prose ol:not([class]){margin:var(--mg-space-5) 0;padding:var(--mg-space-5) var(--mg-space-6) var(--mg-space-5) calc(var(--mg-space-6) + 1.6em);
+  background:var(--mg-rose-100);clip-path:polygon(0% 3%,98% 0%,100% 95%,96% 100%,1% 98%)}
+.mg-prose ol:not([class]) li{padding-left:var(--mg-space-2)}
+.mg-prose ol:not([class]) li + li{margin-top:var(--mg-space-3)}
+.mg-prose ol:not([class]) li::marker{font:700 1.05em/1 var(--mg-font-head);color:var(--mg-black)}
+
+/* ── Textruta (callout) ──
+   Ljusare rosagrått (rose-100) än bibliotekets rose-200. Ikon i full färg till vänster ur assets/graphics.
+   Luften följer polygonens sneda kanter: mer vänster och höger än upptill och nedtill. Börjar under flytande bilder. */
+.mg-prose .art-callout{clear:both;display:flex;align-items:center;gap:var(--mg-space-5);margin:var(--mg-space-6) 0;
+  background:var(--mg-rose-100);padding:var(--mg-space-6) var(--mg-space-8) var(--mg-space-6) var(--mg-space-7)}
+.mg-prose .art-callout__icon{flex:none;width:64px;height:auto;clip-path:none!important;filter:none}
+.mg-prose .art-callout .mg-callout__title{margin:0 0 var(--mg-space-2)}
+.mg-prose .art-callout p:not(.mg-callout__title){font-size:1rem;line-height:1.55}
+@media (max-width:600px){.mg-prose .art-callout{padding:var(--mg-space-5) var(--mg-space-6);gap:var(--mg-space-4)}.mg-prose .art-callout__icon{width:48px}}
+
+/* Uppspelningsknapparna: grön för att spela, röd för att stoppa (ljudspelaren medan den spelar) */
+.art-audio__play,.art-video__play{background:var(--mg-green)}
+.art-audio.is-playing .art-audio__play{background:var(--mg-red)}
+.art-audio__play{transition:clip-path 350ms ease,transform 350ms ease,background 250ms ease}
+
+/* ── Test: ljusare plattor ──
+   Alla rosagrå plattor i artikeln får samma ljusa ton som infoblocket (rose-50).
+   Ljudspelaren behåller rose-100. Hover och öppen fråga går ett steg mörkare, till rose-100. */
+.art-video::before,.art-faq details,.mg-prose a.art-download,.mg-prose .art-callout,.mg-prose ol:not([class]),.art-author{background:var(--mg-rose-50)}
+.art-faq details:hover,.art-faq details[open],.mg-prose a.art-download:hover,.mg-prose a.art-download:focus-visible{background:var(--mg-rose-100)}
+.art-video:has(.art-video__poster:focus-visible)::before{background:var(--mg-rose-100)}
+
+/* ── Nedladdning, version 2 ──
+   Filikonerna är riktiga filtypsikoner i Magellos formspråk: ett papper i polygonform med vikt hörn,
+   en svart polygonplatta och filtypen i vitt (PDF röd, PowerPoint orange med P). Ingen pil.
+   Plattorna är inte i full bredd: de är så breda som innehållet, minst 22 rem. */
+.art-downloads{justify-items:start}
+.mg-prose a.art-download{min-width:min(100%,22rem);max-width:100%;padding:var(--mg-space-4) var(--mg-space-7) var(--mg-space-4) var(--mg-space-5)}
+svg.art-download__file{flex:none;width:44px;height:54px;background:none;clip-path:none}
+.art-download__file text{font-family:var(--mg-font-head)}
+.art-downloads{width:fit-content;max-width:100%;justify-items:stretch}
+
+/* Frågor och svar: ingen bakgrund när frågan är stängd. Plattan syns vid hover, fokus och när svaret är öppet. */
+.art-faq details{background:transparent}
+.art-faq details:hover,.art-faq details:has(summary:focus-visible),.art-faq details[open]{background:var(--mg-rose-50)}
+.art-faq details[open]:hover{background:var(--mg-rose-100)}
+
+/* Källistan ska inte få den numrerade listans platta */
+.mg-prose .art-sources ol{background:none;padding:0;clip-path:none}
+.mg-prose .art-sources ol li{padding:var(--mg-space-3) var(--mg-space-4) var(--mg-space-3) var(--mg-space-3)}
+.mg-prose .art-sources ol li + li{margin-top:0}
+
+/* Frågor och svar, version 3: hela widgeten är en ljusgrå platta (rose-50, som infoblocket).
+   Frågan blir vit vid hover, fokus och när svaret är öppet. Pilen sitter direkt efter frågan. */
+.art-faq{background:var(--mg-rose-50);padding:var(--mg-space-3);gap:var(--mg-space-1, 4px);
+  clip-path:polygon(0% 1.5%,99% 0%,100% 97%,97.5% 100%,1% 99%)}
+.art-faq details,.art-faq details:nth-child(even){background:transparent}
+.art-faq details:hover,.art-faq details:has(summary:focus-visible),.art-faq details[open],.art-faq details[open]:hover{background:var(--mg-white)}
+.art-faq summary{justify-content:flex-start;gap:var(--mg-space-3);padding:var(--mg-space-4) var(--mg-space-5)}
+.art-faq__answer{padding:0 var(--mg-space-5) var(--mg-space-5)}
+/* Frågan blir rosagrå (rose-100) i stället för vit vid hover, fokus och när svaret är öppet */
+.art-faq details:hover,.art-faq details:has(summary:focus-visible),.art-faq details[open],.art-faq details[open]:hover{background:var(--mg-rose-100)}
+
+/* Frågor och svar, version 4: ingen färgändring på frågan. Bara pilen visar att den går att klicka.
+   Pilen är Magellos pil (assets/graphics/arrow-2.svg) i magenta, till vänster om frågan.
+   Den vrids nedåt när svaret är öppet och knuffas lite åt höger vid hover. */
+.art-faq details,.art-faq details:nth-child(even),.art-faq details:hover,.art-faq details:has(summary:focus-visible),.art-faq details[open],.art-faq details[open]:hover{background:transparent;clip-path:none}
+.art-faq__icon{width:26px;height:15px;background:var(--mg-magenta);clip-path:none;
+  -webkit-mask:url('../../assets/graphics/arrow-2.svg') no-repeat center / contain;mask:url('../../assets/graphics/arrow-2.svg') no-repeat center / contain;
+  transition:transform 350ms ease}
+.art-faq summary:hover .art-faq__icon,.art-faq summary:focus-visible .art-faq__icon{transform:translateX(4px)}
+.art-faq details[open] .art-faq__icon,.art-faq details[open] summary:hover .art-faq__icon{transform:rotate(90deg)}
+.art-faq__answer{padding-left:calc(var(--mg-space-5) + 26px + var(--mg-space-3))}
+
+/* Annan pil: Magellos pil uppåt höger (assets/graphics/arrow-up-right.svg), vriden så att den pekar åt höger.
+   Den vrids nedåt när svaret är öppet. */
+.art-faq__icon{width:16px;height:19px;
+  -webkit-mask-image:url('../../assets/graphics/arrow-up-right.svg');mask-image:url('../../assets/graphics/arrow-up-right.svg');
+  transform:rotate(45deg)}
+.art-faq summary:hover .art-faq__icon,.art-faq summary:focus-visible .art-faq__icon{transform:translateX(3px) rotate(45deg)}
+.art-faq details[open] .art-faq__icon,.art-faq details[open] summary:hover .art-faq__icon{transform:rotate(135deg)}
+.art-faq__answer{padding-left:calc(var(--mg-space-5) + 16px + var(--mg-space-3))}
+
+/* Annan pil: processtegets chevron ur tokens.json (shape.polygons.chevron), i magenta */
+.art-faq__icon{width:14px;height:18px;-webkit-mask:none;mask:none;
+  clip-path:polygon(1% 4%,62% 1%,100% 50%,62% 96%,2% 100%,40% 50%);transform:none}
+.art-faq summary:hover .art-faq__icon,.art-faq summary:focus-visible .art-faq__icon{transform:translateX(3px)}
+.art-faq details[open] .art-faq__icon,.art-faq details[open] summary:hover .art-faq__icon{transform:rotate(90deg)}
+.art-faq__answer{padding-left:calc(var(--mg-space-5) + 14px + var(--mg-space-3))}
+
+/* Skribent utan platta: bara bild och text på vitt. Knapparna får tillbaka den rosagrå fyllningen. */
+.art-author{background:none;clip-path:none;padding:0;margin-top:var(--mg-space-6)}
+.mg-prose .art-author .art-share__btn{background:var(--mg-rose-200)}
+.mg-prose .art-author .art-share__btn:hover,.mg-prose .art-author .art-share__btn:focus-visible{background:var(--mg-magenta)}
+.art-author__photo img{filter:none}
+
+/* Utan länken till fler artiklar: knapparna ligger under texten, till vänster */
+.art-author__actions{justify-content:flex-start}
+
+/* ── Uppmaning (CTA), version 2 ──
+   Sidans viktigaste handling, så plattan är magenta i stället för svart. Text i svart (4,95 : 1 mot magenta,
+   vit når bara 4,25). Knappen är vit med svart text, eftersom en magenta knapp försvinner på magenta.
+   Mer luft under, så att uppmaningen inte ser ut att höra till Flera artiklar. */
+.art-cta{padding-block:var(--mg-space-8) calc(var(--mg-space-9) + var(--mg-space-6))}
+
+.art-cta__heading{color:var(--mg-black);font-size:clamp(2.4rem,1.6rem + 2.8vw,3.8rem)}
+.art-cta__name,.art-cta__role,.art-cta__links a{color:var(--mg-black)}
+
+.art-cta__links a:hover{color:var(--mg-white)}
+.art-cta .mg-btn--primary{background:var(--mg-white);color:var(--mg-black);font-size:1.05rem;padding:18px 32px}
+.art-cta .mg-btn--primary:hover,.art-cta .mg-btn--primary:focus-visible{background:var(--mg-black);color:var(--mg-white)}
+
+/* Inga understrykningar på länkar. Länkar känns igen på magenta färg och blir svarta vid hover. */
+a,a:hover,a:focus-visible{text-decoration:none!important}
+.mg-prose a:not([class]):hover{color:var(--mg-black)}
+
+/* ── Uppmaning (CTA), version 4: plattorna sitter ihop ──
+   Kontaktplattan ligger bakom den magenta plattan och sticker ut till höger, lite lägre,
+   som ett kort som stuckits in under. Knappen har Magellos pil (arrow-2.svg) i magenta som glider åt höger vid hover. */
+
+.art-cta__btn{display:inline-flex;align-items:center;gap:var(--mg-space-3)}
+.art-cta__btn-icon{width:26px;height:15px;background:var(--mg-magenta);
+  -webkit-mask:url('../../assets/graphics/arrow-2.svg') no-repeat center / contain;mask:url('../../assets/graphics/arrow-2.svg') no-repeat center / contain;
+  transition:transform 350ms ease,background 350ms ease}
+.art-cta__btn:hover .art-cta__btn-icon,.art-cta__btn:focus-visible .art-cta__btn-icon{transform:translateX(5px);background:var(--mg-white)}
+
+@media (prefers-reduced-motion:reduce){.art-cta__btn-icon{transition:none}}
+
+/* ── Uppmaning (CTA), version 5: magentan flyttar in i knappen vid hover ──
+   När man hovrar eller fokuserar knappen töms plattan på magenta (blir ljust rosagrå) och knappen fylls
+   med magenta från vänster, lite efter, så att färgen ser ut att rinna in i knappen.
+   Rubrik och text byter till svart när plattan blir ljus. */
+
+.art-cta__btn{position:relative;isolation:isolate;transition:color 300ms ease 150ms,clip-path 350ms ease}
+.art-cta__btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mg-magenta);
+  transform:scaleX(0);transform-origin:left center;transition:transform 450ms cubic-bezier(.4,0,.2,1) 120ms}
+.art-cta .art-cta__btn:hover,.art-cta .art-cta__btn:focus-visible{background:var(--mg-white);color:var(--mg-white)}
+.art-cta__btn:hover::before,.art-cta__btn:focus-visible::before{transform:scaleX(1)}
+.art-cta__btn:hover .art-cta__btn-icon,.art-cta__btn:focus-visible .art-cta__btn-icon{background:var(--mg-white);transition-delay:150ms}
+
+@media (prefers-reduced-motion:reduce){
+  .art-cta__btn,.art-cta__btn::before{transition:none}
+}
+
+/* ── Uppmaning (CTA), version 6 ──
+   Plattorna är lika höga och kontaktplattans över- och underkant fortsätter den magenta plattans kanter,
+   så att de läses som en enhet. Långsammare övergång vid hover. */
+
+.art-cta__btn{transition:color 500ms ease 350ms,clip-path 350ms ease}
+.art-cta__btn::before{transition:transform 800ms cubic-bezier(.4,0,.2,1) 250ms}
+.art-cta__btn:hover .art-cta__btn-icon,.art-cta__btn:focus-visible .art-cta__btn-icon{transition:transform 500ms ease 350ms,background 500ms ease 350ms}
+
+/* ── Uppmaning (CTA), version 7 ──
+   Plattan är alltid rosagrå (rose-100), text i svart. Knappen är sidans primära knapp i magenta med vit text
+   och vit pil. Vid hover ändrar knappen form (som alla knappar) och pilen glider åt höger. Ingen färgövergång. */
+
+.art-cta .art-cta__btn,.art-cta .art-cta__btn:hover,.art-cta .art-cta__btn:focus-visible{background:var(--mg-magenta);color:var(--mg-white)}
+.art-cta__btn::before{content:none}
+.art-cta__btn-icon,.art-cta__btn:hover .art-cta__btn-icon,.art-cta__btn:focus-visible .art-cta__btn-icon{background:var(--mg-white);transition:transform 350ms ease;transition-delay:0ms}
+
+/* ── Uppmaning, variant B ──
+   En rektangel (nästan, inga helt raka kanter) i två kolumner med en sned avdelare, som bild-och-text-layouten
+   i presentationerna. Vänster: rosagrått med rubrik, text och knapp. Höger: personens foto i full höjd med
+   snedskuren innerkant, och kontaktuppgifterna på en vit polygonplatta ovanpå fotot (regel 13). */
+.art-cta2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:420px;margin-top:var(--mg-space-3);
+  background:var(--mg-rose-100);clip-path:polygon(0% 1.5%,100% 0%,99.6% 100%,0.4% 98.5%)}
+.art-cta2__text{padding:var(--mg-space-8) var(--mg-space-6) var(--mg-space-8) var(--mg-space-7);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.art-cta2__lead{margin:var(--mg-space-4) 0 var(--mg-space-6);font:400 1.2rem/1.55 var(--mg-font-body);color:var(--mg-text-2);max-width:40ch}
+.art-cta2__photo{position:relative;margin-left:calc(-1 * var(--mg-space-8));clip-path:polygon(18% 0%,100% 0%,100% 100%,0% 100%)}
+.mg-prose .art-cta2__photo img,.art-cta2__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%;clip-path:none}
+.art-cta2__card{position:absolute;right:var(--mg-space-5);bottom:var(--mg-space-5);background:var(--mg-white);
+  padding:var(--mg-space-4) var(--mg-space-5);clip-path:polygon(0% 6%,97% 0%,100% 94%,3% 100%)}
+.art-cta2__card .art-foot-label{margin:0 0 var(--mg-space-2);font:700 .6875rem/1 var(--mg-font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--mg-text-2)}
+.art-cta2__card .art-cta__name{margin:0;color:var(--mg-black);font:700 1.2rem/1.2 var(--mg-font-head)}
+.art-cta2__card .art-cta__role{margin:2px 0 var(--mg-space-3);color:var(--mg-text-2);font:500 .9rem/1.4 var(--mg-font-head)}
+.art-cta2__card .art-cta__links{margin:0;display:grid;gap:2px}
+.art-cta2__card .art-cta__links a{color:var(--mg-magenta);font:500 .95rem/1.5 var(--mg-font-head)}
+.art-cta2__card .art-cta__links a:hover{color:var(--mg-black)}
+@media (max-width:760px){.art-cta2{grid-template-columns:1fr}.art-cta2__photo{margin:0;min-height:360px;clip-path:polygon(0% 10%,100% 0%,100% 100%,0% 100%)}
+  .art-cta2__text{padding:var(--mg-space-7) var(--mg-space-5)}}
+
+/* Variant B: kontaktplattan ligger under fotot i stället för över ansiktet. Fotot fyller kolumnens övre del,
+   den vita plattan ligger i botten och går bara upp en bit över axlarna. */
+.art-cta2__photo{display:flex;flex-direction:column}
+.mg-prose .art-cta2__photo img,.art-cta2__photo img{position:relative;inset:auto;flex:1 1 auto;min-height:260px;height:auto;object-position:55% 18%}
+.art-cta2__card{position:relative;right:auto;bottom:auto;margin:calc(-1 * var(--mg-space-5)) 0 0 0;
+  padding:var(--mg-space-5) var(--mg-space-6) var(--mg-space-5) calc(var(--mg-space-8) + var(--mg-space-3));
+  clip-path:polygon(0% 12%,100% 0%,100% 100%,0% 100%)}
+.art-cta2__card .art-cta__links{display:flex;flex-wrap:wrap;gap:0 var(--mg-space-5)}
+@media (max-width:760px){.art-cta2__card{padding:var(--mg-space-5)}}
+
+/* Taggar: vit text vid hover (den allmänna länkregeln gjorde den svart) */
+.mg-prose .art-tags__list a:hover,.mg-prose .art-tags__list a:focus-visible{color:var(--mg-white)}
+
+/* Test: större rubriker i artikeltexten (h2 från ca 1,9rem till 2,6rem på bred skärm, h3 ett steg upp) */
+.mg-prose h2{font-size:clamp(1.9rem,1.45rem + 1.5vw,2.6rem);line-height:1.1}
+.mg-prose h3{font-size:clamp(1.35rem,1.2rem + .6vw,1.7rem)}
+
+/* Test: rubriken delad i huvudrubrik och underrubrik. Båda ligger i samma h1, så att sidans titel
+   för sökmotorer och skärmläsare är hela meningen. Underrubriken är Roboto Condensed i normal vikt, svart. */
+.art-title__main{display:block}
+.art-title__sub{display:block;margin-top:var(--mg-space-4);font:400 clamp(1.5rem,1.2rem + 1.3vw,2.25rem)/1.2 var(--mg-font-head);color:var(--mg-black);letter-spacing:0}
+
+/* ── Smal textspalt ──
+   Brödtext och allt som läses (rubriker, listor, citat, faktarutor, FAQ, källor, skribent) högst --mg-text-w (680 px),
+   cirka 85 tecken per rad, på logotypens vänsterkant. Video, bred bild och tabell använder hela bredden.
+   Personbilderna flyter inom textspalten: högerbilder får en högermarginal som motsvarar det som är kvar
+   till höger om spalten, och bredden räknas på spalten (45 %). */
+.mg-prose > *:not(.art-video):not(.art-fig--wide):not(.mg-table-wrap):not(.art-fig--person){max-width:var(--mg-text-w)}
+.mg-prose .art-fig--person{width:calc(min(100%, var(--mg-text-w)) * .45);margin-right:max(0px, 100% - var(--mg-text-w))}
+.mg-prose .art-fig--left{margin-right:var(--mg-space-6)}
+@media (max-width:600px){.mg-prose .art-fig--person,.mg-prose .art-fig--left{width:100%;margin-right:0}}
+
+/* Ljudspelaren i ljusgrått (rose-50), som de andra plattorna i artikeln */
+.art-audio{background:var(--mg-rose-50)}
+
+/* ── Flera artiklar, alternativ ── */
+.art-more .art-dummy{margin-bottom:var(--mg-space-4)}
+.art-more a{color:var(--mg-black);text-decoration:none}
+.art-more img{display:block;width:100%;height:100%;object-fit:cover}
+.art-more__title{display:block;font:700 clamp(1.15rem,1rem + .5vw,1.45rem)/1.2 var(--mg-font-head);margin-top:var(--mg-space-2);transition:color 250ms ease}
+
+.art-more a:hover .art-more__title,.art-more a:focus-visible .art-more__title{color:var(--mg-magenta)}
+.art-more a img{transition:clip-path 450ms ease}
+
+/* C: lista på vit bakgrund, liten bild till vänster, ingen platta */
+.art-more-c{list-style:none;margin:0;padding:0;display:grid;gap:var(--mg-space-5);max-width:var(--mg-text-w)}
+.art-more-c a{display:grid;grid-template-columns:9rem 1fr;gap:var(--mg-space-5);align-items:center}
+.art-more-c img{aspect-ratio:4/3;height:auto;clip-path:polygon(0% 5%,96% 0%,100% 94%,4% 100%)}
+.art-more-c a:hover img{clip-path:polygon(3% 0%,100% 4%,96% 100%,0% 96%)}
+
+/* D: tre helbilder med titeln på en vit polygonplatta (regel 13) */
+
+@media (max-width:520px){.art-more-c a{grid-template-columns:7rem 1fr}}
+@media (prefers-reduced-motion:reduce){.art-more a img,.art-more__title{transition:none}}
+
+/* Flera artiklar: kort summering under rubriken */
+.art-more__sum{display:block;margin-top:var(--mg-space-2);font:400 1rem/1.5 var(--mg-font-body);color:var(--mg-text-2)}
+.art-more-c a{align-items:start}
+
+/* Flera artiklar: rubrik först, sedan etikett och datum. Bilden rak, med ett avskuret hörn som slumpas i JS. */
+.art-more-c .art-more__title{margin-top:0}
+.art-more-c .mg-kicker{display:block;margin-top:var(--mg-space-2)}
+.art-more-c img,.art-more-c a:hover img{transition:none}
+
+/* Flera artiklar: större bilder och ett tydligt avskuret hörn */
+.art-more-c a{grid-template-columns:12rem 1fr}
+.art-more-c{gap:var(--mg-space-6)}
+
+.art-more-c a{grid-template-columns:10rem 1fr}
+
+/* ── Nedladdning: animerad nedladdningsikon till höger ──
+   Magellos pil (arrow-2.svg) vriden nedåt, i magenta, och ett kort streck (polygon) under.
+   Ikonen syns alltid; animationen går vid hover och tangentbordsfokus. */
+.mg-prose a.art-download{position:relative}
+.art-dl{position:relative;margin-left:auto;flex:0 0 auto;width:22px;height:40px;display:block}
+.art-dl__arrow{position:absolute;left:3px;top:2px;width:16px;height:28px;fill:var(--mg-magenta)}
+.art-dl__bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--mg-magenta);clip-path:polygon(0% 20%,100% 0%,97% 100%,3% 90%)}
+
+/* A: pilen studsar ned mot strecket */
+.art-dl--a .art-dl__arrow{transition:transform 300ms ease}
+.art-download:hover .art-dl--a .art-dl__arrow,.art-download:focus-visible .art-dl--a .art-dl__arrow{animation:art-dl-bounce 900ms ease-in-out infinite}
+@keyframes art-dl-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* B: pilen åker nedåt och kommer tillbaka uppifrån, beskuren ovanför strecket */
+
+@keyframes art-dl-loop{from{transform:translateY(0)}to{transform:translateY(36px)}}
+
+/* C: pilen landar i strecket, som fylls med magenta; strecket är rosagrått i vila */
+
+@keyframes art-dl-drop{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}45%,100%{transform:translateY(6px);opacity:1}}
+@keyframes art-dl-fill{0%,40%{transform:scaleX(0)}85%,100%{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){.art-dl *{animation:none!important;transition:none!important}}
+
+/* Nedladdning: pil och streck i mörkgrått (text-2) */
+.art-dl__arrow{fill:var(--mg-text-2)}
+.art-dl__bar{background:var(--mg-text-2)}
+
+/* Nedladdning: ljusare ikon i vila, mörkgrå vid hover. Tre alternativ. */
+
+.art-downloads--g2 .art-dl__arrow{fill:var(--mg-rose-300)}.art-downloads--g2 .art-dl__bar{background:var(--mg-rose-300)}
+
+.art-dl__arrow,.art-dl__bar{transition:fill 300ms ease,background 300ms ease}
+.art-download:hover .art-dl__arrow,.art-download:focus-visible .art-dl__arrow{fill:var(--mg-text-2)}
+.art-download:hover .art-dl__bar,.art-download:focus-visible .art-dl__bar{background:var(--mg-text-2)}
+
+/* Nedladdning: rosagrå ikon i vila, ljusgrå (grå 300) vid hover */
+.art-download:hover .art-dl__arrow,.art-download:focus-visible .art-dl__arrow{fill:var(--mg-grey-300)}
+.art-download:hover .art-dl__bar,.art-download:focus-visible .art-dl__bar{background:var(--mg-grey-300)}
+
+/* Rubriker balanseras (ingen kort sista rad), stycken undviker ensamma ord på sista raden. */
+h1,h2,h3,.mg-ingang-title,.art-more__title,.art-cta__heading,.mg-pullquote{text-wrap:balance}
+.mg-prose p,.mg-prose li,.mg-ingang-intro,.art-more__sum,.art-faq__answer p{text-wrap:pretty}
+/* Svenska sammansättningar avstavas i brödtext, aldrig i rubriker. */
+.mg-prose p,.mg-prose li,.art-more__sum{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 4}
+h1,h2,h3{hyphens:manual}
+/* Siffror som ska jämföras eller ändras står i lika breda tecken. */
+.mg-table,.art-audio__time,time,.art-download__meta,.art-more-c .mg-kicker{font-variant-numeric:tabular-nums}
+/* Mer luft ovanför en mellanrubrik än under, så att den hör ihop med texten efter. */
+.mg-prose h2{margin-top:var(--mg-space-8);margin-bottom:var(--mg-space-4)}
+.mg-prose h3{margin-top:var(--mg-space-6);margin-bottom:var(--mg-space-3)}
+/* Lästid i metaraden */
+.art-meta__read{color:var(--mg-text-2)}
+.art-meta__read::before{content:"·";margin:0 var(--mg-space-3)}
+/* Hoppa till innehållet: syns bara vid tangentbordsfokus */
+.art-skip{position:absolute;left:var(--mg-gutter);top:var(--mg-space-3);z-index:1000;padding:12px 20px;background:var(--mg-magenta);color:var(--mg-white);
+  font:500 .9375rem/1 var(--mg-font-head);clip-path:polygon(2% 5%,99% 0%,100% 88%,97% 100%,0% 95%);transform:translateY(-200%)}
+.art-skip:focus{transform:none;outline:0;color:var(--mg-white)}
+main:focus{outline:0}
+
+.art-meta__read{font:400 14px/1.2 var(--mg-font-body)}
+.art-meta__read::before{margin:0 var(--mg-space-3) 0 0}
+.art-meta{align-items:baseline}
+
+/* Länkar i löptext: magenta text med en tunn rosagrå understrykning, så att länken syns utan att färgen bär
+   hela skillnaden (WCAG 1.4.1). Strecket är rosagrått, aldrig magenta (regel 2). Vid hover blir texten svart och
+   strecket tjockare och grått. */
+.mg-prose p a:not([class]),.mg-prose li a:not([class]),.mg-ingang-intro a:not([class]),.art-faq__answer a:not([class]),.art-sources a:not([class]){
+  text-decoration:underline!important;text-decoration-color:var(--mg-rose-300)!important;text-decoration-thickness:2px!important;
+  text-underline-offset:.22em;text-decoration-skip-ink:auto;transition:color 200ms ease,text-decoration-color 200ms ease,text-decoration-thickness 200ms ease}
+.mg-prose p a:not([class]):hover,.mg-prose li a:not([class]):hover,.mg-ingang-intro a:not([class]):hover,.art-faq__answer a:not([class]):hover,.art-sources a:not([class]):hover,.mg-prose p a:not([class]):focus-visible,.mg-prose li a:not([class]):focus-visible{
+  color:var(--mg-black);text-decoration-color:var(--mg-grey-300)!important;text-decoration-thickness:3px!important}
+
+.mg-prose .art-fn a{text-decoration:none!important}
+
+/* Test: alla personbilder till höger i textspalten */
+.mg-prose .art-fig--left{float:right;margin:var(--mg-space-2) max(0px, 100% - var(--mg-text-w)) var(--mg-space-5) var(--mg-space-6)}
+@media (max-width:600px){.mg-prose .art-fig--left{float:none;margin:0 0 var(--mg-space-5)}}
+
+/* ── Bildvisning (lightbox) ──
+   Bilderna i artikeln är knappar. Vid hover och fokus visas en liten vit platta med en förstoringsikon.
+   Visningen täcker hela fönstret med ljust rosagrått (inget mörkt läge, inga skuggor). Bilden visas i färg
+   i sin helhet, med bildtexten under, och en primär knapp för nedladdning. */
+.art-zoom{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.art-zoom img{display:block;width:100%}
+.art-zoom__icon{position:absolute;right:var(--mg-space-3);bottom:var(--mg-space-3);width:40px;height:40px;background:var(--mg-white);
+  clip-path:polygon(4% 6%,96% 0%,100% 94%,2% 100%);opacity:0;transform:scale(.85);transition:opacity 250ms ease,transform 250ms ease}
+.art-zoom__icon::before{content:"";position:absolute;inset:10px;background:var(--mg-black);
+  clip-path:polygon(0% 0%,42% 0%,42% 16%,16% 16%,16% 42%,0% 42%,0% 0%,58% 0%,100% 0%,100% 42%,84% 42%,84% 16%,58% 16%,58% 0%,100% 58%,100% 100%,58% 100%,58% 84%,84% 84%,84% 58%,100% 58%,42% 100%,0% 100%,0% 58%,16% 58%,16% 84%,42% 84%,42% 100%)}
+.art-zoom:hover .art-zoom__icon,.art-zoom:focus-visible .art-zoom__icon{opacity:1;transform:none}
+.art-zoom:focus-visible{outline:3px solid var(--mg-black);outline-offset:4px}
+.art-noscroll{overflow:hidden}
+
+.art-lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:var(--mg-space-5) var(--mg-gutter);border:0;
+  background:var(--mg-rose-50);color:var(--mg-black);display:none;grid-template-rows:auto minmax(0,1fr);gap:var(--mg-space-4)}
+.art-lightbox[open]{display:grid;animation:art-lb-in 300ms ease}
+.art-lightbox::backdrop{background:var(--mg-rose-50)}
+@keyframes art-lb-in{from{opacity:0}to{opacity:1}}
+.art-lightbox__bar{display:flex;align-items:center;gap:var(--mg-space-3);justify-content:flex-end}
+.art-lightbox__count{margin-right:auto;font:500 .875rem/1 var(--mg-font-head);letter-spacing:.06em;color:var(--mg-text-2);font-variant-numeric:tabular-nums}
+.art-lightbox__download,.art-lightbox__close{display:inline-flex;align-items:center;gap:var(--mg-space-3)}
+.art-lightbox__dl{width:14px;height:24px}
+.art-lightbox__dl .art-dl__arrow{left:2px;top:0;width:10px;height:18px;fill:var(--mg-white)}
+.art-lightbox__dl .art-dl__bar{height:3px;background:var(--mg-white)}
+.art-lightbox__download:hover .art-dl__arrow,.art-lightbox__download:focus-visible .art-dl__arrow{fill:var(--mg-white);animation:art-dl-bounce 900ms ease-in-out infinite}
+.art-lightbox__download:hover .art-dl__bar,.art-lightbox__download:focus-visible .art-dl__bar{background:var(--mg-white)}
+.art-lightbox__x{position:relative;width:12px;height:12px}
+.art-lightbox__x::before,.art-lightbox__x::after{content:"";position:absolute;left:-1px;right:-1px;top:5px;height:2px;background:currentColor;transform:rotate(45deg)}
+.art-lightbox__x::after{transform:rotate(-45deg)}
+.art-lightbox__fig{margin:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:var(--mg-space-3)}
+.art-lightbox__img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0}
+.art-lightbox__caption{max-width:var(--mg-text-w);text-align:center;font:400 .9375rem/1.5 var(--mg-font-body);color:var(--mg-text-2)}
+.art-lightbox__nav{position:absolute;top:50%;width:52px;height:64px;margin-top:-32px;border:0;cursor:pointer;background:var(--mg-white);
+  clip-path:polygon(6% 4%,96% 0%,100% 96%,0% 100%);transition:background 200ms ease}
+.art-lightbox__nav--prev{left:var(--mg-space-3)}.art-lightbox__nav--next{right:var(--mg-space-3)}
+.art-lightbox__nav span{position:absolute;inset:22px 18px;background:var(--mg-black);clip-path:polygon(1% 4%,62% 1%,100% 50%,62% 96%,2% 100%,40% 50%)}
+.art-lightbox__nav--prev span{transform:scaleX(-1)}
+.art-lightbox__nav:hover,.art-lightbox__nav:focus-visible{background:var(--mg-magenta);outline:0}
+.art-lightbox__nav:hover span,.art-lightbox__nav:focus-visible span{background:var(--mg-white)}
+@media (max-width:600px){.art-lightbox__nav{top:auto;bottom:var(--mg-space-3);margin:0}.art-lightbox__download{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){.art-lightbox[open],.art-zoom__icon{animation:none;transition:none}}
+
+/* Bildvisning: bildtext och metadata direkt under bilden, mitt i fönstret */
+.art-lightbox__fig{grid-template-rows:minmax(0,auto) auto auto;align-content:center}
+.art-lightbox__img{max-height:calc(100dvh - 15rem)}
+.art-lightbox__caption{margin:0}
+.art-lightbox__meta{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--mg-space-2) var(--mg-space-5);margin:0}
+.art-lightbox__meta div{display:flex;gap:var(--mg-space-2);align-items:baseline}
+.art-lightbox__meta dt{font:700 .6875rem/1 var(--mg-font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--mg-text-2)}
+.art-lightbox__meta dd{margin:0;font:400 .875rem/1.4 var(--mg-font-body);color:var(--mg-black);font-variant-numeric:tabular-nums}
+
+/* Bildvisning: licens och källhänvisning */
+.art-lightbox__meta dd a{color:var(--mg-magenta);text-decoration:underline;text-decoration-color:var(--mg-rose-300);text-decoration-thickness:2px;text-underline-offset:.2em}
+.art-lightbox__meta dd a:hover{color:var(--mg-black)}
+.art-lightbox__credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--mg-space-2) var(--mg-space-4);max-width:var(--mg-text-w)}
+.art-lightbox__credit-text{margin:0;font:400 .875rem/1.4 var(--mg-font-body);color:var(--mg-text-2);text-align:center}
+.art-lightbox__copy{border:0;cursor:pointer;padding:7px 12px;background:var(--mg-rose-200);color:var(--mg-black);font:500 .8125rem/1 var(--mg-font-head);
+  clip-path:polygon(2% 5%,99% 0%,100% 88%,97% 100%,0% 95%);transition:background 200ms ease,color 200ms ease}
+.art-lightbox__copy:hover,.art-lightbox__copy:focus-visible{background:var(--mg-magenta);color:var(--mg-white);outline:0}
+.art-lightbox__copied{font:500 .8125rem/1 var(--mg-font-head);color:var(--mg-green)}
+.art-lightbox__fig{grid-template-rows:minmax(0,auto) auto auto auto}
+.art-lightbox__img{max-height:calc(100dvh - 18rem)}
+
+/* Bildvisning: ikonen på bilden är ett "i" för information, i full färg (blå polygonplatta med vitt i) */
+.art-zoom__icon{width:40px;height:40px;background:var(--mg-blue);clip-path:polygon(6% 3%,97% 0%,100% 92%,94% 100%,0% 97%)}
+.art-zoom__icon::before{content:"";position:absolute;inset:0;background:var(--mg-white);
+  clip-path:polygon(43% 18%,58% 17%,59% 31%,44% 32%,43% 18%,41% 41%,59% 39%,60% 80%,42% 82%,41% 41%)}
+
+/* Ikonen på bilderna är information.svg ur ikonbiblioteket (assets/graphics/symboler/) */
+.art-zoom__icon{background:url(../bilder/ikoner/information.svg) center/contain no-repeat;clip-path:none}
+.art-zoom__icon::before{content:none}
+/* Filtypsikonerna är bilder ur ikonbiblioteket (assets/graphics/filtyper/) */
+.mg-prose .art-downloads .art-download img.art-download__file{flex:none;width:44px;height:54px;max-width:none;margin:0;background:none;clip-path:none}

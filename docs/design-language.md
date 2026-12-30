@@ -31,7 +31,8 @@ Referensmaterial: `assets/templates/Powerpoint-mall-howto.pptx` och `assets/temp
 | `styleguide/form.html` | Polygonspråket: princip, formkatalog med koordinater, hover, andra medier |
 | `styleguide/typografi.html` | Typsnitt, skala, profiler, språkregler, storlekar i Word och PowerPoint |
 | `styleguide/typsnitt.html` | Specialtypsnittet Kattux: när det används, teckenuppsättning, installation på Mac och PC |
-| `styleguide/bilder-ikoner.html` | Svartvita foton, platta över bild, personbilder, ikonbibliotek |
+| `styleguide/bilder-ikoner.html` | Bilder: svartvita foton, platta över bild, personbilder, skärmdumpar |
+| `styleguide/ikoner.html` | Ikonbiblioteket: illustrationer, filtyper och symboler, med färg och betydelse |
 | `styleguide/avstand-rorelse.html` | Avståndsskala, layout, brytpunkter, rörelse |
 | `styleguide/komponenter.html` | Knappar, kort, processteg, citat, infoblock, tabell, tidslinje, kontaktkort |
 | `styleguide/tabeller-diagram.html` | Tabell eller diagram, bra tabeller med siffror och status, diagram med pedagogik och färger |

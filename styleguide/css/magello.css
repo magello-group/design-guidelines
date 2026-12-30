@@ -580,7 +580,7 @@ img {
 .mg-side-parent {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;          /* Länk och pil ihop till höger, även när en lång underlänk gör raden bred */
   gap: 4px;
 }
 .mg-side-toggle {
@@ -612,6 +612,9 @@ img {
   text-decoration: none;
   padding: 5px 0 5px 10px;
   text-align: right;
+  max-width: 9rem;                    /* Långa underlänkar bryts i stället för att göra menyn bredare */
+  margin-left: auto;
+  line-height: 1.25;
 }
 .mg-side-sub a:hover, .mg-side-sub a.is-active { color: var(--mg-magenta); }
 .mg-page-header.is-scrolled { padding-bottom: 0; }
